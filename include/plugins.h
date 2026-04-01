@@ -46,6 +46,11 @@ SCM scmListBindings(void);
 SCM scmBufferDirty(void);
 SCM scmSetBufferDirty(SCM bool_scm);
 SCM scmCloneTemplate(void);
+SCM scmSplitVertical(void);
+SCM scmSplitHorizontal(void);
+SCM scmNextWindow(void);
+SCM scmPreviousWindow(void);
+SCM scmCloseWindow(void);
 
 SCM pluginsGetHook(const char *name);
 

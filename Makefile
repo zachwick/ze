@@ -4,6 +4,7 @@ LIBS = `pkg-config --libs guile-3.0`
 
 SRC = \
   src/main.c \
+  src/state.c \
   src/terminal.c \
   src/status.c \
   src/syntax.c \

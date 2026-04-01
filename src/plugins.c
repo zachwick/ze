@@ -1,6 +1,6 @@
 /**
  * @file plugins.c
- * @brief Guile/Scheme plugin and keybinding implementation.
+ * @brief Guile/Scheme plugin API, keybindings, and window/split Scheme primitives.
  * @ingroup plugins
  */
 #include "ze.h"
@@ -20,6 +20,7 @@
 #include "fileio.h"
 #include "render.h"
 #include "syntax.h"
+#include "state.h"
 
 static SCM key_bindings[256];
 static char *key_specs[256];
@@ -208,27 +209,39 @@ void editorExec(void) {
 
 extern struct editorConfig E;
 
-static void replace_row_text(erow *row, const char *text, size_t len) {
-  if (row == NULL) return;
+/**
+ * @brief Replace a row's character data and refresh highlighting for the given buffer.
+ * @param b     Buffer that owns @p row.
+ * @param row   Row to replace.
+ * @param text  New UTF-8/Latin-1 line contents (no newline).
+ * @param len   Length of @p text.
+ */
+static void replace_row_text(struct editorBuffer *b, erow *row, const char *text, size_t len) {
+  if (row == NULL || b == NULL) {
+    return;
+  }
   free(row->chars);
   row->chars = malloc(len + 1);
   memcpy(row->chars, text, len);
   row->chars[len] = '\0';
   row->size = (int)len;
-  editorUpdateRow(row);
-  E.dirty++;
+  editorUpdateRow(b, row);
+  b->dirty++;
 }
 
 /**
- * @brief Return the entire buffer as a Scheme string.
+ * @brief Return the entire focused buffer as a Scheme string.
  * @ingroup plugins
  * @note Scheme procedure: buffer->string
  * @return Scheme string containing the full buffer contents.
  */
 SCM scmBufferToString(void) {
+  struct editorBuffer *b = editor_current_buffer();
   int len = 0;
-  char *buf = editorRowsToString(&len);
-  if (!buf) return scm_from_locale_string("");
+  char *buf = editorRowsToString(b, &len);
+  if (!buf) {
+    return scm_from_locale_string("");
+  }
   SCM s = scm_from_locale_stringn(buf, (size_t)len);
   free(buf);
   return s;
@@ -241,7 +254,7 @@ SCM scmBufferToString(void) {
  * @return Scheme integer line count.
  */
 SCM scmBufferLineCount(void) {
-  return scm_from_int(E.numrows);
+  return scm_from_int(editor_current_buffer()->numrows);
 }
 
 /**
@@ -252,9 +265,12 @@ SCM scmBufferLineCount(void) {
  * @return Scheme string for the line, or \c SCM_BOOL_F if out of range.
  */
 SCM scmGetLine(SCM idx_scm) {
+  struct editorBuffer *b = editor_current_buffer();
   int idx = scm_to_int(idx_scm);
-  if (idx < 0 || idx >= E.numrows) return SCM_BOOL_F;
-  erow *row = &E.row[idx];
+  if (idx < 0 || idx >= b->numrows) {
+    return SCM_BOOL_F;
+  }
+  erow *row = &b->row[idx];
   return scm_from_locale_stringn(row->chars, (size_t)row->size);
 }
 
@@ -267,10 +283,13 @@ SCM scmGetLine(SCM idx_scm) {
  * @return \c SCM_BOOL_T on success, \c SCM_BOOL_F if index is out of range.
  */
 SCM scmSetLine(SCM idx_scm, SCM str_scm) {
+  struct editorBuffer *b = editor_current_buffer();
   int idx = scm_to_int(idx_scm);
-  if (idx < 0 || idx >= E.numrows) return SCM_BOOL_F;
+  if (idx < 0 || idx >= b->numrows) {
+    return SCM_BOOL_F;
+  }
   char *text = scm_to_locale_string(str_scm);
-  replace_row_text(&E.row[idx], text, strlen(text));
+  replace_row_text(b, &b->row[idx], text, strlen(text));
   free(text);
   return SCM_BOOL_T;
 }
@@ -284,11 +303,12 @@ SCM scmSetLine(SCM idx_scm, SCM str_scm) {
  * @return \c SCM_BOOL_T.
  */
 SCM scmInsertLine(SCM idx_scm, SCM str_scm) {
+  struct editorBuffer *b = editor_current_buffer();
   int idx = scm_to_int(idx_scm);
   if (idx < 0) idx = 0;
-  if (idx > E.numrows) idx = E.numrows;
+  if (idx > b->numrows) idx = b->numrows;
   char *text = scm_to_locale_string(str_scm);
-  editorInsertRow(idx, text, strlen(text));
+  editorInsertRow(b, idx, text, strlen(text));
   free(text);
   return SCM_BOOL_T;
 }
@@ -301,8 +321,9 @@ SCM scmInsertLine(SCM idx_scm, SCM str_scm) {
  * @return \c SCM_BOOL_T.
  */
 SCM scmAppendLine(SCM str_scm) {
+  struct editorBuffer *b = editor_current_buffer();
   char *text = scm_to_locale_string(str_scm);
-  editorInsertRow(E.numrows, text, strlen(text));
+  editorInsertRow(b, b->numrows, text, strlen(text));
   free(text);
   return SCM_BOOL_T;
 }
@@ -315,9 +336,12 @@ SCM scmAppendLine(SCM str_scm) {
  * @return \c SCM_BOOL_T on success, \c SCM_BOOL_F if out of range.
  */
 SCM scmDeleteLine(SCM idx_scm) {
+  struct editorBuffer *b = editor_current_buffer();
   int idx = scm_to_int(idx_scm);
-  if (idx < 0 || idx >= E.numrows) return SCM_BOOL_F;
-  editorDelRow(idx);
+  if (idx < 0 || idx >= b->numrows) {
+    return SCM_BOOL_F;
+  }
+  editorDelRow(b, idx);
   return SCM_BOOL_T;
 }
 
@@ -388,8 +412,9 @@ SCM scmDeleteChar(void) {
  * @return Scheme pair (x . y) in editor column/line coordinates.
  */
 SCM scmGetCursor(void) {
-  SCM x = scm_from_int(E.cx);
-  SCM y = scm_from_int(E.cy);
+  struct editorBuffer *b = editor_current_buffer();
+  SCM x = scm_from_int(b->cx);
+  SCM y = scm_from_int(b->cy);
   return scm_list_2(x, y);
 }
 
@@ -402,15 +427,16 @@ SCM scmGetCursor(void) {
  * @return \c SCM_BOOL_T.
  */
 SCM scmSetCursor(SCM x_scm, SCM y_scm) {
+  struct editorBuffer *b = editor_current_buffer();
   int x = scm_to_int(x_scm);
   int y = scm_to_int(y_scm);
   if (y < 0) y = 0;
-  if (y > E.numrows) y = E.numrows;
-  E.cy = y;
-  int rowlen = (E.cy >= E.numrows) ? 0 : E.row[E.cy].size;
+  if (y > b->numrows) y = b->numrows;
+  b->cy = y;
+  int rowlen = (b->cy >= b->numrows) ? 0 : b->row[b->cy].size;
   if (x < 0) x = 0;
   if (x > rowlen) x = rowlen;
-  E.cx = x;
+  b->cx = x;
   return SCM_BOOL_T;
 }
 
@@ -432,19 +458,20 @@ SCM scmMoveCursor(SCM dir_scm) {
 }
 
 /**
- * @brief Get the editor screen size in rows and columns.
+ * @brief Get the focused window content size in rows and columns.
  * @ingroup plugins
  * @note Scheme procedure: screen-size
- * @return Scheme pair (rows . cols).
+ * @return Scheme pair (rows . cols) for the active pane (half size when split).
  */
 SCM scmScreenSize(void) {
-  return scm_list_2(scm_from_int(E.screenrows), scm_from_int(E.screencols));
+  struct editorWindow *w = editor_focused_window();
+  return scm_list_2(scm_from_int(w->screenrows), scm_from_int(w->screencols));
 }
 
 // ===== File I/O and filenames =====
 
 /**
- * @brief Open a file into the editor.
+ * @brief Open a file or directory into the focused buffer.
  * @ingroup plugins
  * @note Scheme procedure: open-file! path
  * @param path_scm Scheme string path.
@@ -475,8 +502,11 @@ SCM scmSaveFile(void) {
  * @return Scheme string filename, or \c SCM_BOOL_F if unnamed.
  */
 SCM scmGetFilename(void) {
-  if (E.filename == NULL) return SCM_BOOL_F;
-  return scm_from_locale_string(E.filename);
+  struct editorBuffer *b = editor_current_buffer();
+  if (b->filename == NULL) {
+    return SCM_BOOL_F;
+  }
+  return scm_from_locale_string(b->filename);
 }
 
 /**
@@ -487,10 +517,13 @@ SCM scmGetFilename(void) {
  * @return \c SCM_BOOL_T.
  */
 SCM scmSetFilename(SCM path_scm) {
+  struct editorBuffer *b = editor_current_buffer();
   char *path = scm_to_locale_string(path_scm);
-  if (E.filename) free(E.filename);
-  E.filename = strdup(path);
-  editorSelectSyntaxHighlight();
+  if (b->filename) {
+    free(b->filename);
+  }
+  b->filename = strdup(path);
+  editorSelectSyntaxHighlight(b);
   free(path);
   return SCM_BOOL_T;
 }
@@ -535,21 +568,31 @@ SCM scmRefreshScreen(void) {
  * @return Pair (y . x) of the match position, or \c SCM_BOOL_F if not found.
  */
 SCM scmSearchForward(SCM query_scm) {
+  struct editorBuffer *b = editor_current_buffer();
   char *query = scm_to_locale_string(query_scm);
-  if (!query || query[0] == '\0') { if (query) free(query); return SCM_BOOL_F; }
-  int start = E.cy;
+  if (!query || query[0] == '\0') {
+    if (query) {
+      free(query);
+    }
+    return SCM_BOOL_F;
+  }
+  int start = b->cy;
   int current = start;
-  for (int i = 0; i < E.numrows; i++) {
+  for (int i = 0; i < b->numrows; i++) {
     current++;
-    if (current >= E.numrows) current = 0;
-    erow *row = &E.row[current];
-    if (!row->render) editorUpdateRow(row);
+    if (current >= b->numrows) {
+      current = 0;
+    }
+    erow *row = &b->row[current];
+    if (!row->render) {
+      editorUpdateRow(b, row);
+    }
     char *match = strstr(row->render, query);
     if (match) {
-      E.cy = current;
-      E.cx = editorRowRxToCx(row, (int)(match - row->render));
-      E.rowoff = E.numrows; // force scroll to center-ish on next refresh
-      SCM result = scm_list_2(scm_from_int(E.cy), scm_from_int(E.cx));
+      b->cy = current;
+      b->cx = editorRowRxToCx(row, (int)(match - row->render));
+      b->rowoff = b->numrows;
+      SCM result = scm_list_2(scm_from_int(b->cy), scm_from_int(b->cx));
       free(query);
       return result;
     }
@@ -568,12 +611,17 @@ SCM scmSearchForward(SCM query_scm) {
  * @return \c SCM_BOOL_T.
  */
 SCM scmSelectSyntaxForFilename(SCM path_scm) {
+  struct editorBuffer *b = editor_current_buffer();
   char *path = scm_to_locale_string(path_scm);
-  char *old = E.filename ? strdup(E.filename) : NULL;
-  if (E.filename) { free(E.filename); }
-  E.filename = strdup(path);
-  editorSelectSyntaxHighlight();
-  if (old) { free(old); }
+  char *old = b->filename ? strdup(b->filename) : NULL;
+  if (b->filename) {
+    free(b->filename);
+  }
+  b->filename = strdup(path);
+  editorSelectSyntaxHighlight(b);
+  if (old) {
+    free(old);
+  }
   free(path);
   return SCM_BOOL_T;
 }
@@ -585,8 +633,11 @@ SCM scmSelectSyntaxForFilename(SCM path_scm) {
  * @return Scheme string filetype, or \c SCM_BOOL_F if none.
  */
 SCM scmGetFiletype(void) {
-  if (E.syntax == NULL || E.syntax->filetype == NULL) return SCM_BOOL_F;
-  return scm_from_locale_string(E.syntax->filetype);
+  struct editorBuffer *b = editor_current_buffer();
+  if (b->syntax == NULL || b->syntax->filetype == NULL) {
+    return SCM_BOOL_F;
+  }
+  return scm_from_locale_string(b->syntax->filetype);
 }
 
 // ===== Keymap management =====
@@ -638,7 +689,7 @@ SCM scmListBindings(void) {
  * @return Scheme boolean.
  */
 SCM scmBufferDirty(void) {
-  return scm_from_bool(E.dirty != 0);
+  return scm_from_bool(editor_current_buffer()->dirty != 0);
 }
 
 /**
@@ -649,7 +700,7 @@ SCM scmBufferDirty(void) {
  * @return \c SCM_BOOL_T.
  */
 SCM scmSetBufferDirty(SCM bool_scm) {
-  E.dirty = scm_is_true(bool_scm) ? 1 : 0;
+  editor_current_buffer()->dirty = scm_is_true(bool_scm) ? 1 : 0;
   return SCM_BOOL_T;
 }
 
@@ -666,4 +717,58 @@ SCM scmCloneTemplate(void) {
   return SCM_BOOL_T;
 }
 
+/**
+ * @brief Split the content area vertically (side-by-side panes).
+ * @ingroup plugins
+ * @note Scheme procedure: split-vertical!
+ * @return \c SCM_BOOL_T.
+ */
+SCM scmSplitVertical(void) {
+  editor_split_vertical();
+  return SCM_BOOL_T;
+}
+
+/**
+ * @brief Split the content area horizontally (stacked panes).
+ * @ingroup plugins
+ * @note Scheme procedure: split-horizontal!
+ * @return \c SCM_BOOL_T.
+ */
+SCM scmSplitHorizontal(void) {
+  editor_split_horizontal();
+  return SCM_BOOL_T;
+}
+
+/**
+ * @brief Move focus to the next window (cycles).
+ * @ingroup plugins
+ * @note Scheme procedure: next-window!
+ * @return \c SCM_BOOL_T.
+ */
+SCM scmNextWindow(void) {
+  editor_next_window();
+  return SCM_BOOL_T;
+}
+
+/**
+ * @brief Move focus to the previous window (cycles).
+ * @ingroup plugins
+ * @note Scheme procedure: previous-window!
+ * @return \c SCM_BOOL_T.
+ */
+SCM scmPreviousWindow(void) {
+  editor_prev_window();
+  return SCM_BOOL_T;
+}
+
+/**
+ * @brief Close the focused pane when split if clean, then unsplit.
+ * @ingroup plugins
+ * @note Scheme procedure: close-window!
+ * @return \c SCM_BOOL_T if a pane was closed, \c SCM_BOOL_F otherwise.
+ */
+SCM scmCloseWindow(void) {
+  int r = editor_try_close_window();
+  return scm_from_bool(r == 0);
+}
 

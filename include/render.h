@@ -1,8 +1,13 @@
 /**
  * @file render.h
- * @brief Rendering of the editor buffer and UI components to the terminal.
+ * @brief Terminal rendering of buffers, tiled panes, status bar, and cursor.
  * @defgroup render Rendering
  * @ingroup core
+ *
+ * When multiple windows are active, editorDrawRows() composites each pane's
+ * buffer with independent scroll offsets; editorRefreshScreen() places the
+ * hardware cursor in the focused pane only.
+ *
  * @{
  */
 #pragma once
@@ -17,5 +22,4 @@ void editorDrawMessageBar(struct abuf *ab);
 void editorRefreshScreen(void);
 
 /** @} */
-
 

@@ -5,7 +5,7 @@ var searchData=
   ['php_5fhl_5fextensions_2',['PHP_HL_extensions',['../syntax_8c.html#a6a355a95a2e73f483b5e26fab5c1ddcc',1,'syntax.c']]],
   ['php_5fhl_5fkeywords_3',['PHP_HL_keywords',['../syntax_8c.html#a3adcf3adfd9921c086c79e59001be67b',1,'syntax.c']]],
   ['plugin_20system_4',['Plugin System',['../index.html#autotoc_md7',1,'']]],
-  ['plugins_5',['plugins',['../index.html#autotoc_md8',1,'Example Plugins'],['../group__plugins.html',1,'Plugins']]],
+  ['plugins_5',['Plugins',['../index.html#autotoc_md8',1,'Example Plugins'],['../group__plugins.html',1,'Plugins']]],
   ['plugins_2ec_6',['plugins.c',['../plugins_8c.html',1,'']]],
   ['plugins_2eh_7',['plugins.h',['../plugins_8h.html',1,'']]],
   ['pluginsgethook_8',['pluginsGetHook',['../group__plugins.html#ga55ad8c5cfa0f6c6eb6870755911782b2',1,'plugins.c']]],

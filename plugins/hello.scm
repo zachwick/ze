@@ -4,7 +4,7 @@
 (define (ze-hello)
   (set-editor-status "Hello from ze plugin!"))
 
-;; Bind Ctrl-y to our hello command
-(bind-key "C-y" ze-hello)
+;; Bind Ctrl-z to our hello command (C-y is reserved for previous-window)
+(bind-key "C-z" ze-hello)
 
 

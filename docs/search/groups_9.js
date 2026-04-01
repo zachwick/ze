@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['plugins_0',['Plugins',['../group__plugins.html',1,'']]]
+  ['o_0',['File I/O',['../group__fileio.html',1,'']]]
 ];

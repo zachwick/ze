@@ -1,6 +1,6 @@
 /**
  * @file status.c
- * @brief Status bar message helpers.
+ * @brief Transient message line and Scheme status updates (global @c E.statusmsg).
  * @ingroup status
  */
 #include <stdarg.h>

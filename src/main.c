@@ -1,6 +1,6 @@
 /**
  * @file main.c
- * @brief Program entry point and runtime initialization.
+ * @brief Program entry point, Guile registration, and initEditor().
  */
 #include <libguile.h>
 #include <stdio.h>
@@ -16,63 +16,53 @@
 #include "init.h"
 #include "templates.h"
 #include "input.h"
+#include "state.h"
 
-struct editorConfig E;
+extern struct editorConfig E;
 
 char* notes_template = "";
 char* readme_template = "";
 
 /**
- * @brief Initialize global editor state and screen dimensions.
+ * @brief Create one empty buffer and one full-size window; set terminal dimensions.
  * @ingroup init
  *
- * Resets the global @c E struct to a clean state, queries the terminal size,
- * and reserves two rows for the status and message bars.
+ * Queries the terminal size, initializes @c buffers[0], a single window, and
+ * editor_layout_recompute(). Call after enableRawMode().
  *
- * @post @c E fields are initialized; on failure, terminates via die().
- * @sa enableRawMode(), getWindowSize(), editorRefreshScreen()
+ * @sa enableRawMode(), getWindowSize(), editor_layout_recompute()
  */
 void initEditor(void) {
-  E.cx = 0;
-  E.cy = 0;
-  E.rx = 0;
-  E.rowoff = 0;
-  E.coloff = 0;
-  E.numrows = 0;
-  E.row = NULL;
-  E.dirty = 0;
-  E.filename = NULL;
-  E.statusmsg[0] = '\0';
-  E.statusmsg_time = 0;
-  E.syntax = NULL;
-  if (getWindowSize(&E.screenrows, &E.screencols) == -1) {
+  if (getWindowSize(&E.term_rows, &E.term_cols) == -1) {
     die("getWindowSize");
   }
-  E.screenrows -= 2;
+  E.screenrows = E.term_rows - 2;
+  E.screencols = E.term_cols;
+  E.statusmsg[0] = '\0';
+  E.statusmsg_time = 0;
+
+  editor_buffer_init(&E.buffers[0]);
+  E.buffer_count = 1;
+  E.nwindows = 1;
+  E.focus = 0;
+  E.split_axis = ZE_SPLIT_NONE;
+  E.windows[0].buffer_idx = 0;
+  editor_layout_recompute();
 }
 
 /**
- * @brief Program entry point.
- *
- * Sets terminal raw mode, initializes editor state, sets up Guile runtime and
- * Scheme bindings, loads plugins and config, optionally opens a file from argv,
- * then enters the main UI loop.
- *
- * @param[in] argc Argument count.
- * @param[in] argv Argument vector; @c argv[1] is treated as a filename if present.
- * @return Standard process exit code (not reached under normal operation).
- * @sa enableRawMode(), initKeyBindings(), loadPlugins(), editorOpen()
+ * @brief Start raw mode, Guile, plugins, optional file argv[1], main loop.
  */
 int main(int argc, char *argv[]) {
   enableRawMode();
   initEditor();
-  editorSetStatusMessage("HELP: C-o = open a file | C-t = clone a template | C-w = write to disk | C-s = search | C-x guile | C-q = quit");
+  editorSetStatusMessage("HELP: C-o open | C-w save | C-s search | C-| split V | C-_ split H | C-u/C-y next/prev pane | C-c close pane | C-x guile | C-q quit");
   scm_init_guile();
   initKeyBindings();
   SCM init_func;
   SCM notes_template_scm;
   SCM readme_template_scm;
-  scm_c_primitive_load("/home/zwick/.ze/zerc.scm");
+  scm_c_primitive_load("/Users/zach/.ze/zerc.scm");
   init_func = scm_variable_ref(scm_c_lookup("ze_config"));
   scm_call_0(init_func);
   scm_c_define_gsubr("set-editor-status", 1, 0, 0, (scm_t_subr)&scmEditorSetStatusMessage);
@@ -106,6 +96,11 @@ int main(int argc, char *argv[]) {
   scm_c_define_gsubr("buffer-dirty?", 0, 0, 0, (scm_t_subr)&scmBufferDirty);
   scm_c_define_gsubr("set-buffer-dirty!", 1, 0, 0, (scm_t_subr)&scmSetBufferDirty);
   scm_c_define_gsubr("clone-template!", 0, 0, 0, (scm_t_subr)&scmCloneTemplate);
+  scm_c_define_gsubr("split-vertical!", 0, 0, 0, (scm_t_subr)&scmSplitVertical);
+  scm_c_define_gsubr("split-horizontal!", 0, 0, 0, (scm_t_subr)&scmSplitHorizontal);
+  scm_c_define_gsubr("next-window!", 0, 0, 0, (scm_t_subr)&scmNextWindow);
+  scm_c_define_gsubr("previous-window!", 0, 0, 0, (scm_t_subr)&scmPreviousWindow);
+  scm_c_define_gsubr("close-window!", 0, 0, 0, (scm_t_subr)&scmCloseWindow);
   loadPlugins();
   notes_template_scm = scm_variable_ref(scm_c_lookup("notes_template"));
   notes_template = scm_to_locale_string(notes_template_scm);
@@ -120,5 +115,3 @@ int main(int argc, char *argv[]) {
   }
   return EXIT_SUCCESS;
 }
-
-
