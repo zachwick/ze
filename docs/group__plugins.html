@@ -112,20 +112,30 @@ Functions</h2></td></tr>
 <tr class="memdesc:gaf2c717f60b190173e56454ae476a4cf5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the in-memory key binding table.  <br /></td></tr>
 <tr class="memitem:gaf84c4738a759dd611ef07a641b257484" id="r_gaf84c4738a759dd611ef07a641b257484"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaf84c4738a759dd611ef07a641b257484">freeKeyBindings</a> (void)</td></tr>
 <tr class="memdesc:gaf84c4738a759dd611ef07a641b257484"><td class="mdescLeft">&#160;</td><td class="mdescRight">Free stored key-spec strings allocated by bind-key.  <br /></td></tr>
+<tr class="memitem:ga0034a2b3a1bbb58d45d7f5dee3fe3490" id="r_ga0034a2b3a1bbb58d45d7f5dee3fe3490"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga0034a2b3a1bbb58d45d7f5dee3fe3490">loadKeymap</a> (void)</td></tr>
+<tr class="memdesc:ga0034a2b3a1bbb58d45d7f5dee3fe3490"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load the shipped default keymap before user config and plugins.  <br /></td></tr>
 <tr class="memitem:ga0c41183a4c941f3e63462920444c932d" id="r_ga0c41183a4c941f3e63462920444c932d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga0c41183a4c941f3e63462920444c932d">loadPlugins</a> (void)</td></tr>
-<tr class="memdesc:ga0c41183a4c941f3e63462920444c932d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load top-level Scheme plugins, then discover syntax plugins without loading them.  <br /></td></tr>
+<tr class="memdesc:ga0c41183a4c941f3e63462920444c932d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load top-level Scheme plugins except the keymap, then discover syntax plugins.  <br /></td></tr>
+<tr class="memitem:ga80c5e7a9e5537c12fe80775d83f22c47" id="r_ga80c5e7a9e5537c12fe80775d83f22c47"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga80c5e7a9e5537c12fe80775d83f22c47">loadTemplatePlugins</a> (void)</td></tr>
+<tr class="memdesc:ga80c5e7a9e5537c12fe80775d83f22c47"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load template plugins from ~/.ze/plugins/templates.  <br /></td></tr>
+<tr class="memitem:ga9dbc17f984f9f8ef3af07d873d2ecafa" id="r_ga9dbc17f984f9f8ef3af07d873d2ecafa"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga9dbc17f984f9f8ef3af07d873d2ecafa">freeTemplates</a> (void)</td></tr>
+<tr class="memdesc:ga9dbc17f984f9f8ef3af07d873d2ecafa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release registered template names, keys, paths, and generators.  <br /></td></tr>
 <tr class="memitem:ga0eb73339addef7f3a927cff66bebcfce" id="r_ga0eb73339addef7f3a927cff66bebcfce"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga0eb73339addef7f3a927cff66bebcfce">pluginsFreeSyntaxIndex</a> (void)</td></tr>
 <tr class="memitem:ga14b402339e2cb4341a2fdcd99aa960a2" id="r_ga14b402339e2cb4341a2fdcd99aa960a2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga14b402339e2cb4341a2fdcd99aa960a2">pluginsEnsureSyntaxForFilename</a> (const char *filename)</td></tr>
 <tr class="memitem:gae57a724800e6a1a17db4da6ddd2e4722" id="r_gae57a724800e6a1a17db4da6ddd2e4722"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gae57a724800e6a1a17db4da6ddd2e4722">scmBindKey</a> (SCM keySpec, SCM proc)</td></tr>
 <tr class="memdesc:gae57a724800e6a1a17db4da6ddd2e4722"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bind a key specification to a Scheme procedure.  <br /></td></tr>
 <tr class="memitem:ga02625997a7f0c1b11261bee500ef5c8c" id="r_ga02625997a7f0c1b11261bee500ef5c8c"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga02625997a7f0c1b11261bee500ef5c8c">scmBindDirectoryKey</a> (SCM keySpec, SCM proc)</td></tr>
 <tr class="memdesc:ga02625997a7f0c1b11261bee500ef5c8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bind a key that runs only while a directory listing is focused.  <br /></td></tr>
+<tr class="memitem:ga59b910976722f61a55a258cee65f8dcb" id="r_ga59b910976722f61a55a258cee65f8dcb"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga59b910976722f61a55a258cee65f8dcb">pluginsHandleDirectoryKey</a> (unsigned char code)</td></tr>
+<tr class="memdesc:ga59b910976722f61a55a258cee65f8dcb"><td class="mdescLeft">&#160;</td><td class="mdescRight">If a Scheme binding exists for the key, invoke it.  <br /></td></tr>
+<tr class="memitem:gab6b0a98bd455beb397d99fa09b0687c7" id="r_gab6b0a98bd455beb397d99fa09b0687c7"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gab6b0a98bd455beb397d99fa09b0687c7">pluginsHandleGlobalKey</a> (unsigned char code)</td></tr>
 <tr class="memitem:gaf8a22c5f040f52588b876ddefd6ddd1a" id="r_gaf8a22c5f040f52588b876ddefd6ddd1a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaf8a22c5f040f52588b876ddefd6ddd1a">pluginsHandleKey</a> (unsigned char code)</td></tr>
-<tr class="memdesc:gaf8a22c5f040f52588b876ddefd6ddd1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">If a Scheme binding exists for the key, invoke it.  <br /></td></tr>
 <tr class="memitem:ga238811fe49f4f4f3967d90a69791b3a6" id="r_ga238811fe49f4f4f3967d90a69791b3a6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga238811fe49f4f4f3967d90a69791b3a6">pluginsEnterDirectoryMode</a> (void)</td></tr>
 <tr class="memdesc:ga238811fe49f4f4f3967d90a69791b3a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Call the Scheme directory-mode entry point when a plugin defined it.  <br /></td></tr>
 <tr class="memitem:ga81a03f34f4c9c7c7dc62a6bcf4a83433" id="r_ga81a03f34f4c9c7c7dc62a6bcf4a83433"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga81a03f34f4c9c7c7dc62a6bcf4a83433">editorExec</a> (void)</td></tr>
 <tr class="memdesc:ga81a03f34f4c9c7c7dc62a6bcf4a83433"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prompt for and evaluate a single Scheme expression (mini-REPL).  <br /></td></tr>
+<tr class="memitem:gad29870caec9105592288383963af8a14" id="r_gad29870caec9105592288383963af8a14"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gad29870caec9105592288383963af8a14">editorCloneTemplate</a> (void)</td></tr>
+<tr class="memdesc:gad29870caec9105592288383963af8a14"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prompt for a registered template and insert it into the focused buffer.  <br /></td></tr>
 <tr class="memitem:gae3a93a63cce39f220631f81e6d71c24e" id="r_gae3a93a63cce39f220631f81e6d71c24e"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gae3a93a63cce39f220631f81e6d71c24e">scmBufferToString</a> (void)</td></tr>
 <tr class="memdesc:gae3a93a63cce39f220631f81e6d71c24e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the entire focused buffer as a Scheme string.  <br /></td></tr>
 <tr class="memitem:gab22cf02cb210d5ac42ee7280cd84c626" id="r_gab22cf02cb210d5ac42ee7280cd84c626"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gab22cf02cb210d5ac42ee7280cd84c626">scmBufferLineCount</a> (void)</td></tr>
@@ -198,6 +208,30 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga041060924a4b1414cf6c0e125d02b08d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mark the current buffer dirty/clean.  <br /></td></tr>
 <tr class="memitem:ga183ef2478133b2631c58a2381e036b2a" id="r_ga183ef2478133b2631c58a2381e036b2a"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga183ef2478133b2631c58a2381e036b2a">scmCloneTemplate</a> (void)</td></tr>
 <tr class="memdesc:ga183ef2478133b2631c58a2381e036b2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clone a template into the current buffer (interactive selection).  <br /></td></tr>
+<tr class="memitem:ga6c34244b8fc3844e7b54acbf948ef8fa" id="r_ga6c34244b8fc3844e7b54acbf948ef8fa"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga6c34244b8fc3844e7b54acbf948ef8fa">scmRegisterTemplate</a> (SCM spec)</td></tr>
+<tr class="memdesc:ga6c34244b8fc3844e7b54acbf948ef8fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register or replace a template definition.  <br /></td></tr>
+<tr class="memitem:ga91b76d4732c1e5a765f541b3e89eaef0" id="r_ga91b76d4732c1e5a765f541b3e89eaef0"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga91b76d4732c1e5a765f541b3e89eaef0">scmQuit</a> (void)</td></tr>
+<tr class="memdesc:ga91b76d4732c1e5a765f541b3e89eaef0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Quit the editor, confirming first when a buffer is dirty.  <br /></td></tr>
+<tr class="memitem:ga35b8ca02e98f20805dbfc2d5a6d61207" id="r_ga35b8ca02e98f20805dbfc2d5a6d61207"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga35b8ca02e98f20805dbfc2d5a6d61207">scmOpenPrompt</a> (void)</td></tr>
+<tr class="memdesc:ga35b8ca02e98f20805dbfc2d5a6d61207"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prompt for a path and open it.  <br /></td></tr>
+<tr class="memitem:ga31b33da1b6d9235c03d272ae6f1ae0c9" id="r_ga31b33da1b6d9235c03d272ae6f1ae0c9"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga31b33da1b6d9235c03d272ae6f1ae0c9">scmFind</a> (void)</td></tr>
+<tr class="memdesc:ga31b33da1b6d9235c03d272ae6f1ae0c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start interactive forward search.  <br /></td></tr>
+<tr class="memitem:ga49e170f18ef695b829c04fa3c3030337" id="r_ga49e170f18ef695b829c04fa3c3030337"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga49e170f18ef695b829c04fa3c3030337">scmInsertTimestamp</a> (void)</td></tr>
+<tr class="memdesc:ga49e170f18ef695b829c04fa3c3030337"><td class="mdescLeft">&#160;</td><td class="mdescRight">Insert the current timestamp at the cursor.  <br /></td></tr>
+<tr class="memitem:ga11807a05e9daa4a5428aa6381e805375" id="r_ga11807a05e9daa4a5428aa6381e805375"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga11807a05e9daa4a5428aa6381e805375">scmDeleteCurrentLine</a> (void)</td></tr>
+<tr class="memdesc:ga11807a05e9daa4a5428aa6381e805375"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delete the line under the cursor.  <br /></td></tr>
+<tr class="memitem:ga03a2246e117f70098d433772ed45ca0e" id="r_ga03a2246e117f70098d433772ed45ca0e"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga03a2246e117f70098d433772ed45ca0e">scmDeleteToEol</a> (void)</td></tr>
+<tr class="memdesc:ga03a2246e117f70098d433772ed45ca0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delete from the cursor to the end of the current line.  <br /></td></tr>
+<tr class="memitem:ga684918b4801a54cefa780936216415b6" id="r_ga684918b4801a54cefa780936216415b6"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga684918b4801a54cefa780936216415b6">scmPageUp</a> (void)</td></tr>
+<tr class="memdesc:ga684918b4801a54cefa780936216415b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move the cursor up by one screen.  <br /></td></tr>
+<tr class="memitem:gaf4a8628ec57ad699f29c83b8bacdee73" id="r_gaf4a8628ec57ad699f29c83b8bacdee73"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaf4a8628ec57ad699f29c83b8bacdee73">scmPageDown</a> (void)</td></tr>
+<tr class="memdesc:gaf4a8628ec57ad699f29c83b8bacdee73"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move the cursor down by one screen.  <br /></td></tr>
+<tr class="memitem:ga4b163bd60bf3ed35b075d32d5800b081" id="r_ga4b163bd60bf3ed35b075d32d5800b081"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga4b163bd60bf3ed35b075d32d5800b081">scmMoveHome</a> (void)</td></tr>
+<tr class="memdesc:ga4b163bd60bf3ed35b075d32d5800b081"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move the cursor to the start of the current line.  <br /></td></tr>
+<tr class="memitem:gaf6247e2ca2ec8d01d6c86cdc4487c81f" id="r_gaf6247e2ca2ec8d01d6c86cdc4487c81f"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaf6247e2ca2ec8d01d6c86cdc4487c81f">scmMoveEnd</a> (void)</td></tr>
+<tr class="memdesc:gaf6247e2ca2ec8d01d6c86cdc4487c81f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move the cursor to the end of the current line.  <br /></td></tr>
+<tr class="memitem:gad022b8459af2e28f66f6ef639af168be" id="r_gad022b8459af2e28f66f6ef639af168be"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gad022b8459af2e28f66f6ef639af168be">scmOpenRepl</a> (void)</td></tr>
+<tr class="memdesc:gad022b8459af2e28f66f6ef639af168be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Open the one-line Scheme prompt.  <br /></td></tr>
 <tr class="memitem:ga07e883a3c1aec675b667ac32eceac7e9" id="r_ga07e883a3c1aec675b667ac32eceac7e9"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga07e883a3c1aec675b667ac32eceac7e9">scmSplitVertical</a> (void)</td></tr>
 <tr class="memdesc:ga07e883a3c1aec675b667ac32eceac7e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Split the content area vertically (side-by-side panes).  <br /></td></tr>
 <tr class="memitem:gaf5553dad51ec47b54ddcc6d8e7750ca6" id="r_gaf5553dad51ec47b54ddcc6d8e7750ca6"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaf5553dad51ec47b54ddcc6d8e7750ca6">scmSplitHorizontal</a> (void)</td></tr>
@@ -219,6 +253,26 @@ Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="gad29870caec9105592288383963af8a14" name="gad29870caec9105592288383963af8a14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad29870caec9105592288383963af8a14">&#9670;&#160;</a></span>editorCloneTemplate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void editorCloneTemplate </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Prompt for a registered template and insert it into the focused buffer. </p>
+<p>Prompt for and clone a registered template into the focused buffer. </p>
+
+</div>
+</div>
 <a id="ga81a03f34f4c9c7c7dc62a6bcf4a83433" name="ga81a03f34f4c9c7c7dc62a6bcf4a83433"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga81a03f34f4c9c7c7dc62a6bcf4a83433">&#9670;&#160;</a></span>editorExec()</h2>
 
@@ -257,6 +311,25 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ga9dbc17f984f9f8ef3af07d873d2ecafa" name="ga9dbc17f984f9f8ef3af07d873d2ecafa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9dbc17f984f9f8ef3af07d873d2ecafa">&#9670;&#160;</a></span>freeTemplates()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void freeTemplates </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Release registered template names, keys, paths, and generators. </p>
+
+</div>
+</div>
 <a id="gaf2c717f60b190173e56454ae476a4cf5" name="gaf2c717f60b190173e56454ae476a4cf5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gaf2c717f60b190173e56454ae476a4cf5">&#9670;&#160;</a></span>initKeyBindings()</h2>
 
@@ -276,6 +349,25 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ga0034a2b3a1bbb58d45d7f5dee3fe3490" name="ga0034a2b3a1bbb58d45d7f5dee3fe3490"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0034a2b3a1bbb58d45d7f5dee3fe3490">&#9670;&#160;</a></span>loadKeymap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void loadKeymap </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Load the shipped default keymap before user config and plugins. </p>
+
+</div>
+</div>
 <a id="ga0c41183a4c941f3e63462920444c932d" name="ga0c41183a4c941f3e63462920444c932d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga0c41183a4c941f3e63462920444c932d">&#9670;&#160;</a></span>loadPlugins()</h2>
 
@@ -291,7 +383,26 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Load top-level Scheme plugins, then discover syntax plugins without loading them. </p>
+<p>Load top-level Scheme plugins except the keymap, then discover syntax plugins. </p>
+
+</div>
+</div>
+<a id="ga80c5e7a9e5537c12fe80775d83f22c47" name="ga80c5e7a9e5537c12fe80775d83f22c47"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga80c5e7a9e5537c12fe80775d83f22c47">&#9670;&#160;</a></span>loadTemplatePlugins()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void loadTemplatePlugins </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Load template plugins from ~/.ze/plugins/templates. </p>
 
 </div>
 </div>
@@ -375,14 +486,14 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="gaf8a22c5f040f52588b876ddefd6ddd1a" name="gaf8a22c5f040f52588b876ddefd6ddd1a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gaf8a22c5f040f52588b876ddefd6ddd1a">&#9670;&#160;</a></span>pluginsHandleKey()</h2>
+<a id="ga59b910976722f61a55a258cee65f8dcb" name="ga59b910976722f61a55a258cee65f8dcb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga59b910976722f61a55a258cee65f8dcb">&#9670;&#160;</a></span>pluginsHandleDirectoryKey()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int pluginsHandleKey </td>
+          <td class="memname">int pluginsHandleDirectoryKey </td>
           <td>(</td>
           <td class="paramtype">unsigned char</td>          <td class="paramname"><span class="paramname"><em>code</em></span></td><td>)</td>
           <td></td>
@@ -398,6 +509,40 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>1 if a binding was invoked, 0 otherwise. </dd></dl>
+
+</div>
+</div>
+<a id="gab6b0a98bd455beb397d99fa09b0687c7" name="gab6b0a98bd455beb397d99fa09b0687c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab6b0a98bd455beb397d99fa09b0687c7">&#9670;&#160;</a></span>pluginsHandleGlobalKey()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int pluginsHandleGlobalKey </td>
+          <td>(</td>
+          <td class="paramtype">unsigned char</td>          <td class="paramname"><span class="paramname"><em>code</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="gaf8a22c5f040f52588b876ddefd6ddd1a" name="gaf8a22c5f040f52588b876ddefd6ddd1a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf8a22c5f040f52588b876ddefd6ddd1a">&#9670;&#160;</a></span>pluginsHandleKey()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int pluginsHandleKey </td>
+          <td>(</td>
+          <td class="paramtype">unsigned char</td>          <td class="paramname"><span class="paramname"><em>code</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -660,6 +805,27 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ga11807a05e9daa4a5428aa6381e805375" name="ga11807a05e9daa4a5428aa6381e805375"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga11807a05e9daa4a5428aa6381e805375">&#9670;&#160;</a></span>scmDeleteCurrentLine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SCM scmDeleteCurrentLine </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Delete the line under the cursor. </p>
+<dl class="section note"><dt>Note</dt><dd>Scheme procedure: delete-current-line! </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><code>SCM_BOOL_T</code>. </dd></dl>
+
+</div>
+</div>
 <a id="ga2c4d4c699c6bde194c2f057be465f8ee" name="ga2c4d4c699c6bde194c2f057be465f8ee"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga2c4d4c699c6bde194c2f057be465f8ee">&#9670;&#160;</a></span>scmDeleteLine()</h2>
 
@@ -684,6 +850,48 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><code>SCM_BOOL_T</code> on success, <code>SCM_BOOL_F</code> if out of range. </dd></dl>
+
+</div>
+</div>
+<a id="ga03a2246e117f70098d433772ed45ca0e" name="ga03a2246e117f70098d433772ed45ca0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga03a2246e117f70098d433772ed45ca0e">&#9670;&#160;</a></span>scmDeleteToEol()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SCM scmDeleteToEol </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Delete from the cursor to the end of the current line. </p>
+<dl class="section note"><dt>Note</dt><dd>Scheme procedure: delete-to-eol! </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><code>SCM_BOOL_T</code>. </dd></dl>
+
+</div>
+</div>
+<a id="ga31b33da1b6d9235c03d272ae6f1ae0c9" name="ga31b33da1b6d9235c03d272ae6f1ae0c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga31b33da1b6d9235c03d272ae6f1ae0c9">&#9670;&#160;</a></span>scmFind()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SCM scmFind </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Start interactive forward search. </p>
+<dl class="section note"><dt>Note</dt><dd>Scheme procedure: find! </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><code>SCM_BOOL_T</code>. </dd></dl>
 
 </div>
 </div>
@@ -884,6 +1092,27 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ga49e170f18ef695b829c04fa3c3030337" name="ga49e170f18ef695b829c04fa3c3030337"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga49e170f18ef695b829c04fa3c3030337">&#9670;&#160;</a></span>scmInsertTimestamp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SCM scmInsertTimestamp </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Insert the current timestamp at the cursor. </p>
+<dl class="section note"><dt>Note</dt><dd>Scheme procedure: insert-timestamp! </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><code>SCM_BOOL_T</code>. </dd></dl>
+
+</div>
+</div>
 <a id="ga0607204678802489858c34b3e4862c46" name="ga0607204678802489858c34b3e4862c46"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga0607204678802489858c34b3e4862c46">&#9670;&#160;</a></span>scmListBindings()</h2>
 
@@ -949,6 +1178,48 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section return"><dt>Returns</dt><dd><code>SCM_BOOL_T</code>. </dd></dl>
+
+</div>
+</div>
+<a id="gaf6247e2ca2ec8d01d6c86cdc4487c81f" name="gaf6247e2ca2ec8d01d6c86cdc4487c81f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf6247e2ca2ec8d01d6c86cdc4487c81f">&#9670;&#160;</a></span>scmMoveEnd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SCM scmMoveEnd </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Move the cursor to the end of the current line. </p>
+<dl class="section note"><dt>Note</dt><dd>Scheme procedure: move-end! </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><code>SCM_BOOL_T</code>. </dd></dl>
+
+</div>
+</div>
+<a id="ga4b163bd60bf3ed35b075d32d5800b081" name="ga4b163bd60bf3ed35b075d32d5800b081"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4b163bd60bf3ed35b075d32d5800b081">&#9670;&#160;</a></span>scmMoveHome()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SCM scmMoveHome </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Move the cursor to the start of the current line. </p>
+<dl class="section note"><dt>Note</dt><dd>Scheme procedure: move-home! </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd><code>SCM_BOOL_T</code>. </dd></dl>
 
 </div>
@@ -1049,6 +1320,90 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ga35b8ca02e98f20805dbfc2d5a6d61207" name="ga35b8ca02e98f20805dbfc2d5a6d61207"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga35b8ca02e98f20805dbfc2d5a6d61207">&#9670;&#160;</a></span>scmOpenPrompt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SCM scmOpenPrompt </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Prompt for a path and open it. </p>
+<dl class="section note"><dt>Note</dt><dd>Scheme procedure: open-prompt! </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><code>SCM_BOOL_T</code>. </dd></dl>
+
+</div>
+</div>
+<a id="gad022b8459af2e28f66f6ef639af168be" name="gad022b8459af2e28f66f6ef639af168be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad022b8459af2e28f66f6ef639af168be">&#9670;&#160;</a></span>scmOpenRepl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SCM scmOpenRepl </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Open the one-line Scheme prompt. </p>
+<dl class="section note"><dt>Note</dt><dd>Scheme procedure: open-repl! </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><code>SCM_BOOL_T</code>. </dd></dl>
+
+</div>
+</div>
+<a id="gaf4a8628ec57ad699f29c83b8bacdee73" name="gaf4a8628ec57ad699f29c83b8bacdee73"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf4a8628ec57ad699f29c83b8bacdee73">&#9670;&#160;</a></span>scmPageDown()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SCM scmPageDown </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Move the cursor down by one screen. </p>
+<dl class="section note"><dt>Note</dt><dd>Scheme procedure: page-down! </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><code>SCM_BOOL_T</code>. </dd></dl>
+
+</div>
+</div>
+<a id="ga684918b4801a54cefa780936216415b6" name="ga684918b4801a54cefa780936216415b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga684918b4801a54cefa780936216415b6">&#9670;&#160;</a></span>scmPageUp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SCM scmPageUp </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Move the cursor up by one screen. </p>
+<dl class="section note"><dt>Note</dt><dd>Scheme procedure: page-up! </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><code>SCM_BOOL_T</code>. </dd></dl>
+
+</div>
+</div>
 <a id="ga43f3f33f408bfcbf051164eb444b661b" name="ga43f3f33f408bfcbf051164eb444b661b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga43f3f33f408bfcbf051164eb444b661b">&#9670;&#160;</a></span>scmPathDirectory()</h2>
 
@@ -1145,6 +1500,27 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ga91b76d4732c1e5a765f541b3e89eaef0" name="ga91b76d4732c1e5a765f541b3e89eaef0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga91b76d4732c1e5a765f541b3e89eaef0">&#9670;&#160;</a></span>scmQuit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SCM scmQuit </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Quit the editor, confirming first when a buffer is dirty. </p>
+<dl class="section note"><dt>Note</dt><dd>Scheme procedure: quit! </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><code>SCM_BOOL_T</code> when quit is still pending confirmation. </dd></dl>
+
+</div>
+</div>
 <a id="ga17dcd73112f11fba64f052bea30524c0" name="ga17dcd73112f11fba64f052bea30524c0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga17dcd73112f11fba64f052bea30524c0">&#9670;&#160;</a></span>scmRefreshScreen()</h2>
 
@@ -1186,6 +1562,33 @@ Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">spec</td><td>Scheme alist with name, match, keywords, types, comments, and flags. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><code>SCM_BOOL_T</code> on success, <code>SCM_BOOL_F</code> on failure. </dd></dl>
+
+</div>
+</div>
+<a id="ga6c34244b8fc3844e7b54acbf948ef8fa" name="ga6c34244b8fc3844e7b54acbf948ef8fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6c34244b8fc3844e7b54acbf948ef8fa">&#9670;&#160;</a></span>scmRegisterTemplate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SCM scmRegisterTemplate </td>
+          <td>(</td>
+          <td class="paramtype">SCM</td>          <td class="paramname"><span class="paramname"><em>spec</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Register or replace a template definition. </p>
+<dl class="section note"><dt>Note</dt><dd>Scheme procedure: register-template! spec </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">spec</td><td>Scheme alist with name, key, and either path or generator. </td></tr>
   </table>
   </dd>
 </dl>

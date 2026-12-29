@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['notes_5ftemplate_0',['notes_template',['../group__templates.html#ga0a1693fe4b42ef37f39f212ff968bae8',1,'notes_template:&#160;main.c'],['../group__templates.html#ga0a1693fe4b42ef37f39f212ff968bae8',1,'notes_template:&#160;main.c']]],
-  ['numrows_1',['numrows',['../structeditorBuffer.html#aa840016d1c472ffc895e1786e7e10fc5',1,'editorBuffer']]],
-  ['nwindows_2',['nwindows',['../structeditorConfig.html#a25423b191bb0d983dc6c50262550ce9d',1,'editorConfig']]]
+  ['matches_0',['matches',['../structsyntax__plugin__entry.html#a66aa425ef361da4085a009db9768c00a',1,'syntax_plugin_entry']]],
+  ['multiline_5fcomment_5fend_1',['multiline_comment_end',['../structeditorSyntax.html#a6310768257d27ae917f33dbbe745dad3',1,'editorSyntax']]],
+  ['multiline_5fcomment_5fstart_2',['multiline_comment_start',['../structeditorSyntax.html#a8522bb0875d6b99b0e74876795cbe23a',1,'editorSyntax']]]
 ];

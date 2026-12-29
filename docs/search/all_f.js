@@ -2,7 +2,7 @@ var searchData=
 [
   ['page_5fdown_0',['PAGE_DOWN',['../group__core.html#ggafc98e1836253d54640dce00e325aa284a714c5d27586a8bcbab274d9176da1539',1,'ze.h']]],
   ['page_5fup_1',['PAGE_UP',['../group__core.html#ggafc98e1836253d54640dce00e325aa284a0442824c041b9618cd7c512205e7e6dc',1,'ze.h']]],
-  ['path_2',['path',['../structsyntax__plugin__entry.html#a5e52e14eae9cb895839ef0a88212a610',1,'syntax_plugin_entry']]],
+  ['path_2',['path',['../structtemplate__entry.html#aac864e342a74cf8c26a5eb981b1b99f7',1,'template_entry::path'],['../structsyntax__plugin__entry.html#a5e52e14eae9cb895839ef0a88212a610',1,'syntax_plugin_entry::path']]],
   ['plugin_20system_3',['Plugin System',['../index.html#autotoc_md9',1,'']]],
   ['plugins_4',['Plugins',['../index.html#autotoc_md10',1,'Example Plugins'],['../group__plugins.html',1,'Plugins']]],
   ['plugins_2ec_5',['plugins.c',['../plugins_8c.html',1,'']]],
@@ -11,9 +11,11 @@ var searchData=
   ['pluginsenterdirectorymode_8',['pluginsEnterDirectoryMode',['../group__plugins.html#ga238811fe49f4f4f3967d90a69791b3a6',1,'plugins.c']]],
   ['pluginsfreesyntaxindex_9',['pluginsFreeSyntaxIndex',['../group__plugins.html#ga0eb73339addef7f3a927cff66bebcfce',1,'pluginsFreeSyntaxIndex(void):&#160;plugins.c'],['../group__plugins.html#ga0eb73339addef7f3a927cff66bebcfce',1,'pluginsFreeSyntaxIndex(void):&#160;plugins.c']]],
   ['pluginsgethook_10',['pluginsGetHook',['../group__plugins.html#ga55ad8c5cfa0f6c6eb6870755911782b2',1,'plugins.c']]],
-  ['pluginshandlekey_11',['pluginsHandleKey',['../group__plugins.html#gaf8a22c5f040f52588b876ddefd6ddd1a',1,'plugins.c']]],
-  ['postdiropenhook_12',['postDirOpenHook',['../group__hooks.html#ga53fec65de92e3d5cef372a6fd2688f77',1,'hooks.c']]],
-  ['postfileopenhook_13',['postFileOpenHook',['../group__hooks.html#ga7250e3911ca2da5cb71c8d9c2876f598',1,'hooks.c']]],
-  ['prediropenhook_14',['preDirOpenHook',['../group__hooks.html#gad5643796e421d6b8a399d49162daffeb',1,'hooks.c']]],
-  ['prefileopenhook_15',['preFileOpenHook',['../group__hooks.html#gaf180c32fade55342e0db51f7a881eada',1,'hooks.c']]]
+  ['pluginshandledirectorykey_11',['pluginsHandleDirectoryKey',['../group__plugins.html#ga59b910976722f61a55a258cee65f8dcb',1,'plugins.c']]],
+  ['pluginshandleglobalkey_12',['pluginsHandleGlobalKey',['../group__plugins.html#gab6b0a98bd455beb397d99fa09b0687c7',1,'pluginsHandleGlobalKey(unsigned char code):&#160;plugins.c'],['../group__plugins.html#gab6b0a98bd455beb397d99fa09b0687c7',1,'pluginsHandleGlobalKey(unsigned char code):&#160;plugins.c']]],
+  ['pluginshandlekey_13',['pluginsHandleKey',['../group__plugins.html#gaf8a22c5f040f52588b876ddefd6ddd1a',1,'pluginsHandleKey(unsigned char code):&#160;plugins.c'],['../group__plugins.html#gaf8a22c5f040f52588b876ddefd6ddd1a',1,'pluginsHandleKey(unsigned char code):&#160;plugins.c']]],
+  ['postdiropenhook_14',['postDirOpenHook',['../group__hooks.html#ga53fec65de92e3d5cef372a6fd2688f77',1,'hooks.c']]],
+  ['postfileopenhook_15',['postFileOpenHook',['../group__hooks.html#ga7250e3911ca2da5cb71c8d9c2876f598',1,'hooks.c']]],
+  ['prediropenhook_16',['preDirOpenHook',['../group__hooks.html#gad5643796e421d6b8a399d49162daffeb',1,'hooks.c']]],
+  ['prefileopenhook_17',['preFileOpenHook',['../group__hooks.html#gaf180c32fade55342e0db51f7a881eada',1,'hooks.c']]]
 ];

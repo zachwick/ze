@@ -1,5 +1,4 @@
 var templates_8h =
 [
-    [ "notes_template", "group__templates.html#ga0a1693fe4b42ef37f39f212ff968bae8", null ],
-    [ "readme_template", "group__templates.html#ga979bee5cd42f1961ef57cc551a09d888", null ]
+    [ "scmRegisterTemplate", "group__templates.html#ga6c34244b8fc3844e7b54acbf948ef8fa", null ]
 ];

@@ -104,7 +104,7 @@ Installation</h1>
 </div><!-- fragment --><p>Once you have a local clone of the repo, you must edit the path supplied to <span class="tt">scm_c_primitive_load</span> in the <span class="tt"><a class="el" href="main_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title="Start raw mode, Guile, plugins, optional file argv[1], main loop.">main</a></span> method to match wherever your local <span class="tt">zerc.scm</span> configuration file is located. A common practice is to copy the example configuration file from the repo into a <span class="tt">.ze</span> directory in your home directory. You can do this by the following:</p>
 <div class="fragment"><div class="line">mkdir ~/.ze</div>
 <div class="line">cp path/to/local/clone/zerc.scm ~/.ze/</div>
-</div><!-- fragment --><p>You should also copy the example file templates into this newly created <span class="tt">~/.ze</span> directory, and ensure that the paths for those templates in your <span class="tt">zerc.scm</span> match wherever you put the template files.</p>
+</div><!-- fragment --><p>You should also copy the example file templates into this newly created <span class="tt">~/.ze</span> directory. The template plugins under <span class="tt">~/.ze/plugins/templates/</span> read those files.</p>
 <div class="fragment"><div class="line">cp -R templates ~/.ze/templates</div>
 </div><!-- fragment --><p>Finally, simply invoke <span class="tt">make install</span> to build ze and put the resulting binary in your PATH.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
@@ -119,6 +119,7 @@ Documentation</h2>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
 Default Keybindings</h1>
+<p>The shipped chords are bound by <span class="tt">~/.ze/plugins/keymap.scm</span> through <span class="tt">bind-key</span>. <span class="tt">~/.ze/zerc.scm</span> and later plugins can replace or remove any of them.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">chord  </th><th class="markdownTableHeadNone">name  </th><th class="markdownTableHeadNone">description  </th></tr>
@@ -203,11 +204,13 @@ Plugin System</h2>
 <p>ze supports Guile Scheme plugins that are automatically loaded at startup.</p>
 <ul>
 <li><b>Location</b>: Place <span class="tt">.scm</span> files in <span class="tt">~/.ze/plugins</span>. All non-hidden <span class="tt">.scm</span> files in that directory are loaded when ze starts.</li>
+<li><b>Default keymap</b>: <span class="tt">~/.ze/plugins/keymap.scm</span> binds the shipped chords with <span class="tt">bind-key</span>. It loads before <span class="tt">~/.ze/zerc.scm</span> and the other plugins, so either of those can replace a default.</li>
 <li><b>Syntax plugins</b>: Language highlighting lives in <span class="tt">~/.ze/plugins/syntax/*.scm</span>. At startup ze only reads each file's <span class="tt">(syntax-plugin-matches ...)</span> form. Keyword lists and the rest of the plugin load the first time a matching file is opened.</li>
-<li><b>Examples</b>: <span class="tt">make install</span> will create <span class="tt">~/.ze/plugins</span> and copy the example plugins from this repo into it, including <span class="tt">plugins/syntax/</span> and <span class="tt">directory.scm</span>. Existing installs need those files copied in before highlighting and Directory Mode work.</li>
+<li><b>Template plugins</b>: Templates live in <span class="tt">~/.ze/plugins/templates/*.scm</span>. Each file calls <span class="tt">register-template!</span>.</li>
+<li><b>Examples</b>: <span class="tt">make install</span> will create <span class="tt">~/.ze/plugins</span> and copy the example plugins from this repo into it, including <span class="tt">plugins/syntax/</span>, <span class="tt">plugins/templates/</span>, <span class="tt">keymap.scm</span>, and <span class="tt">directory.scm</span>. Existing installs need those files copied in before highlighting, Directory Mode, the default keymap, and templates work.</li>
 <li><b>Key bindings</b>: Use <span class="tt">(bind-key key-spec procedure)</span> to bind keys from Scheme.<ul>
-<li>Key specs can be a single character (e.g., <span class="tt">"y"</span>) or a Control chord like <span class="tt">"C-y"</span> or <span class="tt">"C-]"</span>.</li>
-<li>Plugin key bindings are checked before built-in handlers. If a plugin handles a key, ze skips the built-in action for that keypress.</li>
+<li>Key specs can be a single character (e.g., <span class="tt">"y"</span>) or a Control chord like <span class="tt">"C-y"</span>, <span class="tt">"C-]"</span>, <span class="tt">"C-|"</span>, <span class="tt">"C-_"</span>, or <span class="tt">"C-+"</span>.</li>
+<li>Directory Mode bindings run first. Otherwise a <span class="tt">bind-key</span> procedure runs when one is bound. An unbound printable character is inserted.</li>
 <li><span class="tt">(bind-directory-key! key-spec procedure)</span> binds a key that runs only while the focused buffer is a directory listing. Directory bindings are checked before global plugin bindings.</li>
 </ul>
 </li>
@@ -223,12 +226,14 @@ Plugin System</h2>
 </div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
 Example Plugins</h3>
 <ul>
-<li><b>hello.scm</b> (<span class="tt">C-z</span>): Sets a friendly status message to demonstrate key binding (uses <span class="tt">C-z</span> so built-in <span class="tt">C-y</span> remains previous-window).</li>
+<li><b>hello.scm</b> (<span class="tt">C-z</span>): Sets a friendly status message to demonstrate key binding (uses <span class="tt">C-z</span> so the default <span class="tt">C-y</span> previous-window chord remains available).</li>
 <li><b>format.scm</b> (<span class="tt">C-l</span>): Trims trailing whitespace from all lines in the buffer and reports how many lines changed.</li>
 <li><b>go-to-line.scm</b> (<span class="tt">C-g</span>): Prompts for a line number and moves the cursor there, refreshing the screen.</li>
 <li><b>file-header.scm</b> (<span class="tt">C-,</span>): Inserts a simple 3-line header at the top with file name and detected type; moves cursor below header.</li>
 <li><b>save-and-format.scm</b> (hook): Implements <span class="tt">postSaveHook</span> to trim trailing whitespace after saving; if changes were made it re-saves and refreshes the screen, returning a summary string.</li>
 <li><b>directory.scm</b>: Makes directory listings interactive Directory Mode buffers. Directory names are blue and file names use the default color. Enter opens a file, expands or collapses a subdirectory, and <span class="tt">/</span> filters the visible names. Existing installs need this file copied into <span class="tt">~/.ze/plugins</span>.</li>
+<li><b>keymap.scm</b>: Binds the shipped default chords. Existing installs need this file copied into <span class="tt">~/.ze/plugins</span> before those chords work.</li>
+<li><b>templates/</b>: Registers the Notes and README templates. Existing installs need this directory copied into <span class="tt">~/.ze/plugins</span>.</li>
 </ul>
 <p>You can remove or modify these by editing/deleting the corresponding files under <span class="tt">~/.ze/plugins</span>.</p>
 <p>Language highlighting plugins live under <span class="tt">plugins/syntax/</span>:</p>
@@ -323,6 +328,15 @@ Scheme API (bindings)</h3>
 <li><span class="tt">bind-directory-key!(key-spec, procedure)</span> — bind a key that runs only while a directory listing is focused.</li>
 <li><span class="tt">unbind-key(key-spec)</span> — remove a key binding.</li>
 <li><span class="tt">list-bindings()</span> — returns a list of <span class="tt">(key . procedure)</span> pairs.</li>
+<li><span class="tt">quit!()</span> — quit, confirming first when a buffer has unsaved changes.</li>
+<li><span class="tt">open-prompt!()</span> — prompt for a path and open it.</li>
+<li><span class="tt">find!()</span> — start interactive forward search.</li>
+<li><span class="tt">open-repl!()</span> — open the one-line Scheme prompt.</li>
+<li><span class="tt">insert-timestamp!()</span> — insert the current timestamp at the cursor.</li>
+<li><span class="tt">delete-current-line!()</span> — delete the line under the cursor.</li>
+<li><span class="tt">delete-to-eol!()</span> — delete from the cursor to the end of the current line.</li>
+<li><span class="tt">page-up!()</span> / <span class="tt">page-down!()</span> — move the cursor by one screen.</li>
+<li><span class="tt">move-home!()</span> / <span class="tt">move-end!()</span> — move to the start or end of the current line.</li>
 </ul>
 </li>
 <li><b>Buffer content</b><ul>
@@ -386,34 +400,19 @@ Scheme API (bindings)</h3>
 </li>
 <li><b>Templates</b><ul>
 <li><span class="tt">clone-template!()</span> — invoke the template cloning prompt.</li>
+<li><span class="tt">register-template!(spec)</span> — register or replace a template from an alist with <span class="tt">name</span>, <span class="tt">key</span>, and either <span class="tt">path</span> or <span class="tt">generator</span>.</li>
 </ul>
 </li>
 </ul>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
 Templates</h2>
-<p>To add a new template, you must make changes in three places in <span class="tt">ze.c</span> and one place in your <span class="tt">zerc.scm</span> configuration file.</p>
-<p>First, in <span class="tt">ze.c</span>, you must define a global variable of type <span class="tt">char*</span> that is initialized to an empty string. This variable should probably have a name like "my_new_template" or something similarly self-documenting. If we're adding an email template for instance, I'd add the following around line 90 in <span class="tt">ze.c</span> (where <span class="tt"><a class="el" href="group__templates.html#ga0a1693fe4b42ef37f39f212ff968bae8">notes_template</a></span> and <span class="tt"><a class="el" href="group__templates.html#ga979bee5cd42f1961ef57cc551a09d888">readme_template</a></span> are defined)</p>
-<div class="fragment"><div class="line"><span class="keywordtype">char</span>* email_template = <span class="stringliteral">&quot;&quot;</span>;</div>
-</div><!-- fragment --><p>Next, you must also add your new template as an option in the <span class="tt"><a class="el" href="group__fileio.html#gad29870caec9105592288383963af8a14">editorCloneTemplate</a></span> method in <span class="tt">ze.c</span>. You should do this by adding your new template as an option in the prompt, and by adding a new "else if" block to the large if/elseif/else block in that method. Continuing the example of adding an email template, I'd replace the line around line 871 that currently reads</p>
-<div class="fragment"><div class="line"><span class="keywordtype">char</span> *<span class="keyword">template</span> = <a class="code hl_function" href="group__input.html#ga4de965d803aea82e894820b40e0ed097">editorPrompt</a>(<span class="stringliteral">&quot;Select Template: (N)otes | (R)eadme &quot;</span>, NULL);</div>
-<div class="ttc" id="agroup__input_html_ga4de965d803aea82e894820b40e0ed097"><div class="ttname"><a href="group__input.html#ga4de965d803aea82e894820b40e0ed097">editorPrompt</a></div><div class="ttdeci">char * editorPrompt(char *prompt, void(*callback)(char *, int))</div><div class="ttdef"><b>Definition</b> input.c:25</div></div>
-</div><!-- fragment --><p> with a new prompt that includes the new email template:</p>
-<div class="fragment"><div class="line"><span class="keywordtype">char</span> *<span class="keyword">template</span> = <a class="code hl_function" href="group__input.html#ga4de965d803aea82e894820b40e0ed097">editorPrompt</a>(<span class="stringliteral">&quot;Select Template: (N)otes | (R)eadme | (E)mail&quot;</span>, NULL);</div>
-</div><!-- fragment --><p>The "else if" block that needs to be added after the last "else if" but before the final "else" block would then look like the following:</p>
-<div class="fragment"><div class="line"><span class="keywordflow">else</span> <span class="keywordflow">if</span> (strcasecmp(<span class="keyword">template</span>, <span class="stringliteral">&quot;e&quot;</span>) == 0) {</div>
-<div class="line">   <a class="code hl_function" href="group__status.html#ga507fc962f80d3c43c23718965348520e">editorSetStatusMessage</a>(<span class="stringliteral">&quot;Load Email template&quot;</span>);</div>
-<div class="line">   templateFile = fopen(email_template, <span class="stringliteral">&quot;r&quot;</span>);</div>
-<div class="line"> }</div>
-<div class="ttc" id="agroup__status_html_ga507fc962f80d3c43c23718965348520e"><div class="ttname"><a href="group__status.html#ga507fc962f80d3c43c23718965348520e">editorSetStatusMessage</a></div><div class="ttdeci">void editorSetStatusMessage(const char *fmt,...)</div><div class="ttdoc">Set the transient status message using printf-style formatting.</div><div class="ttdef"><b>Definition</b> status.c:28</div></div>
-</div><!-- fragment --><p>Note that <span class="tt">email_template</span> here should match whatever you named your global varible in the first step.</p>
-<p>The actual filepath to your new template file is defined in your <span class="tt">zerc.scm</span> configuration file. You'll need to define a Guile variable that is a string of the path of your template file. To do this, you need to add a line like the following to your <span class="tt">zerc.scm</span> file and ensure that the stringified path is correct.</p>
-<div class="fragment"><div class="line">(define email_template &#39;&quot;/Users/zwick/.ze/templates/email&quot;)</div>
-</div><!-- fragment --><p>Finally, the last edit to make will be in the <span class="tt"><a class="el" href="main_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title="Start raw mode, Guile, plugins, optional file argv[1], main loop.">main</a></span> method defined in <span class="tt">ze.c</span>. You'll need to write the three lines of C code that read in the Guile variable that you defined in your <span class="tt">zerc.scm</span> configuration file which contains the filepath of your new template. To do this, you'll first need to define a new variable of type <span class="tt">SCM</span> to hold the Guile variable read from your <span class="tt">zerc.scm</span> configuration file.</p>
-<div class="fragment"><div class="line">SCM email_template_scm;</div>
-</div><!-- fragment --><p>You'll then need to write the two lines of C code that can read the Guile code and convert it into the correct C type.</p>
-<div class="fragment"><div class="line">email_template_scm = scm_variable_ref(scm_c_lookup(<span class="stringliteral">&quot;email_template&quot;</span>));</div>
-<div class="line">email_template = scm_to_locale_string(email_template_scm);  </div>
-</div><!-- fragment --><p>After you've made these four changes, you can simply invoke <span class="tt">make install</span> to build and install your new version of ze that contains your new template.</p>
+<p><span class="tt">CTRL-t</span> prompts for a registered template and inserts it at the end of the current buffer. Notes and README are registered by <span class="tt">~/.ze/plugins/templates/notes.scm</span> and <span class="tt">~/.ze/plugins/templates/readme.scm</span>.</p>
+<p>Add a template by creating a new <span class="tt">.scm</span> file in <span class="tt">~/.ze/plugins/templates/</span>:</p>
+<div class="fragment"><div class="line">(register-template!</div>
+<div class="line"> `((name . &quot;Email&quot;)</div>
+<div class="line">   (key . &quot;e&quot;)</div>
+<div class="line">   (path . ,(string-append (getenv &quot;HOME&quot;) &quot;/.ze/templates/email&quot;))))</div>
+</div><!-- fragment --><p>A <span class="tt">generator</span> procedure can return the template text instead of naming a <span class="tt">path</span>. Re-registering the same <span class="tt">name</span> replaces that template.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
 License</h1>
 <p>ze is copyright 2018, 2019, 2020, 2025 zach wick <a href="#" onclick="location.href='mai'+'lto:'+'zac'+'h@'+'zac'+'hw'+'ick'+'.c'+'om'; return false;">zach@<span class="obfuscator">.nosp@m.</span>zach<span class="obfuscator">.nosp@m.</span>wick.<span class="obfuscator">.nosp@m.</span>com</a> and is licensed under the GNU GPLv3 or later. You can find a copy of the GNU GPLv3 included in the project as the file named <a href="https://github.com/zachwick/genie/blob/master/LICENSE">License</a>. </p>

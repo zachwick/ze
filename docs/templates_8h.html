@@ -92,30 +92,29 @@ $(function(){initNavTree('templates_8h.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>External template file paths populated at runtime.  
+<p>Template registry loaded from Scheme plugins.  
 <a href="#details">More...</a></p>
-<div class="textblock"><div class="dynheader">
-This graph shows which files directly or indirectly include this file:</div>
+<div class="textblock"><code>#include &lt;libguile.h&gt;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Include dependency graph for templates.h:</div>
 <div class="dyncontent">
-<div class="center"><img src="templates_8h__dep__incl.png" border="0" usemap="#ainclude_2templates_8hdep" loading="lazy" alt=""/></div>
-<map name="ainclude_2templates_8hdep" id="ainclude_2templates_8hdep">
-<area shape="rect" title="External template file paths populated at runtime." alt="" coords="30,5,180,33"/>
-<area shape="rect" href="fileio_8c.html" title="Load/save paths into the focused buffer; serialize rows for hooks." alt="" coords="5,81,93,109"/>
-<area shape="poly" title=" " alt="" coords="88,45,61,82,57,79,83,46"/>
-<area shape="rect" href="main_8c.html" title="Program entry point, Guile registration, and initEditor()." alt="" coords="117,81,205,109"/>
-<area shape="poly" title=" " alt="" coords="125,43,154,81,148,80,123,48"/>
+<div class="center"><img src="templates_8h__incl.png" border="0" usemap="#ainclude_2templates_8h" loading="lazy" alt=""/></div>
+<map name="ainclude_2templates_8h" id="ainclude_2templates_8h">
+<area shape="rect" title="Template registry loaded from Scheme plugins." alt="" coords="5,5,156,33"/>
+<area shape="rect" title=" " alt="" coords="40,81,121,109"/>
+<area shape="poly" title=" " alt="" coords="82,32,83,66,78,65,79,36"/>
 </map>
 </div>
 </div>
 <p><a href="templates_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
-Variables</h2></td></tr>
-<tr class="memitem:ga0a1693fe4b42ef37f39f212ff968bae8" id="r_ga0a1693fe4b42ef37f39f212ff968bae8"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__templates.html#ga0a1693fe4b42ef37f39f212ff968bae8">notes_template</a></td></tr>
-<tr class="memitem:ga979bee5cd42f1961ef57cc551a09d888" id="r_ga979bee5cd42f1961ef57cc551a09d888"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__templates.html#ga979bee5cd42f1961ef57cc551a09d888">readme_template</a></td></tr>
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ga6c34244b8fc3844e7b54acbf948ef8fa" id="r_ga6c34244b8fc3844e7b54acbf948ef8fa"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__templates.html#ga6c34244b8fc3844e7b54acbf948ef8fa">scmRegisterTemplate</a> (SCM spec)</td></tr>
+<tr class="memdesc:ga6c34244b8fc3844e7b54acbf948ef8fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register or replace a template definition.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>External template file paths populated at runtime. </p>
+<div class="textblock"><p>Template registry loaded from Scheme plugins. </p>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

@@ -5,5 +5,7 @@ var searchData=
   ['len_2',['len',['../structabuf.html#a748e008a610fd3a64b17be2316920836',1,'abuf']]],
   ['license_3',['License',['../index.html#autotoc_md15',1,'']]],
   ['loaded_4',['loaded',['../structsyntax__plugin__entry.html#accf13b14c1548b606f5bbaa932a4d651',1,'syntax_plugin_entry']]],
-  ['loadplugins_5',['loadPlugins',['../group__plugins.html#ga0c41183a4c941f3e63462920444c932d',1,'plugins.c']]]
+  ['loadkeymap_5',['loadKeymap',['../group__plugins.html#ga0034a2b3a1bbb58d45d7f5dee3fe3490',1,'plugins.c']]],
+  ['loadplugins_6',['loadPlugins',['../group__plugins.html#ga0c41183a4c941f3e63462920444c932d',1,'plugins.c']]],
+  ['loadtemplateplugins_7',['loadTemplatePlugins',['../group__plugins.html#ga80c5e7a9e5537c12fe80775d83f22c47',1,'plugins.c']]]
 ];

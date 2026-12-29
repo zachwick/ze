@@ -1,11 +1,10 @@
 var searchData=
 [
-  ['screencols_0',['screencols',['../structeditorWindow.html#a0f29a62def4cb89ac915992bf2eeba73',1,'editorWindow::screencols'],['../structeditorConfig.html#add2abe72c5a79e1a970e9307d3766771',1,'editorConfig::screencols']]],
-  ['screenrows_1',['screenrows',['../structeditorWindow.html#a4efb2648f01948e72ead3008bd5646b9',1,'editorWindow::screenrows'],['../structeditorConfig.html#abd11781d9fa965c2a42f3be434a93a9a',1,'editorConfig::screenrows']]],
-  ['singleline_5fcomment_5fstart_2',['singleline_comment_start',['../structeditorSyntax.html#ae434d983f2cedd87d65b7484ff133afd',1,'editorSyntax']]],
-  ['size_3',['size',['../structerow.html#a1772d11858b58625c6ab082d8e0dd166',1,'erow']]],
-  ['split_5faxis_4',['split_axis',['../structeditorConfig.html#aabeaa9e75568df31d63cf02184c254aa',1,'editorConfig']]],
-  ['statusmsg_5',['statusmsg',['../structeditorConfig.html#ad2112c80aa5c2a13d49d4177d6b95640',1,'editorConfig']]],
-  ['statusmsg_5ftime_6',['statusmsg_time',['../structeditorConfig.html#a7df7ec5c35a31f9a0fea3fadbe5045ae',1,'editorConfig']]],
-  ['syntax_7',['syntax',['../structeditorBuffer.html#a4a81025f736af82bb061b89e45e6c1d5',1,'editorBuffer']]]
+  ['readonly_0',['readonly',['../structeditorBuffer.html#a8c874ee58c9f0fac975c466ef5a5b033',1,'editorBuffer']]],
+  ['render_1',['render',['../structerow.html#a10ba86f063a54e241396b24e5c582599',1,'erow']]],
+  ['row_2',['row',['../structeditorBuffer.html#a73b8706d19da629fb81142cc184fa8ed',1,'editorBuffer']]],
+  ['row0_3',['row0',['../structeditorWindow.html#a3446c3d44a1981cae16dd78df14b2cce',1,'editorWindow']]],
+  ['rowoff_4',['rowoff',['../structeditorBuffer.html#a75e6fea138124cf5695cd9618827d39b',1,'editorBuffer']]],
+  ['rsize_5',['rsize',['../structerow.html#ad0766333428570805c6ac3a4b756b237',1,'erow']]],
+  ['rx_6',['rx',['../structeditorBuffer.html#ac90d75b1277b6faf490dedb0b9b170f9',1,'editorBuffer']]]
 ];

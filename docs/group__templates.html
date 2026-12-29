@@ -101,56 +101,38 @@ Collaboration diagram for Templates:</div>
 </map>
 </div>
 <table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
-Variables</h2></td></tr>
-<tr class="memitem:ga0a1693fe4b42ef37f39f212ff968bae8" id="r_ga0a1693fe4b42ef37f39f212ff968bae8"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga0a1693fe4b42ef37f39f212ff968bae8">notes_template</a></td></tr>
-<tr class="memitem:ga979bee5cd42f1961ef57cc551a09d888" id="r_ga979bee5cd42f1961ef57cc551a09d888"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga979bee5cd42f1961ef57cc551a09d888">readme_template</a></td></tr>
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ga6c34244b8fc3844e7b54acbf948ef8fa" id="r_ga6c34244b8fc3844e7b54acbf948ef8fa"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga6c34244b8fc3844e7b54acbf948ef8fa">scmRegisterTemplate</a> (SCM spec)</td></tr>
+<tr class="memdesc:ga6c34244b8fc3844e7b54acbf948ef8fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register or replace a template definition.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
-<a id="ga0a1693fe4b42ef37f39f212ff968bae8" name="ga0a1693fe4b42ef37f39f212ff968bae8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga0a1693fe4b42ef37f39f212ff968bae8">&#9670;&#160;</a></span>notes_template</h2>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="ga6c34244b8fc3844e7b54acbf948ef8fa" name="ga6c34244b8fc3844e7b54acbf948ef8fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6c34244b8fc3844e7b54acbf948ef8fa">&#9670;&#160;</a></span>scmRegisterTemplate()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">char* notes_template</td>
+          <td class="memname">SCM scmRegisterTemplate </td>
+          <td>(</td>
+          <td class="paramtype">SCM</td>          <td class="paramname"><span class="paramname"><em>spec</em></span></td><td>)</td>
+          <td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel extern">extern</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
-<p>Path to the notes template (set in <span class="tt"><a class="el" href="main_8c.html" title="Program entry point, Guile registration, and initEditor().">main.c</a></span> via Scheme). </p>
 
-</div>
-</div>
-<a id="ga979bee5cd42f1961ef57cc551a09d888" name="ga979bee5cd42f1961ef57cc551a09d888"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga979bee5cd42f1961ef57cc551a09d888">&#9670;&#160;</a></span>readme_template</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">char* readme_template</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel extern">extern</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Path to the README template (set in <span class="tt"><a class="el" href="main_8c.html" title="Program entry point, Guile registration, and initEditor().">main.c</a></span> via Scheme). </p>
+<p>Register or replace a template definition. </p>
+<p>Register or replace a template from a Scheme alist.</p>
+<dl class="section note"><dt>Note</dt><dd>Scheme procedure: register-template! spec </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">spec</td><td>Scheme alist with name, key, and either path or generator. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><code>SCM_BOOL_T</code> on success, <code>SCM_BOOL_F</code> on failure. </dd></dl>
 
 </div>
 </div>
