@@ -70,7 +70,6 @@ void editor_layout_recompute(void) {
   E.screencols = E.term_cols;
 
   if (E.nwindows <= 1) {
-    E.windows[0].buffer_idx = 0;
     E.windows[0].row0 = 0;
     E.windows[0].col0 = 0;
     E.windows[0].screenrows = E.screenrows;
@@ -114,32 +113,24 @@ void editor_layout_recompute(void) {
   }
 }
 
-void editor_split_vertical(void) {
+static void editor_split(zeSplitAxis axis) {
   if (E.nwindows >= 2) {
     return;
   }
-  editor_buffer_init(&E.buffers[1]);
-  E.buffer_count = 2;
-  E.split_axis = ZE_SPLIT_VERTICAL;
-  E.windows[0].buffer_idx = 0;
-  E.windows[1].buffer_idx = 1;
+  int shown = E.windows[E.focus].buffer_idx;
+  E.split_axis = axis;
+  E.windows[1].buffer_idx = shown;
   E.nwindows = 2;
   E.focus = 1;
   editor_layout_recompute();
 }
 
+void editor_split_vertical(void) {
+  editor_split(ZE_SPLIT_VERTICAL);
+}
+
 void editor_split_horizontal(void) {
-  if (E.nwindows >= 2) {
-    return;
-  }
-  editor_buffer_init(&E.buffers[1]);
-  E.buffer_count = 2;
-  E.split_axis = ZE_SPLIT_HORIZONTAL;
-  E.windows[0].buffer_idx = 0;
-  E.windows[1].buffer_idx = 1;
-  E.nwindows = 2;
-  E.focus = 1;
-  editor_layout_recompute();
+  editor_split(ZE_SPLIT_HORIZONTAL);
 }
 
 void editor_next_window(void) {
@@ -156,6 +147,64 @@ void editor_prev_window(void) {
   E.focus = (E.focus + E.nwindows - 1) % E.nwindows;
 }
 
+void editor_next_buffer(void) {
+  if (E.buffer_count <= 1 || E.nwindows <= 0) {
+    return;
+  }
+  struct editorWindow *w = editor_focused_window();
+  w->buffer_idx = (w->buffer_idx + 1) % E.buffer_count;
+}
+
+void editor_prev_buffer(void) {
+  if (E.buffer_count <= 1 || E.nwindows <= 0) {
+    return;
+  }
+  struct editorWindow *w = editor_focused_window();
+  w->buffer_idx = (w->buffer_idx + E.buffer_count - 1) % E.buffer_count;
+}
+
+int editor_find_buffer_by_filename(const char *filename) {
+  if (filename == NULL) {
+    return -1;
+  }
+  for (int i = 0; i < E.buffer_count; i++) {
+    if (E.buffers[i].filename != NULL && strcmp(E.buffers[i].filename, filename) == 0) {
+      return i;
+    }
+  }
+  return -1;
+}
+
+int editor_focused_buffer_is_unused(void) {
+  struct editorBuffer *b = editor_current_buffer();
+  return b->filename == NULL && b->numrows == 0 && b->dirty == 0;
+}
+
+int editor_add_buffer(void) {
+  if (E.buffer_count >= ZE_MAX_BUFFERS) {
+    return -1;
+  }
+  int idx = E.buffer_count;
+  editor_buffer_init(&E.buffers[idx]);
+  E.buffer_count++;
+  return idx;
+}
+
+void editor_discard_last_buffer(void) {
+  if (E.buffer_count <= 1) {
+    return;
+  }
+  E.buffer_count--;
+  editor_buffer_clear(&E.buffers[E.buffer_count]);
+}
+
+void editor_show_buffer(int buffer_idx) {
+  if (buffer_idx < 0 || buffer_idx >= E.buffer_count || E.nwindows <= 0) {
+    return;
+  }
+  editor_focused_window()->buffer_idx = buffer_idx;
+}
+
 int editor_any_buffer_dirty(void) {
   for (int i = 0; i < E.buffer_count; i++) {
     if (E.buffers[i].dirty) {
@@ -166,36 +215,23 @@ int editor_any_buffer_dirty(void) {
 }
 
 /**
- * @brief Remove the focused pane when split if its buffer is clean; keep the other buffer full-screen.
- *
- * After unsplit, the surviving document always lives in @c buffers[0] so a later
- * split (which reinitializes @c buffers[1]) cannot discard it.
+ * @brief Remove the focused pane when split. Open buffers stay loaded.
  */
 int editor_try_close_window(void) {
   if (E.nwindows <= 1) {
     return 1;
   }
-  int close_idx = E.windows[E.focus].buffer_idx;
-  int survivor_idx = E.windows[1 - E.focus].buffer_idx;
-  if (E.buffers[close_idx].dirty) {
-    return 2;
-  }
-  editor_buffer_clear(&E.buffers[close_idx]);
-  if (survivor_idx != 0) {
-    E.buffers[0] = E.buffers[survivor_idx];
-    editor_buffer_init(&E.buffers[survivor_idx]);
-  }
+  int survivor_buf = E.windows[1 - E.focus].buffer_idx;
   E.nwindows = 1;
   E.focus = 0;
   E.split_axis = ZE_SPLIT_NONE;
-  E.windows[0].buffer_idx = 0;
-  E.buffer_count = 1;
+  E.windows[0].buffer_idx = survivor_buf;
   editor_layout_recompute();
   return 0;
 }
 
 void editor_shutdown(void) {
-  for (int i = 0; i < ZE_MAX_BUFFERS; i++) {
+  for (int i = 0; i < E.buffer_count; i++) {
     editor_buffer_clear(&E.buffers[i]);
   }
   E.buffer_count = 0;

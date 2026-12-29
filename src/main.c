@@ -68,7 +68,7 @@ void initEditor(void) {
 int main(int argc, char *argv[]) {
   enableRawMode();
   initEditor();
-  editorSetStatusMessage("HELP: C-o open | C-w save | C-s search | C-| split V | C-_ split H | C-u/C-y next/prev pane | C-c close pane | C-x guile | C-q quit");
+  editorSetStatusMessage("HELP: C-o open | C-w save | C-s search | C-| split V | C-_ split H | C-u/C-y next/prev pane | C-] next buffer | C-c close pane | C-x guile | C-q quit");
   scm_init_guile();
   initKeyBindings();
   SCM init_func;
@@ -116,6 +116,8 @@ int main(int argc, char *argv[]) {
   scm_c_define_gsubr("next-window!", 0, 0, 0, (scm_t_subr)&scmNextWindow);
   scm_c_define_gsubr("previous-window!", 0, 0, 0, (scm_t_subr)&scmPreviousWindow);
   scm_c_define_gsubr("close-window!", 0, 0, 0, (scm_t_subr)&scmCloseWindow);
+  scm_c_define_gsubr("next-buffer!", 0, 0, 0, (scm_t_subr)&scmNextBuffer);
+  scm_c_define_gsubr("previous-buffer!", 0, 0, 0, (scm_t_subr)&scmPreviousBuffer);
   loadPlugins();
   notes_template_scm = scm_variable_ref(scm_c_lookup("notes_template"));
   notes_template = scm_to_locale_string(notes_template_scm);

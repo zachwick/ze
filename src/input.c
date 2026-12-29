@@ -174,12 +174,12 @@ void editorProcessKeypress(void) {
   case CTRL_KEY('y'):
     editor_prev_window();
     break;
-  case CTRL_KEY('c'): {
-    int r = editor_try_close_window();
-    if (r == 2) {
-      editorSetStatusMessage("Cannot close window: buffer has unsaved changes");
-    }
-  } break;
+  case CTRL_KEY('c'):
+    editor_try_close_window();
+    break;
+  case CTRL_KEY(']'):
+    editor_next_buffer();
+    break;
   case CTRL_KEY('l'):
   case '\x1b':
     break;
