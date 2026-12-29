@@ -46,12 +46,13 @@ void editorSetStatusMessage(const char *fmt, ...) {
  * @post Status message and timestamp are updated.
  * @sa editorSetStatusMessage()
  */
-void scmEditorSetStatusMessage(SCM message) {
+SCM scmEditorSetStatusMessage(SCM message) {
   char *fmt = scm_to_locale_string(message);
   strncpy(E.statusmsg, fmt, sizeof(E.statusmsg) - 1);
   E.statusmsg[sizeof(E.statusmsg) - 1] = '\0';
   free(fmt);
   E.statusmsg_time = time(NULL);
+  return SCM_BOOL_T;
 }
 
 

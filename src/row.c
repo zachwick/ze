@@ -132,6 +132,7 @@ void editorInsertRow(struct editorBuffer *b, int at, char *s, size_t len) {
   b->row[at].render = NULL;
   b->row[at].hl = NULL;
   b->row[at].hl_open_comment = 0;
+  b->row[at].kind = ROW_KIND_NORMAL;
   editorUpdateRow(b, &b->row[at]);
   b->numrows++;
   b->dirty++;

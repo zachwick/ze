@@ -141,7 +141,8 @@ def main() -> int:
             b"\x1c",  # C-|
             b"\x0f",  # C-o
             second.encode() + b"\r",
-            b"\x03",  # C-c
+            b"\x03",  # C-c close buffer
+            b"\x1b[61;6u",  # Ctrl-+ close pane
             b"\x11",  # C-q
         ]
         for step in steps:

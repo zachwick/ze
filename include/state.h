@@ -94,6 +94,16 @@ int editor_add_buffer(void);
 void editor_discard_last_buffer(void);
 
 /**
+ * @brief Close the focused buffer and keep the window open.
+ *
+ * A dirty buffer is left loaded. Closing the last buffer clears it in place.
+ * Otherwise the focused window shows the previous buffer in the cyclic list.
+ *
+ * @return 0 if the buffer was closed, 1 if it is dirty and was kept.
+ */
+int editor_close_buffer(void);
+
+/**
  * @brief Point the focused window at @p buffer_idx.
  */
 void editor_show_buffer(int buffer_idx);

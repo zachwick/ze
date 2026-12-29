@@ -11,7 +11,7 @@
 #include <libguile.h>
 
 void editorSetStatusMessage(const char *fmt, ...);
-void scmEditorSetStatusMessage(SCM message);
+SCM scmEditorSetStatusMessage(SCM message);
 
 /** @} */
 

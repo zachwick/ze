@@ -232,6 +232,12 @@ void editorSyntaxShutdown(void) {
 void editorUpdateSyntax(struct editorBuffer *b, erow *row) {
   row->hl = realloc(row->hl, row->rsize);
   memset(row->hl, HL_NORMAL, row->rsize);
+  if (b->directory) {
+    if (row->kind == ROW_KIND_DIRECTORY && row->rsize > 0) {
+      memset(row->hl, HL_DIRECTORY, row->rsize);
+    }
+    return;
+  }
   if (b->syntax == NULL) {
     return;
   }
@@ -368,6 +374,7 @@ int editorSyntaxToColor(int hl) {
   case HL_NUMBER:
     return 31;
   case HL_MATCH:
+  case HL_DIRECTORY:
     return 34;
   default:
     return 37;

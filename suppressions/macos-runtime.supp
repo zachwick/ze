@@ -1547,3 +1547,125 @@
    fun:scm_init_guile
    fun:main
 }
+
+# Conservative GC scans GC_alloc_large's uninitialized stack when a later
+# plugin load needs a large allocation. Same class of noise as runtime_1/2.
+{
+   runtime_88
+   Memcheck:Value8
+   fun:GC_mark_and_push_stack
+   fun:GC_push_all_eager
+   fun:GC_default_push_other_roots
+   fun:GC_push_roots
+   fun:GC_mark_some
+   fun:GC_stopped_mark
+   fun:GC_try_to_collect_inner
+   fun:GC_collect_or_expand
+   fun:GC_alloc_large
+   fun:GC_generic_malloc.cold.1
+   fun:GC_generic_malloc
+   fun:GC_malloc_kind_global
+}
+
+{
+   runtime_89
+   Memcheck:Cond
+   fun:GC_mark_and_push_stack
+   fun:GC_push_all_eager
+   fun:GC_default_push_other_roots
+   fun:GC_push_roots
+   fun:GC_mark_some
+   fun:GC_stopped_mark
+   fun:GC_try_to_collect_inner
+   fun:GC_collect_or_expand
+   fun:GC_alloc_large
+   fun:GC_generic_malloc.cold.1
+   fun:GC_generic_malloc
+   fun:GC_malloc_kind_global
+}
+
+{
+   runtime_90
+   Memcheck:Value8
+   fun:GC_mark_from
+   fun:GC_mark_local
+   ...
+}
+
+{
+   runtime_91
+   Memcheck:Cond
+   fun:GC_mark_from
+   fun:GC_mark_local
+   ...
+}
+
+# Loading the larger directory plugin can collect during Guile allocation.
+# Conservative GC then scans uninitialized frames in GC_push_roots / JIT entry.
+{
+   runtime_92
+   Memcheck:Value8
+   fun:GC_mark_and_push_stack
+   fun:GC_push_all_eager
+   fun:GC_default_push_other_roots
+   fun:GC_push_roots
+   fun:GC_mark_some
+   fun:GC_stopped_mark
+   fun:GC_try_to_collect_inner
+   fun:GC_collect_or_expand
+   fun:GC_allocobj
+   fun:GC_generic_malloc_inner
+   fun:GC_generic_malloc_many
+   fun:allocate_words_with_freelist
+}
+
+{
+   runtime_93
+   Memcheck:Cond
+   fun:GC_mark_and_push_stack
+   fun:GC_push_all_eager
+   fun:GC_default_push_other_roots
+   fun:GC_push_roots
+   fun:GC_mark_some
+   fun:GC_stopped_mark
+   fun:GC_try_to_collect_inner
+   fun:GC_collect_or_expand
+   fun:GC_allocobj
+   fun:GC_generic_malloc_inner
+   fun:GC_generic_malloc_many
+   fun:allocate_words_with_freelist
+}
+
+{
+   runtime_94
+   Memcheck:Value8
+   fun:GC_add_to_black_list_stack
+   fun:GC_push_all_eager
+   fun:GC_default_push_other_roots
+   fun:GC_push_roots
+   fun:GC_mark_some
+   fun:GC_stopped_mark
+   fun:GC_try_to_collect_inner
+   fun:GC_collect_or_expand
+   fun:GC_allocobj
+   fun:GC_generic_malloc_inner
+   fun:GC_generic_malloc_many
+   fun:allocate_words_with_freelist
+}
+
+{
+   runtime_95
+   Memcheck:Cond
+   fun:GC_add_to_black_list_stack
+   fun:GC_push_all_eager
+   fun:GC_default_push_other_roots
+   fun:GC_push_roots
+   fun:GC_mark_some
+   fun:GC_stopped_mark
+   fun:GC_try_to_collect_inner
+   fun:GC_collect_or_expand
+   fun:GC_allocobj
+   fun:GC_generic_malloc_inner
+   fun:GC_generic_malloc_many
+   fun:allocate_words_with_freelist
+}

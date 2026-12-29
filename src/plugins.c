@@ -24,6 +24,7 @@
 
 static SCM key_bindings[256];
 static char *key_specs[256];
+static SCM directory_bindings[256];
 
 // Hook registry (optional; falls back to global Scheme names if not set)
 static SCM hook_preDirOpen = SCM_BOOL_F;
@@ -183,6 +184,7 @@ static void discoverSyntaxPlugins(void) {
     return;
   }
   char syntax_dir[PATH_MAX];
+  memset(syntax_dir, 0, sizeof(syntax_dir));
   snprintf(syntax_dir, sizeof(syntax_dir), "%s/.ze/plugins/syntax", home_dir);
   struct stat st;
   if (stat(syntax_dir, &st) != 0 || !(st.st_mode & S_IFDIR)) {
@@ -209,6 +211,7 @@ static void discoverSyntaxPlugins(void) {
       continue;
     }
     char plugin_path[PATH_MAX];
+    memset(plugin_path, 0, sizeof(plugin_path));
     snprintf(plugin_path, sizeof(plugin_path), "%s/%s", syntax_dir, name);
     if (!add_syntax_plugin(plugin_path)) {
       free(entry);
@@ -294,12 +297,40 @@ static int parse_keyspec(const char *spec, unsigned char *out_code) {
  * @return 1 if a binding was invoked, 0 otherwise.
  */
 int pluginsHandleKey(unsigned char code) {
+  struct editorBuffer *b = editor_current_buffer();
+  if (b->directory) {
+    SCM dir_proc = directory_bindings[code];
+    if (scm_is_true(dir_proc) && scm_is_true(scm_procedure_p(dir_proc))) {
+      scm_call_0(dir_proc);
+      return 1;
+    }
+  }
   SCM proc = key_bindings[code];
   if (scm_is_true(proc) && scm_is_true(scm_procedure_p(proc))) {
     scm_call_0(proc);
     return 1;
   }
   return 0;
+}
+
+/**
+ * @brief Call the Scheme directory-mode entry point when a plugin defined it.
+ * @ingroup plugins
+ */
+void pluginsEnterDirectoryMode(void) {
+  SCM sym = scm_from_utf8_symbol("directory-mode-enter!");
+  scm_gc_protect_object(sym);
+  SCM var = scm_module_variable(scm_current_module(), sym);
+  scm_gc_unprotect_object(sym);
+  if (!scm_is_true(var)) {
+    return;
+  }
+  SCM proc = scm_variable_ref(var);
+  if (scm_is_true(proc) && scm_is_true(scm_procedure_p(proc))) {
+    scm_gc_protect_object(proc);
+    scm_call_0(proc);
+    scm_gc_unprotect_object(proc);
+  }
 }
 
 /**
@@ -310,6 +341,7 @@ void initKeyBindings(void) {
   for (int i = 0; i < 256; i++) {
     key_bindings[i] = SCM_BOOL_F;
     key_specs[i] = NULL;
+    directory_bindings[i] = SCM_BOOL_F;
   }
 }
 
@@ -319,6 +351,14 @@ void initKeyBindings(void) {
  */
 void freeKeyBindings(void) {
   for (int i = 0; i < 256; i++) {
+    if (scm_is_true(key_bindings[i])) {
+      scm_gc_unprotect_object(key_bindings[i]);
+      key_bindings[i] = SCM_BOOL_F;
+    }
+    if (scm_is_true(directory_bindings[i])) {
+      scm_gc_unprotect_object(directory_bindings[i]);
+      directory_bindings[i] = SCM_BOOL_F;
+    }
     free(key_specs[i]);
     key_specs[i] = NULL;
   }
@@ -332,6 +372,7 @@ void loadPlugins(void) {
   const char *home_dir = getenv("HOME");
   if (home_dir == NULL) return;
   char plugins_dir[PATH_MAX];
+  memset(plugins_dir, 0, sizeof(plugins_dir));
   snprintf(plugins_dir, sizeof(plugins_dir), "%s/.ze/plugins", home_dir);
   struct stat st;
   if (stat(plugins_dir, &st) == 0 && (st.st_mode & S_IFDIR)) {
@@ -346,6 +387,7 @@ void loadPlugins(void) {
         const char *ext = strrchr(name, '.');
         if (ext == NULL || strcmp(ext, ".scm") != 0) { free(entry); continue; }
         char plugin_path[PATH_MAX];
+        memset(plugin_path, 0, sizeof(plugin_path));
         snprintf(plugin_path, sizeof(plugin_path), "%s/%s", plugins_dir, name);
         scm_c_primitive_load(plugin_path);
         free(entry);
@@ -386,6 +428,34 @@ SCM scmBindKey(SCM keySpec, SCM proc) {
   return SCM_BOOL_T;
 }
 
+/**
+ * @brief Bind a key that runs only while a directory listing is focused.
+ * @ingroup plugins
+ * @note Scheme procedure: bind-directory-key! key-spec proc
+ * @param keySpec Scheme string like "\r" or "/".
+ * @param proc Scheme procedure to call when the key is pressed in directory mode.
+ * @return \c SCM_BOOL_T on success, \c SCM_BOOL_F on failure.
+ */
+SCM scmBindDirectoryKey(SCM keySpec, SCM proc) {
+  char *spec = scm_to_locale_string(keySpec);
+  unsigned char code = 0;
+  if (!parse_keyspec(spec, &code)) {
+    free(spec);
+    return SCM_BOOL_F;
+  }
+  if (!scm_is_true(scm_procedure_p(proc))) {
+    free(spec);
+    return SCM_BOOL_F;
+  }
+  if (scm_is_true(directory_bindings[code])) {
+    scm_gc_unprotect_object(directory_bindings[code]);
+  }
+  directory_bindings[code] = proc;
+  scm_gc_protect_object(proc);
+  free(spec);
+  return SCM_BOOL_T;
+}
+
 // Utility: convert any Scheme object to a freshly-allocated C string using display semantics
 static char *scm_to_display_c_string(SCM obj) {
   SCM port = scm_open_output_string();
@@ -420,8 +490,9 @@ void editorExec(void) {
   SCM result_scm;
   char *results;
   command = editorPrompt("scheme@(guile-user)> %s", NULL);
-  if (command == NULL) {
+  if (command == NULL || command[0] == '\0') {
     editorSetStatusMessage("Command cancelled");
+    free(command);
     return;
   }
   // Evaluate with error handling
@@ -575,6 +646,33 @@ SCM scmDeleteLine(SCM idx_scm) {
 }
 
 /**
+ * @brief Mark a directory-listing row as a directory or a file.
+ * @ingroup plugins
+ * @note Scheme procedure: set-line-kind! idx kind
+ * @param idx_scm Scheme integer line index (0-based).
+ * @param kind_scm Scheme string \c "directory", \c "file", or another value for normal.
+ * @return \c SCM_BOOL_T on success, \c SCM_BOOL_F if index is out of range.
+ */
+SCM scmSetLineKind(SCM idx_scm, SCM kind_scm) {
+  struct editorBuffer *b = editor_current_buffer();
+  int idx = scm_to_int(idx_scm);
+  if (idx < 0 || idx >= b->numrows) {
+    return SCM_BOOL_F;
+  }
+  char *kind = scm_to_locale_string(kind_scm);
+  if (strcmp(kind, "directory") == 0) {
+    b->row[idx].kind = ROW_KIND_DIRECTORY;
+  } else if (strcmp(kind, "file") == 0) {
+    b->row[idx].kind = ROW_KIND_FILE;
+  } else {
+    b->row[idx].kind = ROW_KIND_NORMAL;
+  }
+  free(kind);
+  editorUpdateSyntax(b, &b->row[idx]);
+  return SCM_BOOL_T;
+}
+
+/**
  * @brief Insert text at the cursor position, interpreting newlines.
  * @ingroup plugins
  * @note Scheme procedure: insert-text! text
@@ -711,6 +809,45 @@ SCM scmOpenFile(SCM path_scm) {
   editorOpen(path);
   free(path);
   return SCM_BOOL_T;
+}
+
+/**
+ * @brief Replace the focused buffer with a directory listing.
+ * @ingroup plugins
+ * @note Scheme procedure: open-directory-here! path
+ * @param path_scm Scheme string directory path.
+ * @return \c SCM_BOOL_T.
+ */
+SCM scmOpenDirectoryHere(SCM path_scm) {
+  char *path = scm_to_locale_string(path_scm);
+  editorOpenDirectoryHere(path);
+  free(path);
+  return SCM_BOOL_T;
+}
+
+/**
+ * @brief Test whether a path names a directory.
+ * @ingroup plugins
+ * @note Scheme procedure: path-directory? path
+ * @param path_scm Scheme string path.
+ * @return Scheme boolean.
+ */
+SCM scmPathDirectory(SCM path_scm) {
+  char *path = scm_to_locale_string(path_scm);
+  struct stat s;
+  int is_dir = path != NULL && stat(path, &s) == 0 && S_ISDIR(s.st_mode);
+  free(path);
+  return scm_from_bool(is_dir);
+}
+
+/**
+ * @brief Test whether the focused buffer is a directory listing.
+ * @ingroup plugins
+ * @note Scheme procedure: buffer-directory?
+ * @return Scheme boolean.
+ */
+SCM scmBufferDirectory(void) {
+  return scm_from_bool(editor_current_buffer()->directory != 0);
 }
 
 /**
@@ -1120,6 +1257,20 @@ SCM scmPreviousWindow(void) {
 SCM scmCloseWindow(void) {
   int r = editor_try_close_window();
   return scm_from_bool(r == 0);
+}
+
+/**
+ * @brief Close the focused buffer and keep the window open.
+ * @ingroup plugins
+ * @note Scheme procedure: close-buffer!
+ * @return \c SCM_BOOL_T if the buffer was closed, \c SCM_BOOL_F if it is dirty.
+ */
+SCM scmCloseBuffer(void) {
+  if (editor_close_buffer()) {
+    editorSetStatusMessage("Save the buffer before closing it");
+    return SCM_BOOL_F;
+  }
+  return SCM_BOOL_T;
 }
 
 /**

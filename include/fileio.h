@@ -26,6 +26,12 @@ void editorCloneTemplate(void);
  */
 void editorOpen(char *filename);
 
+/**
+ * Replace the focused buffer with a directory listing for @a filename.
+ * Used when directory mode enters a subdirectory.
+ */
+void editorOpenDirectoryHere(char *filename);
+
 /** Save the focused buffer to its filename, prompting if necessary. */
 void editorSave(void);
 

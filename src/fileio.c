@@ -21,6 +21,7 @@
 #include "templates.h"
 #include "input.h"
 #include "state.h"
+#include "plugins.h"
 
 /**
  * @brief Concatenate all rows of @a b with newline separators (no trailing newline after last row).
@@ -90,6 +91,43 @@ static int _true_selector(const struct dirent *empty) {
   return 1;
 }
 
+/**
+ * @brief Fill @a b with the names in its directory filename.
+ * @return Entry count, or -1 if the listing failed.
+ */
+static int editor_fill_directory(struct editorBuffer *b) {
+  struct dirent **dits;
+  int num_files = scandir(b->filename, &dits, _true_selector, alphasort);
+  if (num_files < 0) {
+    return -1;
+  }
+  for (int count = 0; count < num_files; ++count) {
+    editorInsertRow(b, count, dits[count]->d_name, strlen(dits[count]->d_name));
+  }
+  for (int count = 0; count < num_files; ++count) {
+    free(dits[count]);
+  }
+  free(dits);
+  return num_files;
+}
+
+/**
+ * @brief Mark @a b as a read-only listing and load its directory names.
+ */
+static void editor_show_directory_listing(struct editorBuffer *b) {
+  b->directory = 1;
+  b->readonly = 1;
+  preDirOpenHook();
+  int num_files = editor_fill_directory(b);
+  if (num_files < 0) {
+    perror("Error opening directory");
+    num_files = 0;
+  }
+  postDirOpenHook(num_files);
+  b->dirty = 0;
+  pluginsEnterDirectoryMode();
+}
+
 static char *normalize_path(const char *in) {
   if (in == NULL) return NULL;
   const char *start = in;
@@ -136,6 +174,11 @@ void editorOpen(char *filename) {
     }
     normalized = normalize_path(input);
     free(input);
+    if (normalized == NULL || normalized[0] == '\0') {
+      editorSetStatusMessage("Open cancelled");
+      free(normalized);
+      return;
+    }
     filename = normalized;
   }
 
@@ -174,22 +217,7 @@ void editorOpen(char *filename) {
 
   if (stat(b->filename, &s) == 0) {
     if (s.st_mode & S_IFDIR) {
-      preDirOpenHook();
-      struct dirent **dits;
-      int num_files = scandir(b->filename, &dits, _true_selector, alphasort);
-      if (num_files >= 0) {
-        for (int count = 0; count < num_files; ++count) {
-          editorInsertRow(b, count, dits[count]->d_name, strlen(dits[count]->d_name));
-        }
-        for (int count = 0; count < num_files; ++count) {
-          free(dits[count]);
-        }
-        free(dits);
-      } else {
-        perror("Error opening directory");
-      }
-      postDirOpenHook(num_files);
-      b->dirty = 0;
+      editor_show_directory_listing(b);
       free(normalized);
       return;
     } else if (s.st_mode & S_IFREG) {
@@ -226,12 +254,44 @@ void editorOpen(char *filename) {
   b->dirty = 0;
 }
 
+void editorOpenDirectoryHere(char *filename) {
+  if (filename == NULL) {
+    editorSetStatusMessage("Cannot open directory: missing path");
+    return;
+  }
+  char *normalized = normalize_path(filename);
+  if (normalized == NULL || normalized[0] == '\0') {
+    editorSetStatusMessage("Cannot open directory: missing path");
+    free(normalized);
+    return;
+  }
+
+  struct stat s;
+  if (stat(normalized, &s) != 0 || !(s.st_mode & S_IFDIR)) {
+    editorSetStatusMessage("Not a directory: %s", normalized);
+    free(normalized);
+    return;
+  }
+
+  struct editorBuffer *b = editor_current_buffer();
+  editor_buffer_clear(b);
+  b->filename = strdup(normalized);
+  editorSelectSyntaxHighlight(b);
+  editor_show_directory_listing(b);
+  free(normalized);
+}
+
 void editorSave(void) {
   struct editorBuffer *b = editor_current_buffer();
+  if (b->directory || b->readonly) {
+    editorSetStatusMessage("Cannot save a directory listing");
+    return;
+  }
   if (b->filename == NULL) {
     char *prompted = editorPrompt("Save as: (ESC to cancel) %s", NULL);
-    if (prompted == NULL) {
+    if (prompted == NULL || prompted[0] == '\0') {
       editorSetStatusMessage("Save aborted");
+      free(prompted);
       return;
     }
     b->filename = prompted;
