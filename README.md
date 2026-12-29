@@ -2,7 +2,7 @@
 
 **ze** - zach's extensible text editor
 
-ze is an extensible text editor that uses GNU Guile as its extension language. It supports running guile code as pre- and post- hooks upon opening a file, opening a directory, or saving a file. It supports highlighting for C, Python, Ruby, PHP, Rust, APL, Swift, and TypeScript.
+ze is an extensible text editor that uses GNU Guile as its extension language. It supports running guile code as pre- and post- hooks upon opening a file, opening a directory, or saving a file. Syntax highlighting for C, Python, Ruby, PHP, Rust, APL, Swift, and TypeScript is provided by Guile plugins that load when a matching file is opened.
 
 See [the docs](https://zachwick.github.io/ze/) for more information.
 
@@ -10,7 +10,7 @@ See [the docs](https://zachwick.github.io/ze/) for more information.
 
 - **Simple and lightweight**: Minimal text editor with essential functionality
 - **Extensible**: Uses GNU Guile for scripting and customization
-- **Syntax highlighting**: Supports C, Python, Ruby, PHP, Rust, APL, Swift, and TypeScript
+- **Syntax highlighting**: C, Python, Ruby, PHP, Rust, APL, Swift, and TypeScript via lazy-loaded Guile plugins
 - **Hooks system**: Pre- and post- hooks for file operations
 - **Template system**: Clone predefined templates for common file types
 - **Search functionality**: Forward search with navigation
@@ -135,10 +135,14 @@ The same actions are available from Scheme: `split-vertical!`, `split-horizontal
 ze supports Guile Scheme plugins that are automatically loaded at startup.
 
 - **Location**: Plugins are `.scm` files placed in `~/.ze/plugins`. All non-hidden `.scm` files in that directory are loaded at startup.
-- **Examples**: `make install` creates `~/.ze/plugins` and copies the example plugins from the repo.
+- **Syntax plugins**: Language highlighting lives in `~/.ze/plugins/syntax/*.scm`. At startup ze only reads each file's `(syntax-plugin-matches ...)` form. The rest of the plugin, including keyword lists, loads the first time a matching file is opened.
+- **Examples**: `make install` creates `~/.ze/plugins` and copies the example plugins from the repo, including `plugins/syntax/`. Existing installs need those syntax files copied in before highlighting works.
 - **API exposed to Scheme** (non-exhaustive):
   - `set-editor-status(string)` — set the status line message
   - `bind-key(key-spec, procedure)` — bind a key to a Scheme procedure
+  - `register-syntax!(spec)` — register or replace a language definition from an alist
+  - `syntax-plugin-matches(patterns)` — declare filename patterns for a syntax plugin
+  - `list-syntax()` — return registered filetype names
   - `split-vertical!`, `split-horizontal!` — create a two-pane layout
   - `next-window!`, `previous-window!` — cycle the active pane
   - `close-window!` — close the focused pane when split if not dirty, then unsplit (`#t` if it closed)
@@ -170,6 +174,27 @@ Override a hook from a plugin (`~/.ze/plugins/hooks.scm`):
 ```
 
 See the Hooks section below for the list of available hooks and their return values.
+
+#### Syntax highlighting plugins
+
+Each language plugin starts with match patterns, then registers the full definition:
+
+```scheme
+(syntax-plugin-matches '(".py"))
+
+(register-syntax!
+ '((name . "python")
+   (match . (".py"))
+   (keywords . ("def" "if" "return" "class"))
+   (types . ("False" "None" "True"))
+   (line-comment . "#")
+   (block-comment-start . "'''")
+   (block-comment-end . "'''")
+   (highlight-numbers . #t)
+   (highlight-strings . #t)))
+```
+
+`keywords` are colored as primary keywords; `types` are colored as secondary keywords. A `match` pattern that starts with `.` is compared to the filename extension; any other pattern is a substring of the filename. Re-registering the same `name` replaces that language. The REPL can call `register-syntax!` directly without a plugin file.
 
 ### Guile Hooks
 

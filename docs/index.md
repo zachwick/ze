@@ -2,7 +2,7 @@
 
 ze - zach's extensible text editor
 
-ze is a simple text editor that uses GNU Guile as its extension language. It supports running guile code as pre- and post- hooks upon opening a file, opening a directory, or saving a file. It supports highlighting for C, Python, Ruby, PHP, Rust, APL, and Swift. 
+ze is a simple text editor that uses GNU Guile as its extension language. It supports running guile code as pre- and post- hooks upon opening a file, opening a directory, or saving a file. Syntax highlighting for C, Python, Ruby, PHP, Rust, APL, Swift, and TypeScript is provided by Guile plugins that load when a matching file is opened. 
 
 ## Installation
 
@@ -82,7 +82,8 @@ Use `ze` to start ze, or use `ze <filename>` to start ze and open `filename` all
 ze supports Guile Scheme plugins that are automatically loaded at startup.
 
 - **Location**: Place `.scm` files in `~/.ze/plugins`. All non-hidden `.scm` files in that directory are loaded when ze starts.
-- **Examples**: `make install` will create `~/.ze/plugins` and copy the example plugins from this repo into it.
+- **Syntax plugins**: Language highlighting lives in `~/.ze/plugins/syntax/*.scm`. At startup ze only reads each file's `(syntax-plugin-matches ...)` form. Keyword lists and the rest of the plugin load the first time a matching file is opened.
+- **Examples**: `make install` will create `~/.ze/plugins` and copy the example plugins from this repo into it, including `plugins/syntax/`. Existing installs need those syntax files copied in before highlighting works.
 - **Key bindings**: Use `(bind-key key-spec procedure)` to bind keys from Scheme.
   - Key specs can be a single character (e.g., `"y"`) or a Control chord like `"C-y"`.
   - Plugin key bindings are checked before built-in handlers. If a plugin handles a key, ze skips the built-in action for that keypress.
@@ -108,6 +109,12 @@ Minimal plugin example (`~/.ze/plugins/hello.scm`):
 - **save-and-format.scm** (hook): Implements `postSaveHook` to trim trailing whitespace after saving; if changes were made it re-saves and refreshes the screen, returning a summary string.
 
 You can remove or modify these by editing/deleting the corresponding files under `~/.ze/plugins`.
+
+Language highlighting plugins live under `plugins/syntax/`:
+
+- **c.scm**, **python.scm**, **ruby.scm**, **php.scm**, **rust.scm**, **apl.scm**, **swift.scm**, **typescript.scm**
+
+Each file starts with `(syntax-plugin-matches ...)` and then calls `register-syntax!`. `keywords` are primary keywords and `types` are secondary keywords. A match pattern that starts with `.` is an extension compare; otherwise it is a substring of the filename. Re-registering the same `name` replaces that language.
 
 #### Guile Hooks
 
@@ -163,6 +170,9 @@ The following Scheme procedures are available to plugins. Return values are note
 - **Syntax highlighting**
   - `select-syntax-for-filename!(path)` — set syntax by pretending the buffer is named `path`.
   - `get-filetype()` → current filetype string or `#f`.
+  - `register-syntax!(spec)` — register or replace a language from an alist with `name`, `match`, `keywords`, `types`, comment markers, and highlight flags.
+  - `syntax-plugin-matches(patterns)` — declare filename patterns so a syntax plugin can be discovered without loading its keyword lists.
+  - `list-syntax()` → list of registered filetype names.
 
 - **Dirty state**
   - `buffer-dirty?()` → `#t` if the buffer has unsaved changes.

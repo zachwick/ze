@@ -13,6 +13,8 @@
 void initKeyBindings(void);
 void freeKeyBindings(void);
 void loadPlugins(void);
+void pluginsFreeSyntaxIndex(void);
+void pluginsEnsureSyntaxForFilename(const char *filename);
 SCM scmBindKey(SCM keySpec, SCM proc);
 int pluginsHandleKey(unsigned char code);
 void editorExec(void);
@@ -42,6 +44,9 @@ SCM scmRefreshScreen(void);
 SCM scmSearchForward(SCM query_scm);
 SCM scmSelectSyntaxForFilename(SCM path_scm);
 SCM scmGetFiletype(void);
+SCM scmRegisterSyntax(SCM spec);
+SCM scmSyntaxPluginMatches(SCM match_list);
+SCM scmListSyntax(void);
 SCM scmUnbindKey(SCM keySpec);
 SCM scmListBindings(void);
 SCM scmBufferDirty(void);
