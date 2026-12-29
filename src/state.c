@@ -9,6 +9,8 @@
 #include "ze.h"
 #include "row.h"
 #include "state.h"
+#include "syntax.h"
+#include "plugins.h"
 
 /** Global editor configuration (buffers, windows, terminal). */
 struct editorConfig E;
@@ -198,4 +200,6 @@ void editor_shutdown(void) {
   }
   E.buffer_count = 0;
   E.nwindows = 0;
+  editorSyntaxShutdown();
+  pluginsFreeSyntaxIndex();
 }

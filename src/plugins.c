@@ -33,6 +33,219 @@ static SCM hook_postFileOpen = SCM_BOOL_F;
 static SCM hook_preSave = SCM_BOOL_F;
 static SCM hook_postSave = SCM_BOOL_F;
 
+struct syntax_plugin_entry {
+  char *path;
+  char **matches;
+  int loaded;
+};
+
+static struct syntax_plugin_entry *syntax_plugins = NULL;
+static int syntax_plugin_count = 0;
+static int syntax_plugin_cap = 0;
+static struct syntax_plugin_entry *discovering_plugin = NULL;
+
+static void free_strv(char **v) {
+  if (v == NULL) {
+    return;
+  }
+  for (int i = 0; v[i] != NULL; i++) {
+    free(v[i]);
+  }
+  free(v);
+}
+
+static char **empty_strv(void) {
+  char **v = malloc(sizeof(char *));
+  if (v != NULL) {
+    v[0] = NULL;
+  }
+  return v;
+}
+
+static char *dup_scm_string(SCM value) {
+  if (!scm_is_string(value)) {
+    return NULL;
+  }
+  char *tmp = scm_to_locale_string(value);
+  char *out = strdup(tmp);
+  free(tmp);
+  return out;
+}
+
+static char **scm_string_list_to_strv(SCM list, int append_pipe) {
+  if (scm_is_false(list) || scm_is_eq(list, SCM_UNDEFINED)) {
+    return empty_strv();
+  }
+  if (!scm_is_true(scm_list_p(list))) {
+    return NULL;
+  }
+  int count = 0;
+  for (SCM rest = list; !scm_is_null(rest); rest = scm_cdr(rest)) {
+    if (!scm_is_string(scm_car(rest))) {
+      return NULL;
+    }
+    count++;
+  }
+  char **out = malloc(((size_t)count + 1) * sizeof(char *));
+  if (out == NULL) {
+    return NULL;
+  }
+  int i = 0;
+  for (SCM rest = list; !scm_is_null(rest); rest = scm_cdr(rest), i++) {
+    char *item = dup_scm_string(scm_car(rest));
+    if (item == NULL) {
+      out[i] = NULL;
+      free_strv(out);
+      return NULL;
+    }
+    if (append_pipe) {
+      size_t len = strlen(item);
+      char *with_pipe = realloc(item, len + 2);
+      if (with_pipe == NULL) {
+        free(item);
+        out[i] = NULL;
+        free_strv(out);
+        return NULL;
+      }
+      with_pipe[len] = '|';
+      with_pipe[len + 1] = '\0';
+      item = with_pipe;
+    }
+    out[i] = item;
+  }
+  out[count] = NULL;
+  return out;
+}
+
+static SCM catch_to_false(void *data, SCM tag, SCM throw_args) {
+  (void)data;
+  (void)tag;
+  (void)throw_args;
+  return SCM_BOOL_F;
+}
+
+static SCM read_first_form_body(void *data) {
+  const char *path = (const char *)data;
+  SCM port = scm_open_file(scm_from_locale_string(path),
+                           scm_from_locale_string("r"));
+  SCM form = scm_read(port);
+  scm_close_port(port);
+  return form;
+}
+
+static SCM eval_form_body(void *data) {
+  SCM form = *(SCM *)data;
+  return scm_primitive_eval(form);
+}
+
+static SCM load_plugin_body(void *data) {
+  scm_c_primitive_load((const char *)data);
+  return SCM_BOOL_T;
+}
+
+void pluginsFreeSyntaxIndex(void) {
+  for (int i = 0; i < syntax_plugin_count; i++) {
+    free(syntax_plugins[i].path);
+    free_strv(syntax_plugins[i].matches);
+  }
+  free(syntax_plugins);
+  syntax_plugins = NULL;
+  syntax_plugin_count = 0;
+  syntax_plugin_cap = 0;
+  discovering_plugin = NULL;
+}
+
+static int add_syntax_plugin(const char *path) {
+  if (syntax_plugin_count == syntax_plugin_cap) {
+    int next_cap = syntax_plugin_cap == 0 ? 8 : syntax_plugin_cap * 2;
+    struct syntax_plugin_entry *next =
+        realloc(syntax_plugins, (size_t)next_cap * sizeof(*next));
+    if (next == NULL) {
+      return 0;
+    }
+    syntax_plugins = next;
+    syntax_plugin_cap = next_cap;
+  }
+  struct syntax_plugin_entry *entry = &syntax_plugins[syntax_plugin_count];
+  entry->path = strdup(path);
+  entry->matches = NULL;
+  entry->loaded = 0;
+  if (entry->path == NULL) {
+    return 0;
+  }
+  syntax_plugin_count++;
+  return 1;
+}
+
+static void discoverSyntaxPlugins(void) {
+  const char *home_dir = getenv("HOME");
+  if (home_dir == NULL) {
+    return;
+  }
+  char syntax_dir[PATH_MAX];
+  snprintf(syntax_dir, sizeof(syntax_dir), "%s/.ze/plugins/syntax", home_dir);
+  struct stat st;
+  if (stat(syntax_dir, &st) != 0 || !(st.st_mode & S_IFDIR)) {
+    return;
+  }
+  struct dirent **entries;
+  int num_entries = scandir(syntax_dir, &entries, NULL, alphasort);
+  if (num_entries < 0) {
+    return;
+  }
+  for (int i = 0; i < num_entries; i++) {
+    struct dirent *entry = entries[i];
+    if (!entry) {
+      continue;
+    }
+    const char *name = entry->d_name;
+    if (name[0] == '.') {
+      free(entry);
+      continue;
+    }
+    const char *ext = strrchr(name, '.');
+    if (ext == NULL || strcmp(ext, ".scm") != 0) {
+      free(entry);
+      continue;
+    }
+    char plugin_path[PATH_MAX];
+    snprintf(plugin_path, sizeof(plugin_path), "%s/%s", syntax_dir, name);
+    if (!add_syntax_plugin(plugin_path)) {
+      free(entry);
+      continue;
+    }
+    struct syntax_plugin_entry *plugin =
+        &syntax_plugins[syntax_plugin_count - 1];
+    SCM form = scm_c_catch(SCM_BOOL_T, read_first_form_body, plugin_path,
+                           catch_to_false, NULL, NULL, NULL);
+    if (scm_is_true(form) && !scm_is_eq(form, SCM_EOF_VAL)) {
+      discovering_plugin = plugin;
+      scm_c_catch(SCM_BOOL_T, eval_form_body, &form, catch_to_false, NULL, NULL,
+                  NULL);
+      discovering_plugin = NULL;
+    }
+    free(entry);
+  }
+  free(entries);
+}
+
+void pluginsEnsureSyntaxForFilename(const char *filename) {
+  if (filename == NULL) {
+    return;
+  }
+  for (int i = 0; i < syntax_plugin_count; i++) {
+    if (!editorSyntaxFilenameMatches(filename, syntax_plugins[i].matches)) {
+      continue;
+    }
+    if (!syntax_plugins[i].loaded) {
+      syntax_plugins[i].loaded = 1;
+      scm_c_catch(SCM_BOOL_T, load_plugin_body, syntax_plugins[i].path,
+                  catch_to_false, NULL, NULL, NULL);
+    }
+    return;
+  }
+}
+
 /**
  * @brief Fetch a registered hook by name.
  * @ingroup plugins
@@ -108,7 +321,7 @@ void freeKeyBindings(void) {
 }
 
 /**
- * @brief Load Scheme plugins from "$HOME/.ze/plugins" (all .scm files).
+ * @brief Load top-level Scheme plugins, then discover syntax plugins without loading them.
  * @ingroup plugins
  */
 void loadPlugins(void) {
@@ -117,25 +330,26 @@ void loadPlugins(void) {
   char plugins_dir[PATH_MAX];
   snprintf(plugins_dir, sizeof(plugins_dir), "%s/.ze/plugins", home_dir);
   struct stat st;
-  if (stat(plugins_dir, &st) != 0 || !(st.st_mode & S_IFDIR)) {
-    return;
+  if (stat(plugins_dir, &st) == 0 && (st.st_mode & S_IFDIR)) {
+    struct dirent **entries;
+    int num_entries = scandir(plugins_dir, &entries, NULL, alphasort);
+    if (num_entries >= 0) {
+      for (int i = 0; i < num_entries; i++) {
+        struct dirent *entry = entries[i];
+        if (!entry) continue;
+        const char *name = entry->d_name;
+        if (name[0] == '.') { free(entry); continue; }
+        const char *ext = strrchr(name, '.');
+        if (ext == NULL || strcmp(ext, ".scm") != 0) { free(entry); continue; }
+        char plugin_path[PATH_MAX];
+        snprintf(plugin_path, sizeof(plugin_path), "%s/%s", plugins_dir, name);
+        scm_c_primitive_load(plugin_path);
+        free(entry);
+      }
+      free(entries);
+    }
   }
-  struct dirent **entries;
-  int num_entries = scandir(plugins_dir, &entries, NULL, alphasort);
-  if (num_entries < 0) return;
-  for (int i = 0; i < num_entries; i++) {
-    struct dirent *entry = entries[i];
-    if (!entry) continue;
-    const char *name = entry->d_name;
-    if (name[0] == '.') { free(entry); continue; }
-    const char *ext = strrchr(name, '.');
-    if (ext == NULL || strcmp(ext, ".scm") != 0) { free(entry); continue; }
-    char plugin_path[PATH_MAX];
-    snprintf(plugin_path, sizeof(plugin_path), "%s/%s", plugins_dir, name);
-    scm_c_primitive_load(plugin_path);
-    free(entry);
-  }
-  free(entries);
+  discoverSyntaxPlugins();
 }
 
 /**
@@ -649,6 +863,127 @@ SCM scmGetFiletype(void) {
     return SCM_BOOL_F;
   }
   return scm_from_locale_string(b->syntax->filetype);
+}
+
+/**
+ * @brief Record filename match patterns while discovering a syntax plugin.
+ * @ingroup plugins
+ * @note Scheme procedure: syntax-plugin-matches match-list
+ * @param match_list Scheme list of filename patterns.
+ * @return Unspecified value.
+ */
+SCM scmSyntaxPluginMatches(SCM match_list) {
+  if (discovering_plugin == NULL) {
+    return SCM_UNSPECIFIED;
+  }
+  free_strv(discovering_plugin->matches);
+  discovering_plugin->matches = scm_string_list_to_strv(match_list, 0);
+  return SCM_UNSPECIFIED;
+}
+
+/**
+ * @brief Register or replace a language highlighting definition.
+ * @ingroup plugins
+ * @note Scheme procedure: register-syntax! spec
+ * @param spec Scheme alist with name, match, keywords, types, comments, and flags.
+ * @return \c SCM_BOOL_T on success, \c SCM_BOOL_F on failure.
+ */
+SCM scmRegisterSyntax(SCM spec) {
+  if (!scm_is_true(scm_list_p(spec))) {
+    return SCM_BOOL_F;
+  }
+
+  SCM name_scm = scm_assq_ref(spec, scm_from_utf8_symbol("name"));
+  char *filetype = dup_scm_string(name_scm);
+  if (filetype == NULL) {
+    return SCM_BOOL_F;
+  }
+
+  char **filematch =
+      scm_string_list_to_strv(scm_assq_ref(spec, scm_from_utf8_symbol("match")),
+                              0);
+  char **keywords = scm_string_list_to_strv(
+      scm_assq_ref(spec, scm_from_utf8_symbol("keywords")), 0);
+  char **types = scm_string_list_to_strv(
+      scm_assq_ref(spec, scm_from_utf8_symbol("types")), 1);
+  if (filematch == NULL || keywords == NULL || types == NULL) {
+    free(filetype);
+    free_strv(filematch);
+    free_strv(keywords);
+    free_strv(types);
+    return SCM_BOOL_F;
+  }
+
+  int kw_count = 0;
+  while (keywords[kw_count] != NULL) {
+    kw_count++;
+  }
+  int type_count = 0;
+  while (types[type_count] != NULL) {
+    type_count++;
+  }
+  char **combined =
+      malloc(((size_t)kw_count + (size_t)type_count + 1) * sizeof(char *));
+  if (combined == NULL) {
+    free(filetype);
+    free_strv(filematch);
+    free_strv(keywords);
+    free_strv(types);
+    return SCM_BOOL_F;
+  }
+  int n = 0;
+  for (int i = 0; i < kw_count; i++) {
+    combined[n++] = keywords[i];
+  }
+  for (int i = 0; i < type_count; i++) {
+    combined[n++] = types[i];
+  }
+  combined[n] = NULL;
+  free(keywords);
+  free(types);
+
+  char *line_comment =
+      dup_scm_string(scm_assq_ref(spec, scm_from_utf8_symbol("line-comment")));
+  char *block_start = dup_scm_string(
+      scm_assq_ref(spec, scm_from_utf8_symbol("block-comment-start")));
+  char *block_end = dup_scm_string(
+      scm_assq_ref(spec, scm_from_utf8_symbol("block-comment-end")));
+
+  int flags = 0;
+  if (scm_is_true(
+          scm_assq_ref(spec, scm_from_utf8_symbol("highlight-numbers")))) {
+    flags |= HL_HIGHLIGHT_NUMBERS;
+  }
+  if (scm_is_true(
+          scm_assq_ref(spec, scm_from_utf8_symbol("highlight-strings")))) {
+    flags |= HL_HIGHLIGHT_STRINGS;
+  }
+
+  struct editorSyntax *registered =
+      editorSyntaxRegister(filetype, filematch, combined, line_comment,
+                           block_start, block_end, flags);
+  if (registered == NULL) {
+    return SCM_BOOL_F;
+  }
+  editorSyntaxRehighlightAll();
+  return SCM_BOOL_T;
+}
+
+/**
+ * @brief List registered syntax filetype names.
+ * @ingroup plugins
+ * @note Scheme procedure: list-syntax
+ * @return Scheme list of filetype strings.
+ */
+SCM scmListSyntax(void) {
+  SCM list = SCM_EOL;
+  for (int i = editorSyntaxCount() - 1; i >= 0; i--) {
+    const char *name = editorSyntaxFiletype(i);
+    if (name != NULL) {
+      list = scm_cons(scm_from_locale_string(name), list);
+    }
+  }
+  return list;
 }
 
 // ===== Keymap management =====

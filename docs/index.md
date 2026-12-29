@@ -2,7 +2,7 @@
 
 ze - zach's extensible text editor
 
-ze is a simple text editor that uses GNU Guile as its extension language. It supports running guile code as pre- and post- hooks upon opening a file, opening a directory, or saving a file. It supports highlighting for C, Python, Ruby, PHP, Rust, APL, and Swift. 
+ze is a simple text editor that uses GNU Guile as its extension language. It supports running guile code as pre- and post- hooks upon opening a file, opening a directory, or saving a file. Syntax highlighting for C, Python, Ruby, PHP, Rust, APL, Swift, and TypeScript is provided by Guile plugins that load when a matching file is opened. 
 
 ## Installation
 
@@ -82,7 +82,8 @@ Use `ze` to start ze, or use `ze <filename>` to start ze and open `filename` all
 ze supports Guile Scheme plugins that are automatically loaded at startup.
 
 - **Location**: Place `.scm` files in `~/.ze/plugins`. All non-hidden `.scm` files in that directory are loaded when ze starts.
-- **Examples**: `make install` will create `~/.ze/plugins` and copy the example plugins from this repo into it.
+- **Syntax plugins**: Language highlighting lives in `~/.ze/plugins/syntax/*.scm`. At startup ze only reads each file's `(syntax-plugin-matches ...)` form. Keyword lists and the rest of the plugin load the first time a matching file is opened.
+- **Examples**: `make install` will create `~/.ze/plugins` and copy the example plugins from this repo into it, including `plugins/syntax/`. Existing installs need those syntax files copied in before highlighting works.
 - **Key bindings**: Use `(bind-key key-spec procedure)` to bind keys from Scheme.
   - Key specs can be a single character (e.g., `"y"`) or a Control chord like `"C-y"`.
   - Plugin key bindings are checked before built-in handlers. If a plugin handles a key, ze skips the built-in action for that keypress.
@@ -108,6 +109,68 @@ Minimal plugin example (`~/.ze/plugins/hello.scm`):
 - **save-and-format.scm** (hook): Implements `postSaveHook` to trim trailing whitespace after saving; if changes were made it re-saves and refreshes the screen, returning a summary string.
 
 You can remove or modify these by editing/deleting the corresponding files under `~/.ze/plugins`.
+
+Language highlighting plugins live under `plugins/syntax/`:
+
+- **c.scm**, **python.scm**, **ruby.scm**, **php.scm**, **rust.scm**, **apl.scm**, **swift.scm**, **typescript.scm**
+
+Each file starts with `(syntax-plugin-matches ...)` and then calls `register-syntax!`. `keywords` are primary keywords and `types` are secondary keywords. A match pattern that starts with `.` is an extension compare; otherwise it is a substring of the filename. Re-registering the same `name` replaces that language.
+
+#### Adding support for a new language
+
+No C changes are required. Add one Scheme file under `~/.ze/plugins/syntax/` and restart ze.
+
+1. Create `~/.ze/plugins/syntax/<language>.scm`. Use a non-hidden `.scm` filename. ze discovers files in that directory in sorted order.
+2. Make the first form `(syntax-plugin-matches MATCH-LIST)`. Startup reads only this form, so keep the match patterns identical to the `match` field below.
+3. Call `register-syntax!` with the language definition.
+4. Restart ze, then open a file whose name matches the new patterns. The status bar filetype should show the new `name`.
+
+Example: add Go highlighting in `~/.ze/plugins/syntax/go.scm`:
+
+```scheme
+(syntax-plugin-matches '(".go"))
+
+(register-syntax!
+ '((name . "go")
+   (match . (".go"))
+   (keywords . ("break" "case" "chan" "const" "continue" "default" "defer"
+                "else" "fallthrough" "for" "func" "go" "goto" "if" "import"
+                "interface" "map" "package" "range" "return" "select" "struct"
+                "switch" "type" "var"))
+   (types . ("bool" "byte" "complex64" "complex128" "error" "float32" "float64"
+             "int" "int8" "int16" "int32" "int64" "rune" "string" "uint"
+             "uint8" "uint16" "uint32" "uint64" "uintptr" "true" "false"
+             "iota" "nil"))
+   (line-comment . "//")
+   (block-comment-start . "/*")
+   (block-comment-end . "*/")
+   (highlight-numbers . #t)
+   (highlight-strings . #t)))
+```
+
+`register-syntax!` fields:
+
+| Field | Meaning |
+| -- | -- |
+| `name` | Filetype shown in the status bar |
+| `match` | Filename patterns used after the plugin loads |
+| `keywords` | Primary keywords, drawn in yellow |
+| `types` | Secondary keywords, drawn in green |
+| `line-comment` | Start marker for a comment that runs to end of line |
+| `block-comment-start` | Start marker for a multi-line comment |
+| `block-comment-end` | End marker for a multi-line comment |
+| `highlight-numbers` | `#t` to color numbers |
+| `highlight-strings` | `#t` to color quoted strings |
+
+Match rules:
+
+- A pattern that starts with `.` matches that filename extension, so `".go"` matches `main.go`.
+- Any other pattern matches as a substring of the filename, so `"Makefile"` matches a file named `Makefile`.
+- The first discovered plugin whose patterns match the filename is loaded.
+
+Keyword matching is whole-token: a keyword is highlighted when it is bounded by whitespace, the end of the line, or punctuation such as `, . ( ) + - / * = ~ % < > [ ] ;`.
+
+To ship a language with ze, add the same file under `plugins/syntax/` in the repo and run `make install`. To replace an existing language, register the same `name` again from a later plugin or from the `Ctrl+x` REPL.
 
 #### Guile Hooks
 
@@ -163,6 +226,9 @@ The following Scheme procedures are available to plugins. Return values are note
 - **Syntax highlighting**
   - `select-syntax-for-filename!(path)` — set syntax by pretending the buffer is named `path`.
   - `get-filetype()` → current filetype string or `#f`.
+  - `register-syntax!(spec)` — register or replace a language from an alist with `name`, `match`, `keywords`, `types`, comment markers, and highlight flags.
+  - `syntax-plugin-matches(patterns)` — declare filename patterns so a syntax plugin can be discovered without loading its keyword lists.
+  - `list-syntax()` → list of registered filetype names.
 
 - **Dirty state**
   - `buffer-dirty?()` → `#t` if the buffer has unsaved changes.

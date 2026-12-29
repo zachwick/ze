@@ -6,113 +6,87 @@
 #include <ctype.h>
 #include <string.h>
 #include <stdlib.h>
+#include <sys/stat.h>
 
 #include "ze.h"
+#include "syntax.h"
+#include "state.h"
 
-char *C_HL_extensions[] = {".c", ".h", ".cpp", NULL};
-char *Python_HL_extensions[] = {".py", NULL};
-char *Ruby_HL_extensions[] = {".rb", ".erb", NULL};
-char *PHP_HL_extensions[] = {".php", NULL};
-char *Rust_HL_extensions[] = {".rs", NULL};
-char *APL_HL_extensions[] = {".apl", NULL};
-char *Swift_HL_extensions[] = {".swift", NULL};
-char *TypeScript_HL_extensions[] = {".ts", ".tsx", NULL};
+static struct editorSyntax **syntax_registry = NULL;
+static int syntax_registry_count = 0;
+static int syntax_registry_cap = 0;
 
-char *C_HL_keywords[] = {
-  "switch", "if", "while", "for", "break", "continue", "return", "else",
-  "struct", "union", "typedef", "static", "enum", "class", "case", "NULL",
-  "int|", "long|", "double|", "float|", "char|", "unsigned|", "signed|",
-  "void|", "#define|", "#include|", NULL
-};
-char *Python_HL_keywords[] = {
-  "and", "as", "assert", "break", "class", "continue", "def", "del", "elif",
-  "else", "except", "finally", "for", "from", "global", "if", "import", "in",
-  "is", "lambda", "nonlocal", "not", "or", "pass", "raise", "return", "try",
-  "while", "with", "yield",
-  "False|", "None|", "True|", NULL
-};
-char *Ruby_HL_keywords[] = {
-  "alias", "and", "begin", "break", "case", "class", "def", "defined?", "do",
-  "else", "elsif", "end", "ensure", "false", "for", "if", "in", "module", "next",
-  "nil", "not", "or", "redo", "rescue", "retry", "return", "self", "super", "then",
-  "true", "undef", "unless", "until", "when", "while", "yield",
-  "__ENCODING__|", "__LINE__|", "__FILE__|", "BEGIN|", "END|", NULL
-};
-char *PHP_HL_keywords[] = {
-  "__halt_compiler", "abstract", "and", "array", "as", "break", "callable",
-  "case", "catch", "class", "clone", "const", "continue", "declare", "default",
-  "die", "do", "echo", "else", "elseif", "empty", "enddeclare", "endfor",
-  "endforeach", "endif", "endswitch", "endwhile", "eval", "exit", "extends",
-  "final", "for", "foreach", "function", "global", "goto", "if", "implements",
-  "include", "include_once", "instanceof", "insteadof", "interface", "isset",
-  "list", "namespace", "new", "or", "print", "private", "protected", "public",
-  "require", "require_once", "return", "static", "switch", "throw", "trait",
-  "try", "unset", "use", "var", "while", "xor",
-  "__CLASS__|", "__DIR__|", "__FILE__|", "__FUNCTION__|", "__LINE__|",
-  "__METHOD__|", "__NAMESPACE__|", "__TRAIT__|", NULL
-};
-char *Rust_HL_keywords[] = {
-  "_", "abstract", "alignof", "as", "become", "box", "break", "const", "continue",
-  "crate", "do", "else", "enum", "extern", "false", "final", "fn", "for", "if",
-  "impl", "in", "let", "loop", "macro", "match", "mod", "move", "mut", "offset",
-  "override", "priv", "proc", "pub", "pure", "ref", "return", "Self", "self",
-  "sizeof", "static", "struct", "super", "trait", "true", "type", "typeof", "unsafe",
-  "unsized", "use", "virtual", "where", "while", "yield",
-  "derive|", "println!|", "Some|", "unwrap()|", "value_of()|", "next()|", "to_string()|", NULL
-};
-char *APL_HL_keywords[] = {
-  "Public", "Shared",
-  ":Class|", ":Access|", ":For|", ":In|", ":EndFor|", ":If|", ":AndIf|", ":EndIf|",
-  ":EndClass|", NULL
-};
-char *Swift_HL_keywords[] = {
-  "associatedtype", "class", "deinit", "enum", "extension", "fileprivate", "func", "import",
-  "init", "inout", "internal", "let", "open", "operator", "private", "protocol", "public",
-  "static", "struct", "subscript", "typealias", "var","break", "case", "continue", "default",
-  "defer", "do", "else", "fallthrough", "for", "guard", "if", "in", "repeat", "return",
-  "switch", "where", "while,as", "Any", "catch", "false", "is", "nil", "rethrows", "super",
-  "self", "Self", "throw", "throws", "true", "try",
-  "#available|", "#colorLiteral|", "#column|", "#else|", "#elseif|", "#endif|", "#file|",
-  "#fileLiteral|", "#function|", "#if|", "#imageLiteral|", "#line|", "#selector|",
-  "#sourceLocation|", "associativity|", "convenience|", "dynamic|", "didSet|", "final|",
-  "get|", "infix|", "indirect|", "lazy|", "left|", "mutating|", "none|", "nonmutating|",
-  "optional|", "override|", "postfix|", "precedence|", "prefix|", "Protocol|", "required|",
-  "right|", "set|", "Type|", "unowned|", "weak|", "willSet|", NULL
-};
-char *TypeScript_HL_keywords[] = {
-  "abstract", "any", "as", "async", "await", "boolean", "break", "case", "catch", "class",
-  "const", "constructor", "continue", "debugger", "declare", "default", "delete", "do",
-  "else", "enum", "export", "extends", "false", "finally", "for", "from", "function",
-  "get", "if", "implements", "import", "in", "instanceof", "interface", "let", "module",
-  "namespace", "new", "null", "number", "of", "package", "private", "protected", "public",
-  "return", "set", "static", "string", "super", "switch", "symbol", "this", "throw",
-  "true", "try", "type", "typeof", "undefined", "var", "void", "while", "with", "yield",
-  "Array|", "Boolean|", "Date|", "Error|", "Function|", "JSON|", "Math|", "Number|",
-  "Object|", "Promise|", "Proxy|", "RegExp|", "Set|", "String|", "Symbol|", "TypeError|",
-  "URIError|", "WeakMap|", "WeakSet|", "console|", "document|", "window|", "global|",
-  "process|", "require|", "module|", "exports|", "__dirname|", "__filename|", NULL
-};
+static char **empty_strv(void) {
+  char **v = malloc(sizeof(char *));
+  if (v) {
+    v[0] = NULL;
+  }
+  return v;
+}
 
-struct editorSyntax HLDB[] = {
-  { "c", C_HL_extensions, C_HL_keywords, "//", "/*", "*/",
-    HL_HIGHLIGHT_NUMBERS | HL_HIGHLIGHT_STRINGS },
-  { "python", Python_HL_extensions, Python_HL_keywords, "#", "'''", "'''",
-    HL_HIGHLIGHT_NUMBERS | HL_HIGHLIGHT_STRINGS },
-  { "ruby", Ruby_HL_extensions, Ruby_HL_keywords, "#", "=begin", "=end",
-    HL_HIGHLIGHT_NUMBERS | HL_HIGHLIGHT_STRINGS },
-  { "PHP", PHP_HL_extensions, PHP_HL_keywords, "//", "/*", "*/",
-    HL_HIGHLIGHT_NUMBERS | HL_HIGHLIGHT_STRINGS },
-  { "Rust", Rust_HL_extensions, Rust_HL_keywords, "//", "/*", "*/",
-    HL_HIGHLIGHT_NUMBERS | HL_HIGHLIGHT_STRINGS },
-  { "APL", APL_HL_extensions, APL_HL_keywords, "⍝", "⍝", "⍝",
-    HL_HIGHLIGHT_NUMBERS | HL_HIGHLIGHT_STRINGS },
-  { "Swift", Swift_HL_extensions, Swift_HL_keywords, "//", "/*", "*/",
-    HL_HIGHLIGHT_NUMBERS | HL_HIGHLIGHT_STRINGS },
-  { "TypeScript", TypeScript_HL_extensions, TypeScript_HL_keywords, "//", "/*", "*/",
-    HL_HIGHLIGHT_NUMBERS | HL_HIGHLIGHT_STRINGS },
-};
+static void free_strv(char **v) {
+  if (v == NULL) {
+    return;
+  }
+  for (int i = 0; v[i] != NULL; i++) {
+    free(v[i]);
+  }
+  free(v);
+}
 
-#define HLDB_ENTRIES (sizeof(HLDB) / sizeof(HLDB[0]))
+static void free_syntax_fields(struct editorSyntax *s) {
+  if (s == NULL) {
+    return;
+  }
+  free(s->filetype);
+  s->filetype = NULL;
+  free_strv(s->filematch);
+  s->filematch = NULL;
+  free_strv(s->keywords);
+  s->keywords = NULL;
+  free(s->singleline_comment_start);
+  s->singleline_comment_start = NULL;
+  free(s->multiline_comment_start);
+  s->multiline_comment_start = NULL;
+  free(s->multiline_comment_end);
+  s->multiline_comment_end = NULL;
+  s->flags = 0;
+}
+
+static struct editorSyntax *find_syntax_by_name(const char *name) {
+  if (name == NULL) {
+    return NULL;
+  }
+  for (int i = 0; i < syntax_registry_count; i++) {
+    if (syntax_registry[i]->filetype &&
+        strcmp(syntax_registry[i]->filetype, name) == 0) {
+      return syntax_registry[i];
+    }
+  }
+  return NULL;
+}
+
+static struct editorSyntax *find_syntax_for_filename(const char *filename) {
+  if (filename == NULL) {
+    return NULL;
+  }
+  for (int i = 0; i < syntax_registry_count; i++) {
+    if (editorSyntaxFilenameMatches(filename, syntax_registry[i]->filematch)) {
+      return syntax_registry[i];
+    }
+  }
+  return NULL;
+}
+
+static void apply_syntax(struct editorBuffer *b, struct editorSyntax *s) {
+  b->syntax = s;
+  if (s == NULL) {
+    return;
+  }
+  for (int filerow = 0; filerow < b->numrows; filerow++) {
+    editorUpdateSyntax(b, &b->row[filerow]);
+  }
+}
 
 /**
  * @brief Determine whether a byte is a token separator for highlighting.
@@ -125,6 +99,123 @@ struct editorSyntax HLDB[] = {
  */
 int is_separator(int c) {
   return isspace(c) || c == '\0' || strchr(",.()+-/*=~%<>[];", c) != NULL;
+}
+
+int editorSyntaxFilenameMatches(const char *filename, char **filematch) {
+  if (filename == NULL || filematch == NULL) {
+    return 0;
+  }
+  const char *ext = strrchr(filename, '.');
+  for (int i = 0; filematch[i] != NULL; i++) {
+    int is_ext = (filematch[i][0] == '.');
+    if ((is_ext && ext && !strcmp(ext, filematch[i])) ||
+        (!is_ext && strstr(filename, filematch[i]))) {
+      return 1;
+    }
+  }
+  return 0;
+}
+
+struct editorSyntax *editorSyntaxRegister(char *filetype, char **filematch,
+                                          char **keywords, char *line_comment,
+                                          char *block_start, char *block_end,
+                                          int flags) {
+  if (filetype == NULL) {
+    free_strv(filematch);
+    free_strv(keywords);
+    free(line_comment);
+    free(block_start);
+    free(block_end);
+    return NULL;
+  }
+  if (filematch == NULL) {
+    filematch = empty_strv();
+  }
+  if (keywords == NULL) {
+    keywords = empty_strv();
+  }
+  if (filematch == NULL || keywords == NULL) {
+    free(filetype);
+    free_strv(filematch);
+    free_strv(keywords);
+    free(line_comment);
+    free(block_start);
+    free(block_end);
+    return NULL;
+  }
+
+  struct editorSyntax *slot = find_syntax_by_name(filetype);
+  if (slot != NULL) {
+    free_syntax_fields(slot);
+  } else {
+    if (syntax_registry_count == syntax_registry_cap) {
+      int next_cap = syntax_registry_cap == 0 ? 8 : syntax_registry_cap * 2;
+      struct editorSyntax **next =
+          realloc(syntax_registry, (size_t)next_cap * sizeof(*next));
+      if (next == NULL) {
+        free(filetype);
+        free_strv(filematch);
+        free_strv(keywords);
+        free(line_comment);
+        free(block_start);
+        free(block_end);
+        return NULL;
+      }
+      syntax_registry = next;
+      syntax_registry_cap = next_cap;
+    }
+    slot = calloc(1, sizeof(*slot));
+    if (slot == NULL) {
+      free(filetype);
+      free_strv(filematch);
+      free_strv(keywords);
+      free(line_comment);
+      free(block_start);
+      free(block_end);
+      return NULL;
+    }
+    syntax_registry[syntax_registry_count++] = slot;
+  }
+
+  slot->filetype = filetype;
+  slot->filematch = filematch;
+  slot->keywords = keywords;
+  slot->singleline_comment_start = line_comment;
+  slot->multiline_comment_start = block_start;
+  slot->multiline_comment_end = block_end;
+  slot->flags = flags;
+  return slot;
+}
+
+void editorSyntaxRehighlightAll(void) {
+  for (int i = 0; i < E.buffer_count; i++) {
+    if (E.buffers[i].filename != NULL) {
+      editorSelectSyntaxHighlight(&E.buffers[i]);
+    }
+  }
+}
+
+int editorSyntaxCount(void) {
+  return syntax_registry_count;
+}
+
+const char *editorSyntaxFiletype(int index) {
+  if (index < 0 || index >= syntax_registry_count) {
+    return NULL;
+  }
+  return syntax_registry[index]->filetype;
+}
+
+void editorSyntaxShutdown(void) {
+  for (int i = 0; i < syntax_registry_count; i++) {
+    free_syntax_fields(syntax_registry[i]);
+    free(syntax_registry[i]);
+    syntax_registry[i] = NULL;
+  }
+  free(syntax_registry);
+  syntax_registry = NULL;
+  syntax_registry_count = 0;
+  syntax_registry_cap = 0;
 }
 
 /**
@@ -224,15 +315,15 @@ void editorUpdateSyntax(struct editorBuffer *b, erow *row) {
       }
     }
 
-    if (prev_sep) {
+    if (prev_sep && keywords != NULL) {
       int j;
       for (j = 0; keywords[j]; j++) {
         int klen = (int)strlen(keywords[j]);
-        int kw2 = keywords[j][klen - 1] == '|';
+        int kw2 = klen > 0 && keywords[j][klen - 1] == '|';
         if (kw2) {
           klen--;
         }
-        if (!strncmp(&row->render[i], keywords[j], klen) &&
+        if (klen > 0 && !strncmp(&row->render[i], keywords[j], klen) &&
             is_separator(row->render[i + klen])) {
           memset(&row->hl[i], kw2 ? HL_KEYWORD2 : HL_KEYWORD1, klen);
           i += klen;
@@ -287,8 +378,8 @@ int editorSyntaxToColor(int hl) {
  * @brief Select language rules from @a b->filename and refresh all rows in @a b.
  * @ingroup syntax
  *
- * Sets @c b->syntax to a matching entry in @c HLDB by extension or substring,
- * then recomputes highlighting for every row in @a b.
+ * Sets @c b->syntax to a matching registry entry by extension or substring,
+ * lazy-loading a syntax plugin when the registry has no match yet.
  *
  * @param[in,out] b Buffer whose filename drives rule selection.
  */
@@ -297,23 +388,16 @@ void editorSelectSyntaxHighlight(struct editorBuffer *b) {
   if (b->filename == NULL) {
     return;
   }
-  char *ext = strrchr(b->filename, '.');
-  for (unsigned int j = 0; j < HLDB_ENTRIES; j++) {
-    struct editorSyntax *s = &HLDB[j];
-    unsigned int i = 0;
-    while (s->filematch[i]) {
-      int is_ext = (s->filematch[i][0] == '.');
-      if ((is_ext && ext && !strcmp(ext, s->filematch[i])) ||
-          (!is_ext && strstr(b->filename, s->filematch[i]))) {
-        b->syntax = s;
-        for (int filerow = 0; filerow < b->numrows; filerow++) {
-          editorUpdateSyntax(b, &b->row[filerow]);
-        }
-        return;
-      }
-      i++;
-    }
+
+  struct stat st;
+  if (stat(b->filename, &st) == 0 && S_ISDIR(st.st_mode)) {
+    return;
   }
+
+  struct editorSyntax *s = find_syntax_for_filename(b->filename);
+  if (s == NULL) {
+    pluginsEnsureSyntaxForFilename(b->filename);
+    s = find_syntax_for_filename(b->filename);
+  }
+  apply_syntax(b, s);
 }
-
-

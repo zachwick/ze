@@ -103,6 +103,9 @@ int main(int argc, char *argv[]) {
   scm_c_define_gsubr("search-forward!", 1, 0, 0, (scm_t_subr)&scmSearchForward);
   scm_c_define_gsubr("select-syntax-for-filename!", 1, 0, 0, (scm_t_subr)&scmSelectSyntaxForFilename);
   scm_c_define_gsubr("get-filetype", 0, 0, 0, (scm_t_subr)&scmGetFiletype);
+  scm_c_define_gsubr("register-syntax!", 1, 0, 0, (scm_t_subr)&scmRegisterSyntax);
+  scm_c_define_gsubr("syntax-plugin-matches", 1, 0, 0, (scm_t_subr)&scmSyntaxPluginMatches);
+  scm_c_define_gsubr("list-syntax", 0, 0, 0, (scm_t_subr)&scmListSyntax);
   scm_c_define_gsubr("unbind-key", 1, 0, 0, (scm_t_subr)&scmUnbindKey);
   scm_c_define_gsubr("list-bindings", 0, 0, 0, (scm_t_subr)&scmListBindings);
   scm_c_define_gsubr("buffer-dirty?", 0, 0, 0, (scm_t_subr)&scmBufferDirty);
