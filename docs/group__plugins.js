@@ -2,6 +2,7 @@ var group__plugins =
 [
     [ "plugins.c", "plugins_8c.html", null ],
     [ "editorExec", "group__plugins.html#ga81a03f34f4c9c7c7dc62a6bcf4a83433", null ],
+    [ "freeKeyBindings", "group__plugins.html#gaf84c4738a759dd611ef07a641b257484", null ],
     [ "initKeyBindings", "group__plugins.html#gaf2c717f60b190173e56454ae476a4cf5", null ],
     [ "loadPlugins", "group__plugins.html#ga0c41183a4c941f3e63462920444c932d", null ],
     [ "pluginsGetHook", "group__plugins.html#ga55ad8c5cfa0f6c6eb6870755911782b2", null ],

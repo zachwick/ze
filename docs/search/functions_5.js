@@ -1,6 +1,5 @@
 var searchData=
 [
-  ['initeditor_0',['initEditor',['../group__init.html#ga979919615ca983efccb1209f1a39cf5a',1,'main.c']]],
-  ['initkeybindings_1',['initKeyBindings',['../group__plugins.html#gaf2c717f60b190173e56454ae476a4cf5',1,'plugins.c']]],
-  ['is_5fseparator_2',['is_separator',['../group__syntax.html#gafd2ade8d4e20fc9e78850fa3ccd61ef3',1,'syntax.c']]]
+  ['getcursorposition_0',['getCursorPosition',['../group__terminal.html#ga485c870734764c8e5acce9e16e4d70ac',1,'terminal.c']]],
+  ['getwindowsize_1',['getWindowSize',['../group__terminal.html#gaeb7a921b1f250259a639fe7b24166021',1,'terminal.c']]]
 ];

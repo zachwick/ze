@@ -16,14 +16,14 @@ var group__core =
     [ "Templates", "group__templates.html", "group__templates" ],
     [ "Terminal", "group__terminal.html", "group__terminal" ],
     [ "Utilities", "group__util.html", "group__util" ],
-    [ "editorSyntax", "structeditor_syntax.html", [
-      [ "filematch", "structeditor_syntax.html#a9455fa58e1f665fadb963f2254546eb4", null ],
-      [ "filetype", "structeditor_syntax.html#aa366ea9245f7e37cd46841675fc07148", null ],
-      [ "flags", "structeditor_syntax.html#a5d142538e281dfad9bb76ca83d60f971", null ],
-      [ "keywords", "structeditor_syntax.html#a3025e72360e66a3984b077592294a4ae", null ],
-      [ "multiline_comment_end", "structeditor_syntax.html#a6310768257d27ae917f33dbbe745dad3", null ],
-      [ "multiline_comment_start", "structeditor_syntax.html#a8522bb0875d6b99b0e74876795cbe23a", null ],
-      [ "singleline_comment_start", "structeditor_syntax.html#ae434d983f2cedd87d65b7484ff133afd", null ]
+    [ "editorSyntax", "structeditorSyntax.html", [
+      [ "filematch", "structeditorSyntax.html#a9455fa58e1f665fadb963f2254546eb4", null ],
+      [ "filetype", "structeditorSyntax.html#aa366ea9245f7e37cd46841675fc07148", null ],
+      [ "flags", "structeditorSyntax.html#a5d142538e281dfad9bb76ca83d60f971", null ],
+      [ "keywords", "structeditorSyntax.html#a3025e72360e66a3984b077592294a4ae", null ],
+      [ "multiline_comment_end", "structeditorSyntax.html#a6310768257d27ae917f33dbbe745dad3", null ],
+      [ "multiline_comment_start", "structeditorSyntax.html#a8522bb0875d6b99b0e74876795cbe23a", null ],
+      [ "singleline_comment_start", "structeditorSyntax.html#ae434d983f2cedd87d65b7484ff133afd", null ]
     ] ],
     [ "erow", "structerow.html", [
       [ "chars", "structerow.html#a5d720c55acd069c48c8e60b5eae7707c", null ],
@@ -34,39 +34,39 @@ var group__core =
       [ "rsize", "structerow.html#ad0766333428570805c6ac3a4b756b237", null ],
       [ "size", "structerow.html#a1772d11858b58625c6ab082d8e0dd166", null ]
     ] ],
-    [ "editorBuffer", "structeditor_buffer.html", [
-      [ "coloff", "structeditor_buffer.html#a77f3a2a09f85949a3f83c40de29c7a59", null ],
-      [ "cx", "structeditor_buffer.html#a752becdf71c8db3361ed10cd9a6c1693", null ],
-      [ "cy", "structeditor_buffer.html#a5dad948fd9f6c5d48cf80dfa3f4d3c20", null ],
-      [ "dirty", "structeditor_buffer.html#a7c87ccbc53d5ff2556f1f0f3030752e1", null ],
-      [ "filename", "structeditor_buffer.html#abd4f52034a92bcaf14bd812a87bc12aa", null ],
-      [ "numrows", "structeditor_buffer.html#aa840016d1c472ffc895e1786e7e10fc5", null ],
-      [ "row", "structeditor_buffer.html#a73b8706d19da629fb81142cc184fa8ed", null ],
-      [ "rowoff", "structeditor_buffer.html#a75e6fea138124cf5695cd9618827d39b", null ],
-      [ "rx", "structeditor_buffer.html#ac90d75b1277b6faf490dedb0b9b170f9", null ],
-      [ "syntax", "structeditor_buffer.html#a4a81025f736af82bb061b89e45e6c1d5", null ]
+    [ "editorBuffer", "structeditorBuffer.html", [
+      [ "coloff", "structeditorBuffer.html#a77f3a2a09f85949a3f83c40de29c7a59", null ],
+      [ "cx", "structeditorBuffer.html#a752becdf71c8db3361ed10cd9a6c1693", null ],
+      [ "cy", "structeditorBuffer.html#a5dad948fd9f6c5d48cf80dfa3f4d3c20", null ],
+      [ "dirty", "structeditorBuffer.html#a7c87ccbc53d5ff2556f1f0f3030752e1", null ],
+      [ "filename", "structeditorBuffer.html#abd4f52034a92bcaf14bd812a87bc12aa", null ],
+      [ "numrows", "structeditorBuffer.html#aa840016d1c472ffc895e1786e7e10fc5", null ],
+      [ "row", "structeditorBuffer.html#a73b8706d19da629fb81142cc184fa8ed", null ],
+      [ "rowoff", "structeditorBuffer.html#a75e6fea138124cf5695cd9618827d39b", null ],
+      [ "rx", "structeditorBuffer.html#ac90d75b1277b6faf490dedb0b9b170f9", null ],
+      [ "syntax", "structeditorBuffer.html#a4a81025f736af82bb061b89e45e6c1d5", null ]
     ] ],
-    [ "editorWindow", "structeditor_window.html", [
-      [ "buffer_idx", "structeditor_window.html#ac801335cfe83c7fffc4c9fd41fceca49", null ],
-      [ "col0", "structeditor_window.html#aebabc852eeb6ded0d51fadd66f835f9c", null ],
-      [ "row0", "structeditor_window.html#a3446c3d44a1981cae16dd78df14b2cce", null ],
-      [ "screencols", "structeditor_window.html#a0f29a62def4cb89ac915992bf2eeba73", null ],
-      [ "screenrows", "structeditor_window.html#a4efb2648f01948e72ead3008bd5646b9", null ]
+    [ "editorWindow", "structeditorWindow.html", [
+      [ "buffer_idx", "structeditorWindow.html#ac801335cfe83c7fffc4c9fd41fceca49", null ],
+      [ "col0", "structeditorWindow.html#aebabc852eeb6ded0d51fadd66f835f9c", null ],
+      [ "row0", "structeditorWindow.html#a3446c3d44a1981cae16dd78df14b2cce", null ],
+      [ "screencols", "structeditorWindow.html#a0f29a62def4cb89ac915992bf2eeba73", null ],
+      [ "screenrows", "structeditorWindow.html#a4efb2648f01948e72ead3008bd5646b9", null ]
     ] ],
-    [ "editorConfig", "structeditor_config.html", [
-      [ "buffer_count", "structeditor_config.html#a19687f9b84d2dc005f3e2ab719c62b09", null ],
-      [ "buffers", "structeditor_config.html#aaa2bbd73b7be788facff825e397b939b", null ],
-      [ "focus", "structeditor_config.html#a6ab01326c9fb7be284ad01a3a3e486ef", null ],
-      [ "nwindows", "structeditor_config.html#a25423b191bb0d983dc6c50262550ce9d", null ],
-      [ "orig_termios", "structeditor_config.html#a23fc1bfe10a36db422d39e1c64ad354e", null ],
-      [ "screencols", "structeditor_config.html#add2abe72c5a79e1a970e9307d3766771", null ],
-      [ "screenrows", "structeditor_config.html#abd11781d9fa965c2a42f3be434a93a9a", null ],
-      [ "split_axis", "structeditor_config.html#aabeaa9e75568df31d63cf02184c254aa", null ],
-      [ "statusmsg", "structeditor_config.html#ad2112c80aa5c2a13d49d4177d6b95640", null ],
-      [ "statusmsg_time", "structeditor_config.html#a7df7ec5c35a31f9a0fea3fadbe5045ae", null ],
-      [ "term_cols", "structeditor_config.html#a60e59f6599b69f017d42543111732410", null ],
-      [ "term_rows", "structeditor_config.html#a9d480ce03b1f43f5b1565392726213e7", null ],
-      [ "windows", "structeditor_config.html#aebf311910f11ecf0a132183b3abf7dac", null ]
+    [ "editorConfig", "structeditorConfig.html", [
+      [ "buffer_count", "structeditorConfig.html#a19687f9b84d2dc005f3e2ab719c62b09", null ],
+      [ "buffers", "structeditorConfig.html#aaa2bbd73b7be788facff825e397b939b", null ],
+      [ "focus", "structeditorConfig.html#a6ab01326c9fb7be284ad01a3a3e486ef", null ],
+      [ "nwindows", "structeditorConfig.html#a25423b191bb0d983dc6c50262550ce9d", null ],
+      [ "orig_termios", "structeditorConfig.html#a23fc1bfe10a36db422d39e1c64ad354e", null ],
+      [ "screencols", "structeditorConfig.html#add2abe72c5a79e1a970e9307d3766771", null ],
+      [ "screenrows", "structeditorConfig.html#abd11781d9fa965c2a42f3be434a93a9a", null ],
+      [ "split_axis", "structeditorConfig.html#aabeaa9e75568df31d63cf02184c254aa", null ],
+      [ "statusmsg", "structeditorConfig.html#ad2112c80aa5c2a13d49d4177d6b95640", null ],
+      [ "statusmsg_time", "structeditorConfig.html#a7df7ec5c35a31f9a0fea3fadbe5045ae", null ],
+      [ "term_cols", "structeditorConfig.html#a60e59f6599b69f017d42543111732410", null ],
+      [ "term_rows", "structeditorConfig.html#a9d480ce03b1f43f5b1565392726213e7", null ],
+      [ "windows", "structeditorConfig.html#aebf311910f11ecf0a132183b3abf7dac", null ]
     ] ],
     [ "_BSD_SOURCE", "group__core.html#gad3d8a3bd0c0b677acef144f2c2ef6d73", null ],
     [ "_DEFAULT_SOURCE", "group__core.html#ga8fb447618db946a9e2a596d9ea18763f", null ],

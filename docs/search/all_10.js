@@ -5,16 +5,16 @@ var searchData=
   ['render_2ec_2',['render.c',['../render_8c.html',1,'']]],
   ['render_2eh_3',['render.h',['../render_8h.html',1,'']]],
   ['rendering_4',['Rendering',['../group__render.html',1,'']]],
-  ['row_5',['row',['../structeditor_buffer.html#a73b8706d19da629fb81142cc184fa8ed',1,'editorBuffer']]],
+  ['row_5',['row',['../structeditorBuffer.html#a73b8706d19da629fb81142cc184fa8ed',1,'editorBuffer']]],
   ['row_2ec_6',['row.c',['../row_8c.html',1,'']]],
   ['row_2eh_7',['row.h',['../row_8h.html',1,'']]],
-  ['row0_8',['row0',['../structeditor_window.html#a3446c3d44a1981cae16dd78df14b2cce',1,'editorWindow']]],
-  ['rowoff_9',['rowoff',['../structeditor_buffer.html#a75e6fea138124cf5695cd9618827d39b',1,'editorBuffer']]],
+  ['row0_8',['row0',['../structeditorWindow.html#a3446c3d44a1981cae16dd78df14b2cce',1,'editorWindow']]],
+  ['rowoff_9',['rowoff',['../structeditorBuffer.html#a75e6fea138124cf5695cd9618827d39b',1,'editorBuffer']]],
   ['rows_10',['Rows',['../group__row.html',1,'']]],
   ['rsize_11',['rsize',['../structerow.html#ad0766333428570805c6ac3a4b756b237',1,'erow']]],
   ['ruby_5fhl_5fextensions_12',['Ruby_HL_extensions',['../syntax_8c.html#a0e771aa130eba5656da040640d9f7cd0',1,'syntax.c']]],
   ['ruby_5fhl_5fkeywords_13',['Ruby_HL_keywords',['../syntax_8c.html#a0d92fd861269f88790738548c1416cda',1,'syntax.c']]],
   ['rust_5fhl_5fextensions_14',['Rust_HL_extensions',['../syntax_8c.html#a8ed390fee468d7a30b3ff083ebb5540e',1,'syntax.c']]],
   ['rust_5fhl_5fkeywords_15',['Rust_HL_keywords',['../syntax_8c.html#aa73ad5577b36569f82a4040538a9461c',1,'syntax.c']]],
-  ['rx_16',['rx',['../structeditor_buffer.html#ac90d75b1277b6faf490dedb0b9b170f9',1,'editorBuffer']]]
+  ['rx_16',['rx',['../structeditorBuffer.html#ac90d75b1277b6faf490dedb0b9b170f9',1,'editorBuffer']]]
 ];

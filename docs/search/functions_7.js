@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['main_0',['main',['../main_8c.html#a0ddf1224851353fc92bfbff6f499fa97',1,'main.c']]]
+  ['loadplugins_0',['loadPlugins',['../group__plugins.html#ga0c41183a4c941f3e63462920444c932d',1,'plugins.c']]]
 ];

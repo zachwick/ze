@@ -68,7 +68,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"structeditor_config.html#add2abe72c5a79e1a970e9307d3766771"
+"structeditorConfig.html#aabeaa9e75568df31d63cf02184c254aa"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

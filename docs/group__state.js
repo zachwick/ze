@@ -9,6 +9,7 @@ var group__state =
     [ "editor_layout_recompute", "group__state.html#gae8d971fcc2590146eb0dcfa527b0571c", null ],
     [ "editor_next_window", "group__state.html#ga36a3ddaeb013b79ac6ae6354be348495", null ],
     [ "editor_prev_window", "group__state.html#gaebe18a14589d3329cdaff40f6436e9fc", null ],
+    [ "editor_shutdown", "group__state.html#gaa02f103aa2f40c769d77676d1f1d6854", null ],
     [ "editor_split_horizontal", "group__state.html#ga31d7bde00d2306011894912ed507492b", null ],
     [ "editor_split_vertical", "group__state.html#gae83a178fae6e2e7984215fba63bb904f", null ],
     [ "editor_try_close_window", "group__state.html#ga46db500a644ba2027b0ade964e8243de", null ]
