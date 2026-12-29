@@ -17,9 +17,6 @@
  */
 char* editorRowsToString(struct editorBuffer *b, int *buflen);
 
-/** Prompt for and clone a template into the focused buffer. */
-void editorCloneTemplate(void);
-
 /**
  * Open a path into the focused buffer (prompts if @a filename is NULL).
  * Preserves split layout; does not re-run full initEditor().

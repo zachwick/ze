@@ -12,14 +12,21 @@
 
 void initKeyBindings(void);
 void freeKeyBindings(void);
+void loadKeymap(void);
 void loadPlugins(void);
+void loadTemplatePlugins(void);
+void freeTemplates(void);
 void pluginsFreeSyntaxIndex(void);
 void pluginsEnsureSyntaxForFilename(const char *filename);
 SCM scmBindKey(SCM keySpec, SCM proc);
 SCM scmBindDirectoryKey(SCM keySpec, SCM proc);
+int pluginsHandleDirectoryKey(unsigned char code);
+int pluginsHandleGlobalKey(unsigned char code);
 int pluginsHandleKey(unsigned char code);
 void pluginsEnterDirectoryMode(void);
 void editorExec(void);
+/** Prompt for and clone a registered template into the focused buffer. */
+void editorCloneTemplate(void);
 
 /* Scheme bindings exposed to plugin authors */
 SCM scmBufferToString(void);
@@ -58,6 +65,18 @@ SCM scmListBindings(void);
 SCM scmBufferDirty(void);
 SCM scmSetBufferDirty(SCM bool_scm);
 SCM scmCloneTemplate(void);
+SCM scmRegisterTemplate(SCM spec);
+SCM scmQuit(void);
+SCM scmOpenPrompt(void);
+SCM scmFind(void);
+SCM scmInsertTimestamp(void);
+SCM scmDeleteCurrentLine(void);
+SCM scmDeleteToEol(void);
+SCM scmPageUp(void);
+SCM scmPageDown(void);
+SCM scmMoveHome(void);
+SCM scmMoveEnd(void);
+SCM scmOpenRepl(void);
 SCM scmSplitVertical(void);
 SCM scmSplitHorizontal(void);
 SCM scmNextWindow(void);

@@ -1,6 +1,6 @@
 /**
  * @file input.c
- * @brief Prompt loop, cursor motion, and default keymap (including split/focus keys).
+ * @brief Prompt loop, cursor motion, and key dispatch.
  * @ingroup input
  */
 #include <ctype.h>
@@ -86,128 +86,113 @@ void editorMoveCursor(char key) {
   if (b->cx > rowlen) { b->cx = rowlen; }
 }
 
-void editorProcessKeypress(void) {
-  static int quit_times = ZE_QUIT_TIMES;
-  char c = editorReadKey();
-  if (pluginsHandleKey((unsigned char)c)) {
-    quit_times = ZE_QUIT_TIMES;
-    return;
+void editorMoveHome(void) {
+  editor_current_buffer()->cx = 0;
+}
+
+void editorMoveEnd(void) {
+  struct editorBuffer *b = editor_current_buffer();
+  if (b->cy < b->numrows) {
+    b->cx = b->row[b->cy].size;
   }
+}
+
+static void editorPageMove(char key) {
   struct editorBuffer *b = editor_current_buffer();
   struct editorWindow *w = editor_focused_window();
-  if (b->readonly) {
-    switch (c) {
-    case '\r':
-    case CTRL_KEY('t'):
-    case CTRL_KEY('i'):
-    case CTRL_KEY('d'):
-    case CTRL_KEY('k'):
-    case BACKSPACE:
-    case CTRL_KEY('h'):
-      editorSetStatusMessage("Directory listing is read-only");
-      return;
-    default:
-      if (!iscntrl((unsigned char)c)) {
-        editorSetStatusMessage("Directory listing is read-only");
-        return;
-      }
-      break;
+  if (key == PAGE_UP) {
+    b->cy = b->rowoff;
+  } else {
+    b->cy = b->rowoff + w->screenrows - 1;
+    if (b->cy > b->numrows) {
+      b->cy = b->numrows;
     }
   }
+  int times = w->screenrows;
+  while (times--) {
+    editorMoveCursor(key == PAGE_UP ? ARROW_UP : ARROW_DOWN);
+  }
+}
+
+void editorPageUp(void) {
+  editorPageMove(PAGE_UP);
+}
+
+void editorPageDown(void) {
+  editorPageMove(PAGE_DOWN);
+}
+
+void editorDeleteCurrentLine(void) {
+  struct editorBuffer *b = editor_current_buffer();
+  editorDelRow(b, b->cy);
+}
+
+void editorDeleteToEol(void) {
+  struct editorBuffer *b = editor_current_buffer();
+  if (b->cy < b->numrows) {
+    editorDelRowAtChar(b, &b->row[b->cy], b->cx);
+  }
+}
+
+static int quit_times = ZE_QUIT_TIMES;
+
+void editorResetQuitConfirm(void) {
+  quit_times = ZE_QUIT_TIMES;
+}
+
+void editorRequestQuit(void) {
+  if (editor_any_buffer_dirty() && quit_times > 0) {
+    editorSetStatusMessage("WARNING!! A buffer has unsaved changes. Press C-q %d more time to quit.", quit_times);
+    quit_times--;
+    return;
+  }
+  write(STDOUT_FILENO, "\x1b[2J", 4);
+  write(STDOUT_FILENO, "\x1b[H", 3);
+  editor_quit();
+  exit(0);
+}
+
+static int editorReadonlyBlocksKey(char c) {
   switch (c) {
   case '\r':
-    editorInsertNewline();
-    break;
-  case CTRL_KEY('q'):
-    if (editor_any_buffer_dirty() && quit_times > 0) {
-      editorSetStatusMessage("WARNING!! A buffer has unsaved changes. Press C-q %d more time to quit.", quit_times);
-      quit_times--;
-      return;
-    }
-    write(STDOUT_FILENO, "\x1b[2J", 4);
-    write(STDOUT_FILENO, "\x1b[H", 3);
-    editor_quit();
-    exit(0);
-    break;
-  case CTRL_KEY('o'):
-    editorOpen(NULL);
-    break;
   case CTRL_KEY('t'):
-    editorCloneTemplate();
-    break;
   case CTRL_KEY('i'):
-    editorInsertTimestamp();
-    break;
-  case CTRL_KEY('w'):
-    editorSave();
-    break;
-  case CTRL_KEY('x'):
-    editorExec();
-    break;
-  case HOME_KEY:
-    b->cx = 0;
-    break;
-  case END_KEY:
-    if (b->cy < b->numrows) { b->cx = b->row[b->cy].size; }
-    break;
-  case CTRL_KEY('s'):
-    editorFind();
-    break;
   case CTRL_KEY('d'):
-    editorDelRow(b, b->cy);
-    break;
   case CTRL_KEY('k'):
-    editorDelRowAtChar(b, &b->row[b->cy], b->cx);
-    break;
   case BACKSPACE:
   case CTRL_KEY('h'):
-    editorDelChar();
-    break;
-  case PAGE_UP:
-  case PAGE_DOWN: {
-    if (c == PAGE_UP) { b->cy = b->rowoff; }
-    else if (c == PAGE_DOWN) {
-      b->cy = b->rowoff + w->screenrows - 1;
-      if (b->cy > b->numrows) { b->cy = b->numrows; }
-    }
-    int times = w->screenrows;
-    while (times--) { editorMoveCursor(c == PAGE_UP ? ARROW_UP : ARROW_DOWN); }
-  } break;
-  case ARROW_UP:
-  case ARROW_DOWN:
-  case ARROW_LEFT:
-  case ARROW_RIGHT:
-    editorMoveCursor(c);
-    break;
-  case CTRL_KEY('|'):
-    editor_split_vertical();
-    break;
-  case CTRL_KEY('_'):
-    editor_split_horizontal();
-    break;
-  case CTRL_KEY('u'):
-    editor_next_window();
-    break;
-  case CTRL_KEY('y'):
-    editor_prev_window();
-    break;
-  case CTRL_KEY('c'):
-    if (editor_close_buffer()) {
-      editorSetStatusMessage("Save the buffer before closing it");
-    }
-    break;
-  case CLOSE_WINDOW_KEY:
-    editor_try_close_window();
-    break;
-  case CTRL_KEY(']'):
-    editor_next_buffer();
-    break;
-  case CTRL_KEY('l'):
-  case '\x1b':
-    break;
+    return 1;
   default:
-    editorInsertChar(c);
-    break;
+    return !iscntrl((unsigned char)c);
   }
-  quit_times = ZE_QUIT_TIMES;
+}
+
+void editorProcessKeypress(void) {
+  char c = editorReadKey();
+  unsigned char code = (unsigned char)c;
+  struct editorBuffer *b = editor_current_buffer();
+
+  if (pluginsHandleDirectoryKey(code)) {
+    if (code != CTRL_KEY('q')) {
+      editorResetQuitConfirm();
+    }
+    return;
+  }
+  if (b->readonly && editorReadonlyBlocksKey(c)) {
+    editorSetStatusMessage("Directory listing is read-only");
+    editorResetQuitConfirm();
+    return;
+  }
+  if (pluginsHandleGlobalKey(code)) {
+    if (code != CTRL_KEY('q')) {
+      editorResetQuitConfirm();
+    }
+    return;
+  }
+  if (c == '\t' || (!iscntrl(code) && code < 128)) {
+    editorInsertChar(c);
+  }
+  if (code != CTRL_KEY('q')) {
+    editorResetQuitConfirm();
+  }
 }

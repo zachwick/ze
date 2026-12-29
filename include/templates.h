@@ -1,17 +1,15 @@
 /**
  * @file templates.h
- * @brief External template file paths populated at runtime.
+ * @brief Template registry loaded from Scheme plugins.
  * @defgroup templates Templates
  * @ingroup core
  * @{
  */
 #pragma once
 
-/** Path to the notes template (set in `main.c` via Scheme). */
-extern char* notes_template;
-/** Path to the README template (set in `main.c` via Scheme). */
-extern char* readme_template;
+#include <libguile.h>
+
+/** Register or replace a template from a Scheme alist. */
+SCM scmRegisterTemplate(SCM spec);
 
 /** @} */
-
-

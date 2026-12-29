@@ -4,8 +4,8 @@
  * @defgroup input Input
  * @ingroup core
  *
- * Built-in keys operate on the focused buffer/window. Splitting and focus
- * cycling are handled in editorProcessKeypress() (see also state.h).
+ * Keys are dispatched on the focused buffer/window. Directory Mode bindings
+ * run first, then the read-only gate, then global Scheme bindings.
  *
  * @{
  */
@@ -23,9 +23,30 @@ char* editorPrompt(char *prompt, void (*callback)(char *, int));
 /** Move the cursor in the focused buffer (arrow-key semantics). */
 void editorMoveCursor(char key);
 
+/** Move the cursor to the start of the current line. */
+void editorMoveHome(void);
+/** Move the cursor to the end of the current line. */
+void editorMoveEnd(void);
+/** Move the cursor up by one screen. */
+void editorPageUp(void);
+/** Move the cursor down by one screen. */
+void editorPageDown(void);
+/** Delete the line under the cursor. */
+void editorDeleteCurrentLine(void);
+/** Delete from the cursor to the end of the current line. */
+void editorDeleteToEol(void);
 /**
- * Dispatch one key: Scheme bindings first, then built-in editor commands.
- * Quit with @c C-q checks editor_any_buffer_dirty().
+ * @brief Quit after confirming unsaved changes.
+ *
+ * The first call with dirty buffers warns. A later call quits.
+ */
+void editorRequestQuit(void);
+/** Reset the unsaved-quit confirmation after a non-quit key. */
+void editorResetQuitConfirm(void);
+
+/**
+ * Dispatch one key: Directory Mode bindings, read-only gate, global bindings,
+ * then printable insertion.
  */
 void editorProcessKeypress(void);
 
