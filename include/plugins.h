@@ -11,6 +11,7 @@
 #include <libguile.h>
 
 void initKeyBindings(void);
+void freeKeyBindings(void);
 void loadPlugins(void);
 SCM scmBindKey(SCM keySpec, SCM proc);
 int pluginsHandleKey(unsigned char code);

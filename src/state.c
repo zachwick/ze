@@ -49,6 +49,8 @@ void editor_buffer_clear(struct editorBuffer *b) {
     free(b->filename);
     b->filename = NULL;
   }
+  free(b->row);
+  b->row = NULL;
   b->syntax = NULL;
   b->cx = 0;
   b->cy = 0;
@@ -163,6 +165,9 @@ int editor_any_buffer_dirty(void) {
 
 /**
  * @brief Remove the focused pane when split if its buffer is clean; keep the other buffer full-screen.
+ *
+ * After unsplit, the surviving document always lives in @c buffers[0] so a later
+ * split (which reinitializes @c buffers[1]) cannot discard it.
  */
 int editor_try_close_window(void) {
   if (E.nwindows <= 1) {
@@ -174,11 +179,23 @@ int editor_try_close_window(void) {
     return 2;
   }
   editor_buffer_clear(&E.buffers[close_idx]);
+  if (survivor_idx != 0) {
+    E.buffers[0] = E.buffers[survivor_idx];
+    editor_buffer_init(&E.buffers[survivor_idx]);
+  }
   E.nwindows = 1;
   E.focus = 0;
   E.split_axis = ZE_SPLIT_NONE;
-  E.windows[0].buffer_idx = survivor_idx;
-  E.buffer_count = (survivor_idx == 0) ? 1 : 2;
+  E.windows[0].buffer_idx = 0;
+  E.buffer_count = 1;
   editor_layout_recompute();
   return 0;
+}
+
+void editor_shutdown(void) {
+  for (int i = 0; i < ZE_MAX_BUFFERS; i++) {
+    editor_buffer_clear(&E.buffers[i]);
+  }
+  E.buffer_count = 0;
+  E.nwindows = 0;
 }

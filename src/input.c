@@ -18,6 +18,7 @@
 #include "row.h"
 #include "plugins.h"
 #include "state.h"
+#include "init.h"
 
 extern struct editorConfig E;
 
@@ -108,6 +109,7 @@ void editorProcessKeypress(void) {
     }
     write(STDOUT_FILENO, "\x1b[2J", 4);
     write(STDOUT_FILENO, "\x1b[H", 3);
+    editor_quit();
     exit(0);
     break;
   case CTRL_KEY('o'):

@@ -71,7 +71,7 @@ void postFileOpenHook(void) {
   int len;
   char *contents = editorRowsToString(b, &len);
   postFileOpenHook = scm_variable_ref(scm_c_lookup("postFileOpenHook"));
-  results_scm = scm_call_1(postFileOpenHook, scm_from_locale_string(contents));
+  results_scm = scm_call_1(postFileOpenHook, scm_from_locale_string(contents ? contents : ""));
   free(contents);
   results = scm_to_locale_string(results_scm);
   editorSetStatusMessage(results);
@@ -90,7 +90,7 @@ void editorPreSaveHook(void) {
   int len;
   char *contents = editorRowsToString(b, &len);
   preSaveHook = scm_variable_ref(scm_c_lookup("preSaveHook"));
-  results_scm = scm_call_1(preSaveHook, scm_from_locale_string(contents));
+  results_scm = scm_call_1(preSaveHook, scm_from_locale_string(contents ? contents : ""));
   free(contents);
   results = scm_to_locale_string(results_scm);
   editorSetStatusMessage(results);
@@ -109,7 +109,7 @@ void editorPostSaveHook(void) {
   int len;
   char *contents = editorRowsToString(b, &len);
   postSaveHook = scm_variable_ref(scm_c_lookup("postSaveHook"));
-  results_scm = scm_call_1(postSaveHook, scm_from_locale_string(contents));
+  results_scm = scm_call_1(postSaveHook, scm_from_locale_string(contents ? contents : ""));
   free(contents);
   results = scm_to_locale_string(results_scm);
   editorSetStatusMessage(results);

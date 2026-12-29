@@ -1,5 +1,6 @@
 INSTALL_LOC ?= $(HOME)/.local/bin
 CFLAGS += -std=c11 -Wall -Wextra -pedantic -O2 -Iinclude `pkg-config --cflags guile-3.0`
+DEBUG_CFLAGS = -std=c11 -Wall -Wextra -pedantic -g -O0 -Iinclude `pkg-config --cflags guile-3.0`
 LIBS = `pkg-config --libs guile-3.0`
 
 SRC = \
@@ -20,6 +21,7 @@ SRC = \
   src/util.c
 
 OBJ = $(SRC:.c=.o)
+DEBUG_OBJ = $(SRC:.c=.debug.o)
 
 all: ze
 
@@ -31,11 +33,17 @@ docs:
 ze: $(OBJ)
 	$(CC) -o $@ $(OBJ) $(LIBS)
 
+ze-debug: $(DEBUG_OBJ)
+	$(CC) -g -o $@ $(DEBUG_OBJ) $(LIBS)
+
+%.debug.o: %.c
+	$(CC) $(DEBUG_CFLAGS) -c $< -o $@
+
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
-test: build
-	valgrind --leak-check=full --show-leak-kinds=all ./ze ze.c
+test: ze-debug
+	python3 scripts/valgrind_pty.py
 
 install: build
 	rm -f $(INSTALL_LOC)/ze
@@ -52,4 +60,4 @@ install: build
 	if [ -d templates ]; then cp -R templates/* $(HOME)/.ze/templates/; fi
 
 clean:
-	rm -f ze $(OBJ)
+	rm -f ze ze-debug $(OBJ) $(DEBUG_OBJ)

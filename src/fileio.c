@@ -32,8 +32,8 @@ char* editorRowsToString(struct editorBuffer *b, int *buflen) {
     totlen += b->row[j].size + 1;
   }
   *buflen = totlen;
-  char *buf = malloc(totlen);
-  if (!buf && totlen > 0) {
+  char *buf = malloc((size_t)totlen + 1);
+  if (!buf) {
     return NULL;
   }
   char *p = buf;
@@ -43,6 +43,7 @@ char* editorRowsToString(struct editorBuffer *b, int *buflen) {
     *p = '\n';
     p++;
   }
+  *p = '\0';
   return buf;
 }
 
@@ -56,14 +57,16 @@ void editorCloneTemplate(void) {
   }
   if (strcasecmp(template, "n") == 0) {
     editorSetStatusMessage("Load Notes template");
-    templateFile = fopen(notes_template, "r");
+    templateFile = notes_template ? fopen(notes_template, "r") : NULL;
   } else if (strcasecmp(template, "r") == 0) {
     editorSetStatusMessage("Load README template");
-    templateFile = fopen(readme_template, "r");
+    templateFile = readme_template ? fopen(readme_template, "r") : NULL;
   } else {
     editorSetStatusMessage("Template not found");
+    free(template);
     return;
   }
+  free(template);
   if (!templateFile) {
     editorSetStatusMessage("Error opening template");
     return;
@@ -115,14 +118,16 @@ static char *normalize_path(const char *in) {
 
 void editorOpen(char *filename) {
   struct editorBuffer *b = editor_current_buffer();
+  char *normalized = NULL;
   if (filename == NULL) {
     char *input = editorPrompt("Path to open: (ESC to cancel) %s", NULL);
     if (input == NULL) {
       editorSetStatusMessage("Open cancelled");
       return;
     }
-    filename = normalize_path(input);
+    normalized = normalize_path(input);
     free(input);
+    filename = normalized;
     editor_buffer_clear(b);
   } else {
     editor_buffer_clear(b);
@@ -155,12 +160,14 @@ void editorOpen(char *filename) {
       }
       postDirOpenHook(num_files);
       b->dirty = 0;
+      free(normalized);
       return;
     } else if (s.st_mode & S_IFREG) {
       preFileOpenHook();
       fp = fopen(filename, "r");
       if (!fp) {
         editorSetStatusMessage("Error opening specified file");
+        free(normalized);
         return;
       }
       while ((linelen = getline(&line, &linecap, fp)) != -1) {
@@ -172,10 +179,12 @@ void editorOpen(char *filename) {
       postFileOpenHook();
     } else {
       editorSetStatusMessage("Unknown object at filepath");
+      free(normalized);
       return;
     }
   } else {
     editorSetStatusMessage("Error determining type of object at filepath: %s", strerror(errno));
+    free(normalized);
     return;
   }
 
@@ -183,6 +192,7 @@ void editorOpen(char *filename) {
   if (fp) {
     fclose(fp);
   }
+  free(normalized);
   b->dirty = 0;
 }
 

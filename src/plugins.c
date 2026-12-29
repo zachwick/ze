@@ -97,6 +97,17 @@ void initKeyBindings(void) {
 }
 
 /**
+ * @brief Free stored key-spec strings allocated by bind-key.
+ * @ingroup plugins
+ */
+void freeKeyBindings(void) {
+  for (int i = 0; i < 256; i++) {
+    free(key_specs[i]);
+    key_specs[i] = NULL;
+  }
+}
+
+/**
  * @brief Load Scheme plugins from "$HOME/.ze/plugins" (all .scm files).
  * @ingroup plugins
  */

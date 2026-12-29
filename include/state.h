@@ -68,9 +68,17 @@ int editor_any_buffer_dirty(void);
 
 /**
  * @brief When split, close the focused pane if its buffer is not dirty and unsplit.
+ *
+ * The remaining document is kept in @c buffers[0] so a later split does not
+ * discard it.
  * @return 0 if the pane was closed, 1 if not split (no-op), 2 if the buffer is dirty.
  */
 int editor_try_close_window(void);
+
+/**
+ * @brief Free every buffer's rows and filename before process exit.
+ */
+void editor_shutdown(void);
 
 /** @} */
 

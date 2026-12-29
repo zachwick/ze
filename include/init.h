@@ -16,5 +16,10 @@
  */
 void initEditor(void);
 
+/**
+ * @brief Free editor-owned heap memory before process exit.
+ */
+void editor_quit(void);
+
 /** @} */
 

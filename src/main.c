@@ -20,8 +20,20 @@
 
 extern struct editorConfig E;
 
-char* notes_template = "";
-char* readme_template = "";
+char* notes_template = NULL;
+char* readme_template = NULL;
+
+/**
+ * @brief Release buffers, key specs, and template paths before leaving the editor.
+ */
+void editor_quit(void) {
+  editor_shutdown();
+  freeKeyBindings();
+  free(notes_template);
+  free(readme_template);
+  notes_template = NULL;
+  readme_template = NULL;
+}
 
 /**
  * @brief Create one empty buffer and one full-size window; set terminal dimensions.
