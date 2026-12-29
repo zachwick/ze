@@ -196,6 +196,62 @@ Each language plugin starts with match patterns, then registers the full definit
 
 `keywords` are colored as primary keywords; `types` are colored as secondary keywords. A `match` pattern that starts with `.` is compared to the filename extension; any other pattern is a substring of the filename. Re-registering the same `name` replaces that language. The REPL can call `register-syntax!` directly without a plugin file.
 
+#### Adding support for a new language
+
+No C changes are required. Add one Scheme file under `~/.ze/plugins/syntax/` and restart ze.
+
+1. Create `~/.ze/plugins/syntax/<language>.scm`. Use a non-hidden `.scm` filename. ze discovers files in that directory in sorted order.
+2. Make the first form `(syntax-plugin-matches MATCH-LIST)`. Startup reads only this form, so keep the match patterns identical to the `match` field below.
+3. Call `register-syntax!` with the language definition.
+4. Restart ze, then open a file whose name matches the new patterns. The status bar filetype should show the new `name`.
+
+Example: add Go highlighting in `~/.ze/plugins/syntax/go.scm`:
+
+```scheme
+(syntax-plugin-matches '(".go"))
+
+(register-syntax!
+ '((name . "go")
+   (match . (".go"))
+   (keywords . ("break" "case" "chan" "const" "continue" "default" "defer"
+                "else" "fallthrough" "for" "func" "go" "goto" "if" "import"
+                "interface" "map" "package" "range" "return" "select" "struct"
+                "switch" "type" "var"))
+   (types . ("bool" "byte" "complex64" "complex128" "error" "float32" "float64"
+             "int" "int8" "int16" "int32" "int64" "rune" "string" "uint"
+             "uint8" "uint16" "uint32" "uint64" "uintptr" "true" "false"
+             "iota" "nil"))
+   (line-comment . "//")
+   (block-comment-start . "/*")
+   (block-comment-end . "*/")
+   (highlight-numbers . #t)
+   (highlight-strings . #t)))
+```
+
+`register-syntax!` fields:
+
+| Field | Meaning |
+| ----- | ------- |
+| `name` | Filetype shown in the status bar |
+| `match` | Filename patterns used after the plugin loads |
+| `keywords` | Primary keywords, drawn in yellow |
+| `types` | Secondary keywords, drawn in green |
+| `line-comment` | Start marker for a comment that runs to end of line |
+| `block-comment-start` | Start marker for a multi-line comment |
+| `block-comment-end` | End marker for a multi-line comment |
+| `highlight-numbers` | `#t` to color numbers |
+| `highlight-strings` | `#t` to color quoted strings |
+
+Match rules:
+
+- A pattern that starts with `.` matches that filename extension, so `".go"` matches `main.go`.
+- Any other pattern matches as a substring of the filename, so `"Makefile"` matches a file named `Makefile`.
+- The first discovered plugin whose patterns match the filename is loaded.
+
+Keyword matching is whole-token: a keyword is highlighted when it is bounded by whitespace, the end of the line, or punctuation such as `, . ( ) + - / * = ~ % < > [ ] ;`.
+
+To ship a language with ze, add the same file under `plugins/syntax/` in the repo and run `make install`. To replace an existing language, register the same `name` again from a later plugin or from the `Ctrl+x` REPL.
+
 ### Guile Hooks
 
 ze supports various Guile hooks for customization:
