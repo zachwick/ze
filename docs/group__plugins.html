@@ -118,8 +118,12 @@ Functions</h2></td></tr>
 <tr class="memitem:ga14b402339e2cb4341a2fdcd99aa960a2" id="r_ga14b402339e2cb4341a2fdcd99aa960a2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga14b402339e2cb4341a2fdcd99aa960a2">pluginsEnsureSyntaxForFilename</a> (const char *filename)</td></tr>
 <tr class="memitem:gae57a724800e6a1a17db4da6ddd2e4722" id="r_gae57a724800e6a1a17db4da6ddd2e4722"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gae57a724800e6a1a17db4da6ddd2e4722">scmBindKey</a> (SCM keySpec, SCM proc)</td></tr>
 <tr class="memdesc:gae57a724800e6a1a17db4da6ddd2e4722"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bind a key specification to a Scheme procedure.  <br /></td></tr>
+<tr class="memitem:ga02625997a7f0c1b11261bee500ef5c8c" id="r_ga02625997a7f0c1b11261bee500ef5c8c"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga02625997a7f0c1b11261bee500ef5c8c">scmBindDirectoryKey</a> (SCM keySpec, SCM proc)</td></tr>
+<tr class="memdesc:ga02625997a7f0c1b11261bee500ef5c8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bind a key that runs only while a directory listing is focused.  <br /></td></tr>
 <tr class="memitem:gaf8a22c5f040f52588b876ddefd6ddd1a" id="r_gaf8a22c5f040f52588b876ddefd6ddd1a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaf8a22c5f040f52588b876ddefd6ddd1a">pluginsHandleKey</a> (unsigned char code)</td></tr>
 <tr class="memdesc:gaf8a22c5f040f52588b876ddefd6ddd1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">If a Scheme binding exists for the key, invoke it.  <br /></td></tr>
+<tr class="memitem:ga238811fe49f4f4f3967d90a69791b3a6" id="r_ga238811fe49f4f4f3967d90a69791b3a6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga238811fe49f4f4f3967d90a69791b3a6">pluginsEnterDirectoryMode</a> (void)</td></tr>
+<tr class="memdesc:ga238811fe49f4f4f3967d90a69791b3a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Call the Scheme directory-mode entry point when a plugin defined it.  <br /></td></tr>
 <tr class="memitem:ga81a03f34f4c9c7c7dc62a6bcf4a83433" id="r_ga81a03f34f4c9c7c7dc62a6bcf4a83433"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga81a03f34f4c9c7c7dc62a6bcf4a83433">editorExec</a> (void)</td></tr>
 <tr class="memdesc:ga81a03f34f4c9c7c7dc62a6bcf4a83433"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prompt for and evaluate a single Scheme expression (mini-REPL).  <br /></td></tr>
 <tr class="memitem:gae3a93a63cce39f220631f81e6d71c24e" id="r_gae3a93a63cce39f220631f81e6d71c24e"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gae3a93a63cce39f220631f81e6d71c24e">scmBufferToString</a> (void)</td></tr>
@@ -136,6 +140,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:gaca2d090eee1a15a36b8a986b7f7d14c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append a new line at the end of the buffer.  <br /></td></tr>
 <tr class="memitem:ga2c4d4c699c6bde194c2f057be465f8ee" id="r_ga2c4d4c699c6bde194c2f057be465f8ee"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga2c4d4c699c6bde194c2f057be465f8ee">scmDeleteLine</a> (SCM idx_scm)</td></tr>
 <tr class="memdesc:ga2c4d4c699c6bde194c2f057be465f8ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delete a line by index.  <br /></td></tr>
+<tr class="memitem:ga3dff6264ef19173b652101a720381e96" id="r_ga3dff6264ef19173b652101a720381e96"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga3dff6264ef19173b652101a720381e96">scmSetLineKind</a> (SCM idx_scm, SCM kind_scm)</td></tr>
+<tr class="memdesc:ga3dff6264ef19173b652101a720381e96"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mark a directory-listing row as a directory or a file.  <br /></td></tr>
 <tr class="memitem:ga3d7df946c05cbaf4d07dbf89ef6c1ffd" id="r_ga3d7df946c05cbaf4d07dbf89ef6c1ffd"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga3d7df946c05cbaf4d07dbf89ef6c1ffd">scmInsertText</a> (SCM str_scm)</td></tr>
 <tr class="memdesc:ga3d7df946c05cbaf4d07dbf89ef6c1ffd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Insert text at the cursor position, interpreting newlines.  <br /></td></tr>
 <tr class="memitem:ga2c36144573bc2bcce539f0df181507ea" id="r_ga2c36144573bc2bcce539f0df181507ea"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga2c36144573bc2bcce539f0df181507ea">scmInsertChar</a> (SCM ch_scm)</td></tr>
@@ -154,6 +160,12 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga1edf3aea9100dc47ec938734b1b81a4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the focused window content size in rows and columns.  <br /></td></tr>
 <tr class="memitem:gade7ce76f0f95afe9a6aa8f4547a2edd4" id="r_gade7ce76f0f95afe9a6aa8f4547a2edd4"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gade7ce76f0f95afe9a6aa8f4547a2edd4">scmOpenFile</a> (SCM path_scm)</td></tr>
 <tr class="memdesc:gade7ce76f0f95afe9a6aa8f4547a2edd4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Open a file or directory into the focused buffer.  <br /></td></tr>
+<tr class="memitem:ga2249e1a427e5fdc5ff85a454c02ef8d0" id="r_ga2249e1a427e5fdc5ff85a454c02ef8d0"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga2249e1a427e5fdc5ff85a454c02ef8d0">scmOpenDirectoryHere</a> (SCM path_scm)</td></tr>
+<tr class="memdesc:ga2249e1a427e5fdc5ff85a454c02ef8d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace the focused buffer with a directory listing.  <br /></td></tr>
+<tr class="memitem:ga43f3f33f408bfcbf051164eb444b661b" id="r_ga43f3f33f408bfcbf051164eb444b661b"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga43f3f33f408bfcbf051164eb444b661b">scmPathDirectory</a> (SCM path_scm)</td></tr>
+<tr class="memdesc:ga43f3f33f408bfcbf051164eb444b661b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Test whether a path names a directory.  <br /></td></tr>
+<tr class="memitem:ga5eddda0a4e4defbf35a2ad1c0fa55363" id="r_ga5eddda0a4e4defbf35a2ad1c0fa55363"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga5eddda0a4e4defbf35a2ad1c0fa55363">scmBufferDirectory</a> (void)</td></tr>
+<tr class="memdesc:ga5eddda0a4e4defbf35a2ad1c0fa55363"><td class="mdescLeft">&#160;</td><td class="mdescRight">Test whether the focused buffer is a directory listing.  <br /></td></tr>
 <tr class="memitem:ga33b71b39959b659f92fa10a9491ea598" id="r_ga33b71b39959b659f92fa10a9491ea598"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga33b71b39959b659f92fa10a9491ea598">scmSaveFile</a> (void)</td></tr>
 <tr class="memdesc:ga33b71b39959b659f92fa10a9491ea598"><td class="mdescLeft">&#160;</td><td class="mdescRight">Save the current buffer to disk.  <br /></td></tr>
 <tr class="memitem:ga310f0958617de3a98e9defba9f8ab526" id="r_ga310f0958617de3a98e9defba9f8ab526"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga310f0958617de3a98e9defba9f8ab526">scmGetFilename</a> (void)</td></tr>
@@ -196,6 +208,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:gad291a9794a921e6283889d27e8bb9356"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move focus to the previous window (cycles).  <br /></td></tr>
 <tr class="memitem:ga127cf75431dce9f75d19227c474712b3" id="r_ga127cf75431dce9f75d19227c474712b3"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga127cf75431dce9f75d19227c474712b3">scmCloseWindow</a> (void)</td></tr>
 <tr class="memdesc:ga127cf75431dce9f75d19227c474712b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Close the focused pane when split. Open buffers stay loaded.  <br /></td></tr>
+<tr class="memitem:ga6000aaea55dd9db77cd66c747d7df110" id="r_ga6000aaea55dd9db77cd66c747d7df110"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga6000aaea55dd9db77cd66c747d7df110">scmCloseBuffer</a> (void)</td></tr>
+<tr class="memdesc:ga6000aaea55dd9db77cd66c747d7df110"><td class="mdescLeft">&#160;</td><td class="mdescRight">Close the focused buffer and keep the window open.  <br /></td></tr>
 <tr class="memitem:ga069889e437c467fe673804e2984d77d9" id="r_ga069889e437c467fe673804e2984d77d9"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga069889e437c467fe673804e2984d77d9">scmNextBuffer</a> (void)</td></tr>
 <tr class="memdesc:ga069889e437c467fe673804e2984d77d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Show the next open buffer in the focused window.  <br /></td></tr>
 <tr class="memitem:gae8cd567faa40d537e771d407d2c1ea30" id="r_gae8cd567faa40d537e771d407d2c1ea30"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gae8cd567faa40d537e771d407d2c1ea30">scmPreviousBuffer</a> (void)</td></tr>
@@ -298,6 +312,25 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ga238811fe49f4f4f3967d90a69791b3a6" name="ga238811fe49f4f4f3967d90a69791b3a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga238811fe49f4f4f3967d90a69791b3a6">&#9670;&#160;</a></span>pluginsEnterDirectoryMode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void pluginsEnterDirectoryMode </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Call the Scheme directory-mode entry point when a plugin defined it. </p>
+
+</div>
+</div>
 <a id="ga0eb73339addef7f3a927cff66bebcfce" name="ga0eb73339addef7f3a927cff66bebcfce"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga0eb73339addef7f3a927cff66bebcfce">&#9670;&#160;</a></span>pluginsFreeSyntaxIndex()</h2>
 
@@ -395,6 +428,38 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ga02625997a7f0c1b11261bee500ef5c8c" name="ga02625997a7f0c1b11261bee500ef5c8c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga02625997a7f0c1b11261bee500ef5c8c">&#9670;&#160;</a></span>scmBindDirectoryKey()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SCM scmBindDirectoryKey </td>
+          <td>(</td>
+          <td class="paramtype">SCM</td>          <td class="paramname"><span class="paramname"><em>keySpec</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">SCM</td>          <td class="paramname"><span class="paramname"><em>proc</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Bind a key that runs only while a directory listing is focused. </p>
+<dl class="section note"><dt>Note</dt><dd>Scheme procedure: bind-directory-key! key-spec proc </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">keySpec</td><td>Scheme string like "\r" or "/". </td></tr>
+    <tr><td class="paramname">proc</td><td>Scheme procedure to call when the key is pressed in directory mode. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><code>SCM_BOOL_T</code> on success, <code>SCM_BOOL_F</code> on failure. </dd></dl>
+
+</div>
+</div>
 <a id="gae57a724800e6a1a17db4da6ddd2e4722" name="gae57a724800e6a1a17db4da6ddd2e4722"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gae57a724800e6a1a17db4da6ddd2e4722">&#9670;&#160;</a></span>scmBindKey()</h2>
 
@@ -424,6 +489,27 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><code>SCM_BOOL_T</code> on success, <code>SCM_BOOL_F</code> on failure. </dd></dl>
+
+</div>
+</div>
+<a id="ga5eddda0a4e4defbf35a2ad1c0fa55363" name="ga5eddda0a4e4defbf35a2ad1c0fa55363"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5eddda0a4e4defbf35a2ad1c0fa55363">&#9670;&#160;</a></span>scmBufferDirectory()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SCM scmBufferDirectory </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Test whether the focused buffer is a directory listing. </p>
+<dl class="section note"><dt>Note</dt><dd>Scheme procedure: buffer-directory? </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Scheme boolean. </dd></dl>
 
 </div>
 </div>
@@ -508,6 +594,27 @@ Functions</h2></td></tr>
 <p>Clone a template into the current buffer (interactive selection). </p>
 <dl class="section note"><dt>Note</dt><dd>Scheme procedure: clone-template! </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd><code>SCM_BOOL_T</code>. </dd></dl>
+
+</div>
+</div>
+<a id="ga6000aaea55dd9db77cd66c747d7df110" name="ga6000aaea55dd9db77cd66c747d7df110"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6000aaea55dd9db77cd66c747d7df110">&#9670;&#160;</a></span>scmCloseBuffer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SCM scmCloseBuffer </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Close the focused buffer and keep the window open. </p>
+<dl class="section note"><dt>Note</dt><dd>Scheme procedure: close-buffer! </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><code>SCM_BOOL_T</code> if the buffer was closed, <code>SCM_BOOL_F</code> if it is dirty. </dd></dl>
 
 </div>
 </div>
@@ -888,6 +995,33 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ga2249e1a427e5fdc5ff85a454c02ef8d0" name="ga2249e1a427e5fdc5ff85a454c02ef8d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2249e1a427e5fdc5ff85a454c02ef8d0">&#9670;&#160;</a></span>scmOpenDirectoryHere()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SCM scmOpenDirectoryHere </td>
+          <td>(</td>
+          <td class="paramtype">SCM</td>          <td class="paramname"><span class="paramname"><em>path_scm</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Replace the focused buffer with a directory listing. </p>
+<dl class="section note"><dt>Note</dt><dd>Scheme procedure: open-directory-here! path </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">path_scm</td><td>Scheme string directory path. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><code>SCM_BOOL_T</code>. </dd></dl>
+
+</div>
+</div>
 <a id="gade7ce76f0f95afe9a6aa8f4547a2edd4" name="gade7ce76f0f95afe9a6aa8f4547a2edd4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gade7ce76f0f95afe9a6aa8f4547a2edd4">&#9670;&#160;</a></span>scmOpenFile()</h2>
 
@@ -912,6 +1046,33 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><code>SCM_BOOL_T</code>. </dd></dl>
+
+</div>
+</div>
+<a id="ga43f3f33f408bfcbf051164eb444b661b" name="ga43f3f33f408bfcbf051164eb444b661b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga43f3f33f408bfcbf051164eb444b661b">&#9670;&#160;</a></span>scmPathDirectory()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SCM scmPathDirectory </td>
+          <td>(</td>
+          <td class="paramtype">SCM</td>          <td class="paramname"><span class="paramname"><em>path_scm</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Test whether a path names a directory. </p>
+<dl class="section note"><dt>Note</dt><dd>Scheme procedure: path-directory? path </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">path_scm</td><td>Scheme string path. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Scheme boolean. </dd></dl>
 
 </div>
 </div>
@@ -1239,6 +1400,38 @@ Functions</h2></td></tr>
   <table class="params">
     <tr><td class="paramname">idx_scm</td><td>Scheme integer line index (0-based). </td></tr>
     <tr><td class="paramname">str_scm</td><td>Scheme string new contents. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><code>SCM_BOOL_T</code> on success, <code>SCM_BOOL_F</code> if index is out of range. </dd></dl>
+
+</div>
+</div>
+<a id="ga3dff6264ef19173b652101a720381e96" name="ga3dff6264ef19173b652101a720381e96"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3dff6264ef19173b652101a720381e96">&#9670;&#160;</a></span>scmSetLineKind()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SCM scmSetLineKind </td>
+          <td>(</td>
+          <td class="paramtype">SCM</td>          <td class="paramname"><span class="paramname"><em>idx_scm</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">SCM</td>          <td class="paramname"><span class="paramname"><em>kind_scm</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Mark a directory-listing row as a directory or a file. </p>
+<dl class="section note"><dt>Note</dt><dd>Scheme procedure: set-line-kind! idx kind </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">idx_scm</td><td>Scheme integer line index (0-based). </td></tr>
+    <tr><td class="paramname">kind_scm</td><td>Scheme string <code>"directory"</code>, <code>"file"</code>, or another value for normal. </td></tr>
   </table>
   </dd>
 </dl>

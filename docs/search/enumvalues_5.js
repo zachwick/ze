@@ -1,6 +1,5 @@
 var searchData=
 [
-  ['ze_5fsplit_5fhorizontal_0',['ZE_SPLIT_HORIZONTAL',['../group__core.html#ggab98478ca50991065ffbc924142e55a11a6791a8ab5101c22f265516c6ac5467e8',1,'ze.h']]],
-  ['ze_5fsplit_5fnone_1',['ZE_SPLIT_NONE',['../group__core.html#ggab98478ca50991065ffbc924142e55a11ae3f87b26b6c46e0e7f988000b2a9d9fe',1,'ze.h']]],
-  ['ze_5fsplit_5fvertical_2',['ZE_SPLIT_VERTICAL',['../group__core.html#ggab98478ca50991065ffbc924142e55a11a6e924608b0de11f854a07f398b05e385',1,'ze.h']]]
+  ['page_5fdown_0',['PAGE_DOWN',['../group__core.html#ggafc98e1836253d54640dce00e325aa284a714c5d27586a8bcbab274d9176da1539',1,'ze.h']]],
+  ['page_5fup_1',['PAGE_UP',['../group__core.html#ggafc98e1836253d54640dce00e325aa284a0442824c041b9618cd7c512205e7e6dc',1,'ze.h']]]
 ];

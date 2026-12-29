@@ -118,6 +118,8 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a7c87ccbc53d5ff2556f1f0f3030752e1" id="r_a7c87ccbc53d5ff2556f1f0f3030752e1"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7c87ccbc53d5ff2556f1f0f3030752e1">dirty</a></td></tr>
 <tr class="memitem:abd4f52034a92bcaf14bd812a87bc12aa" id="r_abd4f52034a92bcaf14bd812a87bc12aa"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abd4f52034a92bcaf14bd812a87bc12aa">filename</a></td></tr>
 <tr class="memitem:a4a81025f736af82bb061b89e45e6c1d5" id="r_a4a81025f736af82bb061b89e45e6c1d5"><td class="memItemLeft" align="right" valign="top">struct <a class="el" href="structeditorSyntax.html">editorSyntax</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4a81025f736af82bb061b89e45e6c1d5">syntax</a></td></tr>
+<tr class="memitem:ae4b57a97b36ac965ca2802ed08f9b4b9" id="r_ae4b57a97b36ac965ca2802ed08f9b4b9"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae4b57a97b36ac965ca2802ed08f9b4b9">directory</a></td></tr>
+<tr class="memitem:a8c874ee58c9f0fac975c466ef5a5b033" id="r_a8c874ee58c9f0fac975c466ef5a5b033"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8c874ee58c9f0fac975c466ef5a5b033">readonly</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Editable document: text rows, cursor, horizontal scroll, filename, and syntax.</p>
@@ -165,6 +167,21 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="ae4b57a97b36ac965ca2802ed08f9b4b9" name="ae4b57a97b36ac965ca2802ed08f9b4b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4b57a97b36ac965ca2802ed08f9b4b9">&#9670;&#160;</a></span>directory</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int editorBuffer::directory</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Non-zero when this buffer is a directory listing. </p>
+
+</div>
+</div>
 <a id="a7c87ccbc53d5ff2556f1f0f3030752e1" name="a7c87ccbc53d5ff2556f1f0f3030752e1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7c87ccbc53d5ff2556f1f0f3030752e1">&#9670;&#160;</a></span>dirty</h2>
 
@@ -204,6 +221,21 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8c874ee58c9f0fac975c466ef5a5b033" name="a8c874ee58c9f0fac975c466ef5a5b033"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c874ee58c9f0fac975c466ef5a5b033">&#9670;&#160;</a></span>readonly</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int editorBuffer::readonly</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Non-zero when key-driven edits are ignored. </p>
 
 </div>
 </div>

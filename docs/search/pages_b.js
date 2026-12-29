@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['moving_20the_20cursor_0',['Moving the cursor',['../index.html#autotoc_md5',1,'']]]
+  ['mode_0',['Directory Mode',['../index.html#autotoc_md6',1,'']]],
+  ['moving_20the_20cursor_1',['Moving the cursor',['../index.html#autotoc_md7',1,'']]]
 ];

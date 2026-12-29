@@ -2,7 +2,9 @@ var searchData=
 [
   ['default_20keybindings_0',['Default Keybindings',['../index.html#autotoc_md4',1,'']]],
   ['die_1',['die',['../group__terminal.html#gaefa25608d36aae10af5209451e23e8e2',1,'terminal.c']]],
-  ['dirty_2',['dirty',['../structeditorBuffer.html#a7c87ccbc53d5ff2556f1f0f3030752e1',1,'editorBuffer']]],
-  ['disablerawmode_3',['disableRawMode',['../group__terminal.html#gaf950834ca7c59ac798ad1995a16e6d06',1,'terminal.c']]],
-  ['documentation_4',['Documentation',['../index.html#autotoc_md3',1,'']]]
+  ['directory_2',['directory',['../structeditorBuffer.html#ae4b57a97b36ac965ca2802ed08f9b4b9',1,'editorBuffer']]],
+  ['directory_20mode_3',['Directory Mode',['../index.html#autotoc_md6',1,'']]],
+  ['dirty_4',['dirty',['../structeditorBuffer.html#a7c87ccbc53d5ff2556f1f0f3030752e1',1,'editorBuffer']]],
+  ['disablerawmode_5',['disableRawMode',['../group__terminal.html#gaf950834ca7c59ac798ad1995a16e6d06',1,'terminal.c']]],
+  ['documentation_6',['Documentation',['../index.html#autotoc_md3',1,'']]]
 ];

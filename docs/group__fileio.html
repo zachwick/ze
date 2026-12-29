@@ -112,6 +112,7 @@ Functions</h2></td></tr>
 <tr class="memdesc:gad3acad97fb014477ab04dd6cab4243c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Concatenate all rows of <em class="arg">b</em> with newline separators (no trailing newline after last row).  <br /></td></tr>
 <tr class="memitem:gad29870caec9105592288383963af8a14" id="r_gad29870caec9105592288383963af8a14"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gad29870caec9105592288383963af8a14">editorCloneTemplate</a> (void)</td></tr>
 <tr class="memitem:gac7e9106f11ecfa36e5695996c1f6e316" id="r_gac7e9106f11ecfa36e5695996c1f6e316"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gac7e9106f11ecfa36e5695996c1f6e316">editorOpen</a> (char *filename)</td></tr>
+<tr class="memitem:gaa6c631c79afb04e6df3927d683740e50" id="r_gaa6c631c79afb04e6df3927d683740e50"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaa6c631c79afb04e6df3927d683740e50">editorOpenDirectoryHere</a> (char *filename)</td></tr>
 <tr class="memitem:ga68263950ddb1d812b168bfec55eed130" id="r_ga68263950ddb1d812b168bfec55eed130"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga68263950ddb1d812b168bfec55eed130">editorSave</a> (void)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
@@ -149,6 +150,24 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Open a path into the focused buffer (prompts if <em class="arg">filename</em> is NULL). Preserves split layout; does not re-run full <a class="el" href="group__init.html#ga979919615ca983efccb1209f1a39cf5a" title="Reset or create initial editor state: query terminal size, one buffer, one full-size window.">initEditor()</a>. </p>
+
+</div>
+</div>
+<a id="gaa6c631c79afb04e6df3927d683740e50" name="gaa6c631c79afb04e6df3927d683740e50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa6c631c79afb04e6df3927d683740e50">&#9670;&#160;</a></span>editorOpenDirectoryHere()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void editorOpenDirectoryHere </td>
+          <td>(</td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>filename</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Replace the focused buffer with a directory listing for <em class="arg">filename</em>. Used when directory mode enters a subdirectory. </p>
 
 </div>
 </div>

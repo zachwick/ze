@@ -30,6 +30,7 @@ var group__core =
       [ "hl", "structerow.html#a3620022935ac561cf84dc3c0f9bfc48e", null ],
       [ "hl_open_comment", "structerow.html#a7b922b08b9155f6d477d0146fecc48c8", null ],
       [ "idx", "structerow.html#a33daa46412c006cdca26507154f82532", null ],
+      [ "kind", "structerow.html#a52c9cc35d561ba3a4a3996bf958fc478", null ],
       [ "render", "structerow.html#a10ba86f063a54e241396b24e5c582599", null ],
       [ "rsize", "structerow.html#ad0766333428570805c6ac3a4b756b237", null ],
       [ "size", "structerow.html#a1772d11858b58625c6ab082d8e0dd166", null ]
@@ -38,9 +39,11 @@ var group__core =
       [ "coloff", "structeditorBuffer.html#a77f3a2a09f85949a3f83c40de29c7a59", null ],
       [ "cx", "structeditorBuffer.html#a752becdf71c8db3361ed10cd9a6c1693", null ],
       [ "cy", "structeditorBuffer.html#a5dad948fd9f6c5d48cf80dfa3f4d3c20", null ],
+      [ "directory", "structeditorBuffer.html#ae4b57a97b36ac965ca2802ed08f9b4b9", null ],
       [ "dirty", "structeditorBuffer.html#a7c87ccbc53d5ff2556f1f0f3030752e1", null ],
       [ "filename", "structeditorBuffer.html#abd4f52034a92bcaf14bd812a87bc12aa", null ],
       [ "numrows", "structeditorBuffer.html#aa840016d1c472ffc895e1786e7e10fc5", null ],
+      [ "readonly", "structeditorBuffer.html#a8c874ee58c9f0fac975c466ef5a5b033", null ],
       [ "row", "structeditorBuffer.html#a73b8706d19da629fb81142cc184fa8ed", null ],
       [ "rowoff", "structeditorBuffer.html#a75e6fea138124cf5695cd9618827d39b", null ],
       [ "rx", "structeditorBuffer.html#ac90d75b1277b6faf490dedb0b9b170f9", null ],
@@ -89,7 +92,8 @@ var group__core =
       [ "HL_KEYWORD2", "group__core.html#ggab5583f4e615b0b91c806512b59423a7fad11fc9103676b7e2776f70b0eaeac30e", null ],
       [ "HL_STRING", "group__core.html#ggab5583f4e615b0b91c806512b59423a7fa5056fda00bfe4af644df9735486ff41b", null ],
       [ "HL_NUMBER", "group__core.html#ggab5583f4e615b0b91c806512b59423a7fa7601c8b381ac249ffa52351976d96554", null ],
-      [ "HL_MATCH", "group__core.html#ggab5583f4e615b0b91c806512b59423a7fa3d132a91a68ed18a2e17a901ee969793", null ]
+      [ "HL_MATCH", "group__core.html#ggab5583f4e615b0b91c806512b59423a7fa3d132a91a68ed18a2e17a901ee969793", null ],
+      [ "HL_DIRECTORY", "group__core.html#ggab5583f4e615b0b91c806512b59423a7fa991e62f2e464375102dfeacc601bdd58", null ]
     ] ],
     [ "editorKey", "group__core.html#gafc98e1836253d54640dce00e325aa284", [
       [ "ARROW_LEFT", "group__core.html#ggafc98e1836253d54640dce00e325aa284ab313b64675c3e4a36ac01132126d3c01", null ],
@@ -100,7 +104,13 @@ var group__core =
       [ "PAGE_DOWN", "group__core.html#ggafc98e1836253d54640dce00e325aa284a714c5d27586a8bcbab274d9176da1539", null ],
       [ "HOME_KEY", "group__core.html#ggafc98e1836253d54640dce00e325aa284adbfee56bbc71c97e2ed80ba44706581b", null ],
       [ "END_KEY", "group__core.html#ggafc98e1836253d54640dce00e325aa284aad81a36193ad805db56f8d06c6210d2c", null ],
-      [ "BACKSPACE", "group__core.html#ggafc98e1836253d54640dce00e325aa284ad2534cebcf6f430484b7c931dd657ddc", null ]
+      [ "BACKSPACE", "group__core.html#ggafc98e1836253d54640dce00e325aa284ad2534cebcf6f430484b7c931dd657ddc", null ],
+      [ "CLOSE_WINDOW_KEY", "group__core.html#ggafc98e1836253d54640dce00e325aa284ac75e382af7e5e599150565c63ffed6fe", null ]
+    ] ],
+    [ "editorRowKind", "group__core.html#ga2a9432bb40b719971df32b1278c014c3", [
+      [ "ROW_KIND_NORMAL", "group__core.html#gga2a9432bb40b719971df32b1278c014c3a8590f6240ab77d87efe7eef45932093d", null ],
+      [ "ROW_KIND_DIRECTORY", "group__core.html#gga2a9432bb40b719971df32b1278c014c3a3c6ce61d2941017bd503a5e75f0ca226", null ],
+      [ "ROW_KIND_FILE", "group__core.html#gga2a9432bb40b719971df32b1278c014c3a4ea456f3234f65318b1623712525b80c", null ]
     ] ],
     [ "zeSplitAxis", "group__core.html#gab98478ca50991065ffbc924142e55a11", [
       [ "ZE_SPLIT_NONE", "group__core.html#ggab98478ca50991065ffbc924142e55a11ae3f87b26b6c46e0e7f988000b2a9d9fe", null ],

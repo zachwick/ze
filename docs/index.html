@@ -123,37 +123,62 @@ Default Keybindings</h1>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">chord  </th><th class="markdownTableHeadNone">name  </th><th class="markdownTableHeadNone">description  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">CTRL-o  </td><td class="markdownTableBodyNone">open path  </td><td class="markdownTableBodyNone">Prompts the user for a path to open in ze. The current file stays open, and the selected window switches to the new file. If that path is already open, the window switches to the existing buffer.  </td></tr>
+<td class="markdownTableBodyNone">CTRL-o  </td><td class="markdownTableBodyNone">open path  </td><td class="markdownTableBodyNone">Prompts the user for a path to open in ze. The current file stays open, and the selected window switches to the new file. If that path is already open, the window switches to the existing buffer. A directory opens as a read-only Directory Mode listing.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">CTRL-w  </td><td class="markdownTableBodyNone">write to file  </td><td class="markdownTableBodyNone">Write/Save the current buffer to a file. If the buffer does not have a filepath associated with it, the user will be prompted for a save location.  </td></tr>
+<td class="markdownTableBodyNone">CTRL-w  </td><td class="markdownTableBodyNone">write to file  </td><td class="markdownTableBodyNone">Write/Save the current buffer to a file. If the buffer does not have a filepath associated with it, the user will be prompted for a save location. Directory Mode listings cannot be saved.  </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">CTRL-q  </td><td class="markdownTableBodyNone">quit  </td><td class="markdownTableBodyNone">Quit ze. Warns if any open buffer has unsaved changes.  </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">CTRL-t  </td><td class="markdownTableBodyNone">clone a template  </td><td class="markdownTableBodyNone">Prompts the user for a template to clone into the current buffer.  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">CTRL-s  </td><td class="markdownTableBodyNone">forward search  </td><td class="markdownTableBodyNone">Prompt the user for a string to search forward in the document for. While searching, CTRL-n moves to the next match and CTRL-b moves to the previous match. ESC quits searching and returns the cursor to the original position prior to beginning searching. ENTER quits searching and leaves the cursor at the current match.  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">CTRL-i  </td><td class="markdownTableBodyNone">insert timestamp  </td><td class="markdownTableBodyNone">Inserts the current timestamp at the cursor, using the format string "%Y-%m-%d %H:%M:%S" (which yields a timestamp such as "YYYY-MM-DD HH:MM:SS")  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">CTRL-d  </td><td class="markdownTableBodyNone">delete line  </td><td class="markdownTableBodyNone">Deletes the entire line that the cursor is currently on.  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">CTRL-k  </td><td class="markdownTableBodyNone">delete rest of line  </td><td class="markdownTableBodyNone">Deletes the line from the cursor's current position to the end of the current line.  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">CTRL-h  </td><td class="markdownTableBodyNone">delete character  </td><td class="markdownTableBodyNone">Deletes the character at the cursor's position.  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">CTRL-x  </td><td class="markdownTableBodyNone">open REPL  </td><td class="markdownTableBodyNone">Opens a Guile Scheme REPL  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">CTRL+|  </td><td class="markdownTableBodyNone">split vertical  </td><td class="markdownTableBodyNone">Two panes side by side; open files with CTRL-o in the focused pane  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">CTRL+_  </td><td class="markdownTableBodyNone">split horizontal  </td><td class="markdownTableBodyNone">Two panes stacked  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">CTRL-u  </td><td class="markdownTableBodyNone">next window  </td><td class="markdownTableBodyNone">Move focus to the next pane  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">CTRL-y  </td><td class="markdownTableBodyNone">previous window  </td><td class="markdownTableBodyNone">Move focus to the previous pane  </td></tr>
+<td class="markdownTableBodyNone">CTRL-u  </td><td class="markdownTableBodyNone">next window  </td><td class="markdownTableBodyNone">Move focus to the next pane  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">CTRL-c  </td><td class="markdownTableBodyNone">close window  </td><td class="markdownTableBodyNone">When split, close the focused pane and keep every open file loaded  </td></tr>
+<td class="markdownTableBodyNone">CTRL-y  </td><td class="markdownTableBodyNone">previous window  </td><td class="markdownTableBodyNone">Move focus to the previous pane  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">CTRL-c  </td><td class="markdownTableBodyNone">close buffer  </td><td class="markdownTableBodyNone">Close the current saved buffer, keep the window open, and show the previous buffer. A buffer with unsaved changes stays open. Closing the last buffer leaves one empty unnamed buffer  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">CTRL-+  </td><td class="markdownTableBodyNone">close window  </td><td class="markdownTableBodyNone">When split, close the focused pane and keep every open file loaded  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">CTRL-]  </td><td class="markdownTableBodyNone">next buffer  </td><td class="markdownTableBodyNone">Show the next open file in the selected window  </td></tr>
 </table>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+Closing buffers</h2>
+<p><span class="tt">CTRL-c</span> closes the buffer in the selected window and leaves that window open. The window then shows the previous buffer in the cyclic list: the buffer before the closed one, or the last buffer when the closed buffer was first. Any other pane that was showing the closed buffer also switches to that previous buffer.</p>
+<p>A buffer with unsaved changes stays open, and the status line asks you to save it first. Closing the last remaining buffer leaves one empty unnamed buffer. <span class="tt">close-buffer!</span> follows the same rules and returns <span class="tt">#t</span> when the buffer closed.</p>
+<p><span class="tt">CTRL-+</span> closes the focused split pane. Every open buffer stays loaded. When the editor has one pane, that key leaves the layout unchanged.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+Directory Mode</h2>
+<p>Open a directory with <span class="tt">ze &lt;directory&gt;</span> or <span class="tt">CTRL-o</span>. The listing is a read-only Directory Mode buffer. Directory names are blue and file names use the default color. Expanded directories show <span class="tt">v</span>; collapsed directories show <span class="tt">&gt;</span>.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">chord  </th><th class="markdownTableHeadNone">name  </th><th class="markdownTableHeadNone">description  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Arrow keys  </td><td class="markdownTableBodyNone">move  </td><td class="markdownTableBodyNone">Move through the visible names  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Enter  </td><td class="markdownTableBodyNone">open or toggle  </td><td class="markdownTableBodyNone">Open the selected file in a new buffer, expand or collapse a subdirectory, reload <span class="tt">.</span>, or replace the listing with the parent when the entry is <span class="tt">..</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">/  </td><td class="markdownTableBodyNone">filter  </td><td class="markdownTableBodyNone">Prompt for a filter string. Matching branches stay visible and expanded. An empty filter restores the full listing  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">CTRL-c  </td><td class="markdownTableBodyNone">close buffer  </td><td class="markdownTableBodyNone">Close the listing and keep the window open  </td></tr>
+</table>
+<p><span class="tt">CTRL-w</span> reports that a Directory Mode listing cannot be saved. Editing keys report that the listing is read-only. Directory Mode needs <span class="tt">~/.ze/plugins/directory.scm</span>.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
 Moving the cursor</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -171,18 +196,19 @@ Moving the cursor</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">CTRL-g  </td><td class="markdownTableBodyNone">move page up  </td><td class="markdownTableBodyNone">Moves the cursor to the beginning of the previous page of content.  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
 Advanced Usage</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
 Plugin System</h2>
 <p>ze supports Guile Scheme plugins that are automatically loaded at startup.</p>
 <ul>
 <li><b>Location</b>: Place <span class="tt">.scm</span> files in <span class="tt">~/.ze/plugins</span>. All non-hidden <span class="tt">.scm</span> files in that directory are loaded when ze starts.</li>
 <li><b>Syntax plugins</b>: Language highlighting lives in <span class="tt">~/.ze/plugins/syntax/*.scm</span>. At startup ze only reads each file's <span class="tt">(syntax-plugin-matches ...)</span> form. Keyword lists and the rest of the plugin load the first time a matching file is opened.</li>
-<li><b>Examples</b>: <span class="tt">make install</span> will create <span class="tt">~/.ze/plugins</span> and copy the example plugins from this repo into it, including <span class="tt">plugins/syntax/</span>. Existing installs need those syntax files copied in before highlighting works.</li>
+<li><b>Examples</b>: <span class="tt">make install</span> will create <span class="tt">~/.ze/plugins</span> and copy the example plugins from this repo into it, including <span class="tt">plugins/syntax/</span> and <span class="tt">directory.scm</span>. Existing installs need those files copied in before highlighting and Directory Mode work.</li>
 <li><b>Key bindings</b>: Use <span class="tt">(bind-key key-spec procedure)</span> to bind keys from Scheme.<ul>
 <li>Key specs can be a single character (e.g., <span class="tt">"y"</span>) or a Control chord like <span class="tt">"C-y"</span> or <span class="tt">"C-]"</span>.</li>
 <li>Plugin key bindings are checked before built-in handlers. If a plugin handles a key, ze skips the built-in action for that keypress.</li>
+<li><span class="tt">(bind-directory-key! key-spec procedure)</span> binds a key that runs only while the focused buffer is a directory listing. Directory bindings are checked before global plugin bindings.</li>
 </ul>
 </li>
 <li><b>Inline Scheme prompt (REPL)</b>: Press <span class="tt">CTRL-x</span> to open a one-line Scheme prompt (<span class="tt">scheme@(guile-user)&gt;</span>) and evaluate expressions in the current editor environment.</li>
@@ -194,7 +220,7 @@ Plugin System</h2>
 <div class="line">  (set-editor-status &quot;Hello from ze plugin!&quot;))</div>
 <div class="line"> </div>
 <div class="line">(bind-key &quot;C-z&quot; ze-hello)</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
 Example Plugins</h3>
 <ul>
 <li><b>hello.scm</b> (<span class="tt">C-z</span>): Sets a friendly status message to demonstrate key binding (uses <span class="tt">C-z</span> so built-in <span class="tt">C-y</span> remains previous-window).</li>
@@ -202,6 +228,7 @@ Example Plugins</h3>
 <li><b>go-to-line.scm</b> (<span class="tt">C-g</span>): Prompts for a line number and moves the cursor there, refreshing the screen.</li>
 <li><b>file-header.scm</b> (<span class="tt">C-,</span>): Inserts a simple 3-line header at the top with file name and detected type; moves cursor below header.</li>
 <li><b>save-and-format.scm</b> (hook): Implements <span class="tt">postSaveHook</span> to trim trailing whitespace after saving; if changes were made it re-saves and refreshes the screen, returning a summary string.</li>
+<li><b>directory.scm</b>: Makes directory listings interactive Directory Mode buffers. Directory names are blue and file names use the default color. Enter opens a file, expands or collapses a subdirectory, and <span class="tt">/</span> filters the visible names. Existing installs need this file copied into <span class="tt">~/.ze/plugins</span>.</li>
 </ul>
 <p>You can remove or modify these by editing/deleting the corresponding files under <span class="tt">~/.ze/plugins</span>.</p>
 <p>Language highlighting plugins live under <span class="tt">plugins/syntax/</span>:</p>
@@ -209,7 +236,7 @@ Example Plugins</h3>
 <li><b>c.scm</b>, <b>python.scm</b>, <b>ruby.scm</b>, <b>php.scm</b>, <b>rust.scm</b>, <b>apl.scm</b>, <b>swift.scm</b>, <b>typescript.scm</b></li>
 </ul>
 <p>Each file starts with <span class="tt">(syntax-plugin-matches ...)</span> and then calls <span class="tt">register-syntax!</span>. <span class="tt">keywords</span> are primary keywords and <span class="tt">types</span> are secondary keywords. A match pattern that starts with <span class="tt">.</span> is an extension compare; otherwise it is a substring of the filename. Re-registering the same <span class="tt">name</span> replaces that language.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
 Adding support for a new language</h3>
 <p>No C changes are required. Add one Scheme file under <span class="tt">~/.ze/plugins/syntax/</span> and restart ze.</p>
 <ol type="1">
@@ -268,7 +295,7 @@ Adding support for a new language</h3>
 </ul>
 <p>Keyword matching is whole-token: a keyword is highlighted when it is bounded by whitespace, the end of the line, or punctuation such as <span class="tt">, . ( ) + - / * = ~ % &lt; &gt; [ ] ;</span>.</p>
 <p>To ship a language with ze, add the same file under <span class="tt">plugins/syntax/</span> in the repo and run <span class="tt">make install</span>. To replace an existing language, register the same <span class="tt">name</span> again from a later plugin or from the <span class="tt">Ctrl+x</span> REPL.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
 Guile Hooks</h3>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -286,13 +313,14 @@ Guile Hooks</h3>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">postFileOpenHook  </td><td class="markdownTableBodyNone">string  </td><td class="markdownTableBodyNone">called after opening a file into a buffer.  </td></tr>
 </table>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
 Scheme API (bindings)</h3>
 <p>The following Scheme procedures are available to plugins. Return values are noted where relevant.</p>
 <ul>
 <li><b>Status and key bindings</b><ul>
 <li><span class="tt">set-editor-status(string)</span> — set the status line message.</li>
 <li><span class="tt">bind-key(key-spec, procedure)</span> — bind a key to a Scheme procedure (e.g., <span class="tt">"C-y"</span>, <span class="tt">"g"</span>).</li>
+<li><span class="tt">bind-directory-key!(key-spec, procedure)</span> — bind a key that runs only while a directory listing is focused.</li>
 <li><span class="tt">unbind-key(key-spec)</span> — remove a key binding.</li>
 <li><span class="tt">list-bindings()</span> — returns a list of <span class="tt">(key . procedure)</span> pairs.</li>
 </ul>
@@ -305,6 +333,7 @@ Scheme API (bindings)</h3>
 <li><span class="tt">insert-line!(index, string)</span> — insert a new line at <span class="tt">index</span>.</li>
 <li><span class="tt">append-line!(string)</span> — append a new line to the end of the buffer.</li>
 <li><span class="tt">delete-line!(index)</span> — delete the line at <span class="tt">index</span>.</li>
+<li><span class="tt">set-line-kind!(index, kind)</span> — mark a directory-listing row as <span class="tt">"directory"</span> or <span class="tt">"file"</span>. Directory rows render in blue.</li>
 <li><span class="tt">insert-text!(string)</span> — insert text at the cursor (handles <span class="tt">\n</span>).</li>
 <li><span class="tt">insert-char!(char|string)</span> — insert a single character at the cursor.</li>
 <li><span class="tt">insert-newline!()</span> — insert a newline at the cursor.</li>
@@ -321,8 +350,12 @@ Scheme API (bindings)</h3>
 </li>
 <li><b>File I/O and filenames</b><ul>
 <li><span class="tt">open-file!(path)</span> — open a file, keeping already open files loaded. If the path is already open, switch the selected window to that buffer.</li>
+<li><span class="tt">open-directory-here!(path)</span> — replace the focused buffer with a Directory Mode listing for <span class="tt">path</span>.</li>
+<li><span class="tt">path-directory?(path)</span> → <span class="tt">#t</span> if <span class="tt">path</span> names a directory.</li>
+<li><span class="tt">buffer-directory?()</span> → <span class="tt">#t</span> if the focused buffer is a Directory Mode listing.</li>
 <li><span class="tt">next-buffer!()</span> / <span class="tt">previous-buffer!()</span> — cycle the file shown in the selected window.</li>
-<li><span class="tt">save-file!()</span> — save current buffer to disk.</li>
+<li><span class="tt">close-buffer!()</span> — close the focused buffer if it is saved, keep the window open, and show the previous buffer. Returns <span class="tt">#t</span> when the buffer closed, or <span class="tt">#f</span> when unsaved changes keep it open. Closing the last buffer leaves one empty unnamed buffer.</li>
+<li><span class="tt">save-file!()</span> — save current buffer to disk. Directory Mode listings cannot be saved.</li>
 <li><span class="tt">get-filename()</span> → current filename string or <span class="tt">#f</span> if unsaved.</li>
 <li><span class="tt">set-filename!(path)</span> — set (or change) the current buffer filename and select syntax.</li>
 <li><span class="tt">prompt(message)</span> → read a line of input from the user or <span class="tt">#f</span> if cancelled.</li>
@@ -345,12 +378,18 @@ Scheme API (bindings)</h3>
 <li><span class="tt">set-buffer-dirty!(boolean)</span> — mark buffer as dirty/clean.</li>
 </ul>
 </li>
+<li><b>Windows</b><ul>
+<li><span class="tt">split-vertical!()</span> / <span class="tt">split-horizontal!()</span> — create a two-pane layout showing the current file.</li>
+<li><span class="tt">next-window!()</span> / <span class="tt">previous-window!()</span> — cycle the active pane.</li>
+<li><span class="tt">close-window!()</span> — close the focused pane when split and keep open files loaded. Returns <span class="tt">#t</span> if a pane closed.</li>
+</ul>
+</li>
 <li><b>Templates</b><ul>
 <li><span class="tt">clone-template!()</span> — invoke the template cloning prompt.</li>
 </ul>
 </li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
 Templates</h2>
 <p>To add a new template, you must make changes in three places in <span class="tt">ze.c</span> and one place in your <span class="tt">zerc.scm</span> configuration file.</p>
 <p>First, in <span class="tt">ze.c</span>, you must define a global variable of type <span class="tt">char*</span> that is initialized to an empty string. This variable should probably have a name like "my_new_template" or something similarly self-documenting. If we're adding an email template for instance, I'd add the following around line 90 in <span class="tt">ze.c</span> (where <span class="tt"><a class="el" href="group__templates.html#ga0a1693fe4b42ef37f39f212ff968bae8">notes_template</a></span> and <span class="tt"><a class="el" href="group__templates.html#ga979bee5cd42f1961ef57cc551a09d888">readme_template</a></span> are defined)</p>
@@ -375,7 +414,7 @@ Templates</h2>
 <div class="fragment"><div class="line">email_template_scm = scm_variable_ref(scm_c_lookup(<span class="stringliteral">&quot;email_template&quot;</span>));</div>
 <div class="line">email_template = scm_to_locale_string(email_template_scm);  </div>
 </div><!-- fragment --><p>After you've made these four changes, you can simply invoke <span class="tt">make install</span> to build and install your new version of ze that contains your new template.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
 License</h1>
 <p>ze is copyright 2018, 2019, 2020, 2025 zach wick <a href="#" onclick="location.href='mai'+'lto:'+'zac'+'h@'+'zac'+'hw'+'ick'+'.c'+'om'; return false;">zach@<span class="obfuscator">.nosp@m.</span>zach<span class="obfuscator">.nosp@m.</span>wick.<span class="obfuscator">.nosp@m.</span>com</a> and is licensed under the GNU GPLv3 or later. You can find a copy of the GNU GPLv3 included in the project as the file named <a href="https://github.com/zachwick/genie/blob/master/LICENSE">License</a>. </p>
 </div></div><!-- PageDoc -->

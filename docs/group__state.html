@@ -138,6 +138,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:gaf0fcb4acd1a500c8872f80b4b88f3109"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append a new empty buffer.  <br /></td></tr>
 <tr class="memitem:ga062f57d992cb2376077e50b130044bdb" id="r_ga062f57d992cb2376077e50b130044bdb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga062f57d992cb2376077e50b130044bdb">editor_discard_last_buffer</a> (void)</td></tr>
 <tr class="memdesc:ga062f57d992cb2376077e50b130044bdb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drop the last buffer slot after a failed open.  <br /></td></tr>
+<tr class="memitem:ga55ce33b52bb025e7fdd8827f12dcf457" id="r_ga55ce33b52bb025e7fdd8827f12dcf457"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga55ce33b52bb025e7fdd8827f12dcf457">editor_close_buffer</a> (void)</td></tr>
+<tr class="memdesc:ga55ce33b52bb025e7fdd8827f12dcf457"><td class="mdescLeft">&#160;</td><td class="mdescRight">Close the focused buffer and keep the window open.  <br /></td></tr>
 <tr class="memitem:ga24e17d611629275d12a745908ade3fc6" id="r_ga24e17d611629275d12a745908ade3fc6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga24e17d611629275d12a745908ade3fc6">editor_show_buffer</a> (int buffer_idx)</td></tr>
 <tr class="memdesc:ga24e17d611629275d12a745908ade3fc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Point the focused window at <code class="param">buffer_idx</code>.  <br /></td></tr>
 <tr class="memitem:gafe05618c29ae3ec1ee7999abbb31a88f" id="r_gafe05618c29ae3ec1ee7999abbb31a88f"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gafe05618c29ae3ec1ee7999abbb31a88f">editor_any_buffer_dirty</a> (void)</td></tr>
@@ -223,6 +225,27 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Zero-initialize a buffer struct (does not free prior row storage). </p>
+
+</div>
+</div>
+<a id="ga55ce33b52bb025e7fdd8827f12dcf457" name="ga55ce33b52bb025e7fdd8827f12dcf457"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga55ce33b52bb025e7fdd8827f12dcf457">&#9670;&#160;</a></span>editor_close_buffer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int editor_close_buffer </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Close the focused buffer and keep the window open. </p>
+<p>A dirty buffer is left loaded. Closing the last buffer clears it in place. Otherwise the focused window shows the previous buffer in the cyclic list.</p>
+<dl class="section return"><dt>Returns</dt><dd>0 if the buffer was closed, 1 if it is dirty and was kept. </dd></dl>
 
 </div>
 </div>

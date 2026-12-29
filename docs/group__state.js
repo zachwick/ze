@@ -5,6 +5,7 @@ var group__state =
     [ "editor_any_buffer_dirty", "group__state.html#gafe05618c29ae3ec1ee7999abbb31a88f", null ],
     [ "editor_buffer_clear", "group__state.html#ga360fe799b33779ca271b8e4ae072466c", null ],
     [ "editor_buffer_init", "group__state.html#ga93544ed4b35928c4794183aa2bafba22", null ],
+    [ "editor_close_buffer", "group__state.html#ga55ce33b52bb025e7fdd8827f12dcf457", null ],
     [ "editor_current_buffer", "group__state.html#gaacaea5538e4d343f43f500780903e5d9", null ],
     [ "editor_discard_last_buffer", "group__state.html#ga062f57d992cb2376077e50b130044bdb", null ],
     [ "editor_find_buffer_by_filename", "group__state.html#ga80c376dd709c6bdd4e03e0a6b90b8f69", null ],

@@ -30,18 +30,20 @@ var NAVTREE =
       [ "Documentation", "index.html#autotoc_md3", null ]
     ] ],
     [ "Default Keybindings", "index.html#autotoc_md4", [
-      [ "Moving the cursor", "index.html#autotoc_md5", null ]
+      [ "Closing buffers", "index.html#autotoc_md5", null ],
+      [ "Directory Mode", "index.html#autotoc_md6", null ],
+      [ "Moving the cursor", "index.html#autotoc_md7", null ]
     ] ],
-    [ "Advanced Usage", "index.html#autotoc_md6", [
-      [ "Plugin System", "index.html#autotoc_md7", [
-        [ "Example Plugins", "index.html#autotoc_md8", null ],
-        [ "Adding support for a new language", "index.html#autotoc_md9", null ],
-        [ "Guile Hooks", "index.html#autotoc_md10", null ],
-        [ "Scheme API (bindings)", "index.html#autotoc_md11", null ]
+    [ "Advanced Usage", "index.html#autotoc_md8", [
+      [ "Plugin System", "index.html#autotoc_md9", [
+        [ "Example Plugins", "index.html#autotoc_md10", null ],
+        [ "Adding support for a new language", "index.html#autotoc_md11", null ],
+        [ "Guile Hooks", "index.html#autotoc_md12", null ],
+        [ "Scheme API (bindings)", "index.html#autotoc_md13", null ]
       ] ],
-      [ "Templates", "index.html#autotoc_md12", null ]
+      [ "Templates", "index.html#autotoc_md14", null ]
     ] ],
-    [ "License", "index.html#autotoc_md13", null ],
+    [ "License", "index.html#autotoc_md15", null ],
     [ "Topics", "topics.html", "topics" ],
     [ "Classes", "annotated.html", [
       [ "Class List", "annotated.html", "annotated_dup" ],
@@ -69,7 +71,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"plugins_8h_source.html"
+"index.html#autotoc_md3"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

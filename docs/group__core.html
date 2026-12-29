@@ -176,6 +176,7 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#ggafc98e1836253d54640dce00e325aa284aad81a36193ad805db56f8d06c6210d2c">END_KEY</a> = CTRL_KEY('e')
 , <br />
 &#160;&#160;<a class="el" href="#ggafc98e1836253d54640dce00e325aa284ad2534cebcf6f430484b7c931dd657ddc">BACKSPACE</a> = 127
+, <a class="el" href="#ggafc98e1836253d54640dce00e325aa284ac75e382af7e5e599150565c63ffed6fe">CLOSE_WINDOW_KEY</a> = 0x1e
 <br />
  }</td></tr>
 <tr class="memitem:gab5583f4e615b0b91c806512b59423a7f" id="r_gab5583f4e615b0b91c806512b59423a7f"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gab5583f4e615b0b91c806512b59423a7f">editorHighlight</a> { <br />
@@ -188,7 +189,13 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#ggab5583f4e615b0b91c806512b59423a7fa5056fda00bfe4af644df9735486ff41b">HL_STRING</a>
 , <a class="el" href="#ggab5583f4e615b0b91c806512b59423a7fa7601c8b381ac249ffa52351976d96554">HL_NUMBER</a>
 , <a class="el" href="#ggab5583f4e615b0b91c806512b59423a7fa3d132a91a68ed18a2e17a901ee969793">HL_MATCH</a>
+, <br />
+&#160;&#160;<a class="el" href="#ggab5583f4e615b0b91c806512b59423a7fa991e62f2e464375102dfeacc601bdd58">HL_DIRECTORY</a>
 <br />
+ }</td></tr>
+<tr class="memitem:ga2a9432bb40b719971df32b1278c014c3" id="r_ga2a9432bb40b719971df32b1278c014c3"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga2a9432bb40b719971df32b1278c014c3">editorRowKind</a> { <a class="el" href="#gga2a9432bb40b719971df32b1278c014c3a8590f6240ab77d87efe7eef45932093d">ROW_KIND_NORMAL</a> = 0
+, <a class="el" href="#gga2a9432bb40b719971df32b1278c014c3a3c6ce61d2941017bd503a5e75f0ca226">ROW_KIND_DIRECTORY</a>
+, <a class="el" href="#gga2a9432bb40b719971df32b1278c014c3a4ea456f3234f65318b1623712525b80c">ROW_KIND_FILE</a>
  }</td></tr>
 <tr class="memitem:gab98478ca50991065ffbc924142e55a11" id="r_gab98478ca50991065ffbc924142e55a11"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gab98478ca50991065ffbc924142e55a11">zeSplitAxis</a> { <a class="el" href="#ggab98478ca50991065ffbc924142e55a11ae3f87b26b6c46e0e7f988000b2a9d9fe">ZE_SPLIT_NONE</a> = 0
 , <a class="el" href="#ggab98478ca50991065ffbc924142e55a11a6e924608b0de11f854a07f398b05e385">ZE_SPLIT_VERTICAL</a>
@@ -420,6 +427,7 @@ Variables</h2></td></tr>
 <tr><td class="fieldname"><a id="ggab5583f4e615b0b91c806512b59423a7fa5056fda00bfe4af644df9735486ff41b" name="ggab5583f4e615b0b91c806512b59423a7fa5056fda00bfe4af644df9735486ff41b"></a>HL_STRING&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="ggab5583f4e615b0b91c806512b59423a7fa7601c8b381ac249ffa52351976d96554" name="ggab5583f4e615b0b91c806512b59423a7fa7601c8b381ac249ffa52351976d96554"></a>HL_NUMBER&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="ggab5583f4e615b0b91c806512b59423a7fa3d132a91a68ed18a2e17a901ee969793" name="ggab5583f4e615b0b91c806512b59423a7fa3d132a91a68ed18a2e17a901ee969793"></a>HL_MATCH&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ggab5583f4e615b0b91c806512b59423a7fa991e62f2e464375102dfeacc601bdd58" name="ggab5583f4e615b0b91c806512b59423a7fa991e62f2e464375102dfeacc601bdd58"></a>HL_DIRECTORY&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
 </div>
@@ -446,6 +454,28 @@ Variables</h2></td></tr>
 <tr><td class="fieldname"><a id="ggafc98e1836253d54640dce00e325aa284adbfee56bbc71c97e2ed80ba44706581b" name="ggafc98e1836253d54640dce00e325aa284adbfee56bbc71c97e2ed80ba44706581b"></a>HOME_KEY&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="ggafc98e1836253d54640dce00e325aa284aad81a36193ad805db56f8d06c6210d2c" name="ggafc98e1836253d54640dce00e325aa284aad81a36193ad805db56f8d06c6210d2c"></a>END_KEY&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="ggafc98e1836253d54640dce00e325aa284ad2534cebcf6f430484b7c931dd657ddc" name="ggafc98e1836253d54640dce00e325aa284ad2534cebcf6f430484b7c931dd657ddc"></a>BACKSPACE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ggafc98e1836253d54640dce00e325aa284ac75e382af7e5e599150565c63ffed6fe" name="ggafc98e1836253d54640dce00e325aa284ac75e382af7e5e599150565c63ffed6fe"></a>CLOSE_WINDOW_KEY&#160;</td><td class="fielddoc"><p>Internal code for the pane-close chord after CSI decoding. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga2a9432bb40b719971df32b1278c014c3" name="ga2a9432bb40b719971df32b1278c014c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2a9432bb40b719971df32b1278c014c3">&#9670;&#160;</a></span>editorRowKind</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#ga2a9432bb40b719971df32b1278c014c3">editorRowKind</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Per-row kind used to color directory listings. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga2a9432bb40b719971df32b1278c014c3a8590f6240ab77d87efe7eef45932093d" name="gga2a9432bb40b719971df32b1278c014c3a8590f6240ab77d87efe7eef45932093d"></a>ROW_KIND_NORMAL&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="gga2a9432bb40b719971df32b1278c014c3a3c6ce61d2941017bd503a5e75f0ca226" name="gga2a9432bb40b719971df32b1278c014c3a3c6ce61d2941017bd503a5e75f0ca226"></a>ROW_KIND_DIRECTORY&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="gga2a9432bb40b719971df32b1278c014c3a4ea456f3234f65318b1623712525b80c" name="gga2a9432bb40b719971df32b1278c014c3a4ea456f3234f65318b1623712525b80c"></a>ROW_KIND_FILE&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
 </div>
