@@ -9,6 +9,7 @@ SRC = \
   src/terminal.c \
   src/status.c \
   src/syntax.c \
+  src/theme.c \
   src/row.c \
   src/edit.c \
   src/fileio.c \

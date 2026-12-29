@@ -13,6 +13,8 @@
 void initKeyBindings(void);
 void freeKeyBindings(void);
 void loadKeymap(void);
+void loadStatusPlugin(void);
+void loadThemePlugins(void);
 void loadPlugins(void);
 void loadTemplatePlugins(void);
 void freeTemplates(void);
@@ -60,6 +62,9 @@ SCM scmGetFiletype(void);
 SCM scmRegisterSyntax(SCM spec);
 SCM scmSyntaxPluginMatches(SCM match_list);
 SCM scmListSyntax(void);
+SCM scmRegisterTheme(SCM spec);
+SCM scmSetTheme(SCM name_scm);
+SCM scmListThemes(void);
 SCM scmUnbindKey(SCM keySpec);
 SCM scmListBindings(void);
 SCM scmBufferDirty(void);

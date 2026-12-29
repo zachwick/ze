@@ -5,13 +5,15 @@
  */
 #include <ctype.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
 
 #include "ze.h"
 #include "row.h"
 #include "buffer.h"
-#include "syntax.h"
+#include "theme.h"
+#include "status.h"
 #include "state.h"
 
 /**
@@ -40,6 +42,44 @@ void editorScroll(void) {
 }
 
 /**
+ * Emit the SGR sequence for a theme palette index into @p buf.
+ * @param background Non-zero to emit a background color, otherwise foreground.
+ * @return Number of bytes written.
+ */
+static int format_theme_sgr(char *buf, size_t buflen, int color, int background) {
+  if (color == THEME_COLOR_DEFAULT) {
+    return snprintf(buf, buflen, background ? "\x1b[49m" : "\x1b[39m");
+  }
+  if (color >= 0 && color <= 7) {
+    return snprintf(buf, buflen, "\x1b[%dm", (background ? 40 : 30) + color);
+  }
+  if (color >= 8 && color <= 15) {
+    return snprintf(buf, buflen, "\x1b[%dm", (background ? 100 : 90) + (color - 8));
+  }
+  return snprintf(buf, buflen, background ? "\x1b[48;5;%dm" : "\x1b[38;5;%dm", color);
+}
+
+static void ab_append_theme_color(struct abuf *ab, int color, int background) {
+  char buf[16];
+  int len = format_theme_sgr(buf, sizeof(buf), color, background);
+  if (len > 0) {
+    abAppend(ab, buf, len);
+  }
+}
+
+/** Apply the active theme background and normal foreground. */
+static void ab_apply_theme_base(struct abuf *ab) {
+  ab_append_theme_color(ab, editorThemeBackground(), 1);
+  ab_append_theme_color(ab, editorThemeColor(HL_NORMAL), 0);
+}
+
+/** Reset attributes, then restore the active theme background and normal text. */
+static void ab_reset_theme(struct abuf *ab) {
+  abAppend(ab, "\x1b[m", 3);
+  ab_apply_theme_base(ab);
+}
+
+/**
  * Append up to maxcols visible columns of one logical buffer line (syntax highlighting).
  * @return Number of terminal columns consumed (0..maxcols).
  */
@@ -49,9 +89,9 @@ static int append_line_slice(struct abuf *ab, struct editorBuffer *buf, int file
     return 0;
   }
   if (buf->numrows == 0) {
-    if (pane_y == pane_height / 3) {
-      char welcome[80];
-      int welcomelen = snprintf(welcome, sizeof(welcome), "ze -- version %s", ZE_VERSION);
+    const char *welcome = editorWelcomeMessage();
+    if (welcome != NULL && welcome[0] != '\0' && pane_y == pane_height / 3) {
+      int welcomelen = (int)strlen(welcome);
       if (welcomelen > maxcols) {
         welcomelen = maxcols;
       }
@@ -82,37 +122,27 @@ static int append_line_slice(struct abuf *ab, struct editorBuffer *buf, int file
   if (len > maxcols) len = maxcols;
   char *c = &buf->row[filerow].render[coloff];
   unsigned char *hl = &buf->row[filerow].hl[coloff];
-  int current_color = -1;
+  int current_color = editorThemeColor(HL_NORMAL);
   int j;
   for (j = 0; j < len; j++) {
     if (iscntrl(c[j])) {
       char sym = (c[j] <= 26) ? '@' + c[j] : '?';
       abAppend(ab, "\x1b[7m", 4);
       abAppend(ab, &sym, 1);
-      abAppend(ab, "\x1b[m", 3);
-      if (current_color != -1) {
-        char bufcol[16];
-        int clen = snprintf(bufcol, sizeof(bufcol), "\x1b[%dm", current_color);
-        abAppend(ab, bufcol, clen);
+      ab_reset_theme(ab);
+      if (current_color != editorThemeColor(HL_NORMAL)) {
+        ab_append_theme_color(ab, current_color, 0);
       }
-    } else if (hl[j] == HL_NORMAL) {
-      if (current_color != -1) {
-        abAppend(ab, "\x1b[39m", 5);
-        current_color = -1;
-      }
-      abAppend(ab, &c[j], 1);
     } else {
-      int color = editorSyntaxToColor(hl[j]);
+      int color = editorThemeColor(hl[j]);
       if (color != current_color) {
         current_color = color;
-        char bufcol[16];
-        int clen = snprintf(bufcol, sizeof(bufcol), "\x1b[%dm", color);
-        abAppend(ab, bufcol, clen);
+        ab_append_theme_color(ab, color, 0);
       }
       abAppend(ab, &c[j], 1);
     }
   }
-  abAppend(ab, "\x1b[39m", 5);
+  ab_append_theme_color(ab, editorThemeColor(HL_NORMAL), 0);
   return j;
 }
 
@@ -137,7 +167,7 @@ static void append_vertical_split_rule(struct abuf *ab) {
   abAppend(ab, "\x1b[90m", 5);
   abAppend(ab, "\x1b[7m", 4);
   abAppend(ab, "|", 1);
-  abAppend(ab, "\x1b[m", 3);
+  ab_reset_theme(ab);
 }
 
 /** Dim horizontal rule across the full content width. */
@@ -147,7 +177,7 @@ static void append_horizontal_split_rule(struct abuf *ab) {
   for (int c = 0; c < E.screencols; c++) {
     abAppend(ab, "-", 1);
   }
-  abAppend(ab, "\x1b[m", 3);
+  ab_reset_theme(ab);
 }
 
 void editorDrawRows(struct abuf *ab) {
@@ -194,30 +224,35 @@ void editorDrawRows(struct abuf *ab) {
 }
 
 void editorDrawStatusBar(struct abuf *ab) {
-  struct editorBuffer *b = editor_current_buffer();
+  ab_apply_theme_base(ab);
   abAppend(ab, "\x1b[7m", 4);
-  char status[80], rstatus[80];
-  int len = snprintf(status, sizeof(status), "%.20s - %d lines %s",
-                       b->filename ? b->filename : "[No Name]", b->numrows,
-                       b->dirty ? "(modified)" : "");
-  int rlen = snprintf(rstatus, sizeof(rstatus), "%s | %d/%d",
-                      b->syntax ? b->syntax->filetype : "no ft", b->cy + 1, b->numrows);
+  char *status = NULL;
+  char *rstatus = NULL;
+  editorStatusBarText(&status, &rstatus);
+  const char *left = status != NULL ? status : "";
+  const char *right = rstatus != NULL ? rstatus : "";
+  int len = (int)strlen(left);
+  int rlen = (int)strlen(right);
   if (len > E.screencols) len = E.screencols;
-  abAppend(ab, status, len);
+  if (rlen > E.screencols) rlen = E.screencols;
+  abAppend(ab, left, len);
   while (len < E.screencols) {
     if (E.screencols - len == rlen) {
-      abAppend(ab, rstatus, rlen);
+      abAppend(ab, right, rlen);
       break;
     } else {
       abAppend(ab, " ", 1);
       len++;
     }
   }
-  abAppend(ab, "\x1b[m", 3);
+  free(status);
+  free(rstatus);
+  ab_reset_theme(ab);
   abAppend(ab, "\r\n", 2);
 }
 
 void editorDrawMessageBar(struct abuf *ab) {
+  ab_apply_theme_base(ab);
   abAppend(ab, "\x1b[K", 3);
   int msglen = (int)strlen(E.statusmsg);
   if (msglen > E.screencols) msglen = E.screencols;
@@ -231,6 +266,7 @@ void editorRefreshScreen(void) {
   struct abuf ab = ABUF_INIT;
   abAppend(&ab, "\x1b[?25l", 6);
   abAppend(&ab, "\x1b[H", 3);
+  ab_apply_theme_base(&ab);
   editorDrawRows(&ab);
   editorDrawStatusBar(&ab);
   editorDrawMessageBar(&ab);
@@ -247,6 +283,7 @@ void editorRefreshScreen(void) {
   snprintf(buf, sizeof(buf), "\x1b[%d;%dH", screen_row, screen_col);
   abAppend(&ab, buf, strlen(buf));
   abAppend(&ab, "\x1b[?25h", 6);
+  abAppend(&ab, "\x1b[0m", 4);
   write(STDOUT_FILENO, ab.b, ab.len);
   abFree(&ab);
 }

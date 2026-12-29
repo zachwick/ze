@@ -354,34 +354,6 @@ void editorUpdateSyntax(struct editorBuffer *b, erow *row) {
 }
 
 /**
- * @brief Map a highlight class to an ANSI color code.
- * @ingroup syntax
- *
- * @param[in] hl One of HL_* constants.
- * @return ANSI color code suitable for 30–37 range.
- */
-int editorSyntaxToColor(int hl) {
-  switch (hl) {
-  case HL_COMMENT:
-  case HL_MLCOMMENT:
-    return 36;
-  case HL_KEYWORD1:
-    return 33;
-  case HL_KEYWORD2:
-    return 32;
-  case HL_STRING:
-    return 35;
-  case HL_NUMBER:
-    return 31;
-  case HL_MATCH:
-  case HL_DIRECTORY:
-    return 34;
-  default:
-    return 37;
-  }
-}
-
-/**
  * @brief Select language rules from @a b->filename and refresh all rows in @a b.
  * @ingroup syntax
  *

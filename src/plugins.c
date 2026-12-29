@@ -22,6 +22,7 @@
 #include "fileio.h"
 #include "render.h"
 #include "syntax.h"
+#include "theme.h"
 #include "state.h"
 #include "search.h"
 #include "init.h"
@@ -414,7 +415,7 @@ void loadKeymap(void) {
 }
 
 /**
- * @brief Load top-level Scheme plugins except the keymap, then discover syntax plugins.
+ * @brief Load top-level Scheme plugins except the keymap and status plugin, then discover syntax plugins.
  * @ingroup plugins
  */
 void loadPlugins(void) {
@@ -433,7 +434,10 @@ void loadPlugins(void) {
         if (!entry) continue;
         const char *name = entry->d_name;
         if (name[0] == '.') { free(entry); continue; }
-        if (strcmp(name, "keymap.scm") == 0) { free(entry); continue; }
+        if (strcmp(name, "keymap.scm") == 0 || strcmp(name, "status.scm") == 0) {
+          free(entry);
+          continue;
+        }
         const char *ext = strrchr(name, '.');
         if (ext == NULL || strcmp(ext, ".scm") != 0) { free(entry); continue; }
         char plugin_path[PATH_MAX];
@@ -446,6 +450,83 @@ void loadPlugins(void) {
     }
   }
   discoverSyntaxPlugins();
+}
+
+/**
+ * @brief Load the shipped status formatter before user config and plugins.
+ * @ingroup plugins
+ */
+void loadStatusPlugin(void) {
+  const char *home_dir = getenv("HOME");
+  if (home_dir == NULL) {
+    return;
+  }
+  char status_path[PATH_MAX];
+  memset(status_path, 0, sizeof(status_path));
+  snprintf(status_path, sizeof(status_path), "%s/.ze/plugins/status.scm", home_dir);
+  struct stat st;
+  if (stat(status_path, &st) == 0 && S_ISREG(st.st_mode)) {
+    scm_c_primitive_load(status_path);
+  }
+}
+
+static int load_theme_plugin(const char *themes_dir, const char *name) {
+  char plugin_path[PATH_MAX];
+  memset(plugin_path, 0, sizeof(plugin_path));
+  snprintf(plugin_path, sizeof(plugin_path), "%s/%s", themes_dir, name);
+  struct stat st;
+  if (stat(plugin_path, &st) != 0 || !S_ISREG(st.st_mode)) {
+    return 0;
+  }
+  scm_c_primitive_load(plugin_path);
+  return 1;
+}
+
+/**
+ * @brief Load theme plugins from ~/.ze/plugins/themes, with default.scm first.
+ * @ingroup plugins
+ */
+void loadThemePlugins(void) {
+  const char *home_dir = getenv("HOME");
+  if (home_dir == NULL) {
+    return;
+  }
+  char themes_dir[PATH_MAX];
+  memset(themes_dir, 0, sizeof(themes_dir));
+  snprintf(themes_dir, sizeof(themes_dir), "%s/.ze/plugins/themes", home_dir);
+  struct stat st;
+  if (stat(themes_dir, &st) != 0 || !(st.st_mode & S_IFDIR)) {
+    return;
+  }
+  load_theme_plugin(themes_dir, "default.scm");
+  struct dirent **entries;
+  int num_entries = scandir(themes_dir, &entries, NULL, alphasort);
+  if (num_entries < 0) {
+    return;
+  }
+  for (int i = 0; i < num_entries; i++) {
+    struct dirent *entry = entries[i];
+    if (!entry) {
+      continue;
+    }
+    const char *name = entry->d_name;
+    if (name[0] == '.') {
+      free(entry);
+      continue;
+    }
+    if (strcmp(name, "default.scm") == 0) {
+      free(entry);
+      continue;
+    }
+    const char *ext = strrchr(name, '.');
+    if (ext == NULL || strcmp(ext, ".scm") != 0) {
+      free(entry);
+      continue;
+    }
+    load_theme_plugin(themes_dir, name);
+    free(entry);
+  }
+  free(entries);
 }
 
 /**
@@ -1234,6 +1315,197 @@ SCM scmListSyntax(void) {
   SCM list = SCM_EOL;
   for (int i = editorSyntaxCount() - 1; i >= 0; i--) {
     const char *name = editorSyntaxFiletype(i);
+    if (name != NULL) {
+      list = scm_cons(scm_from_locale_string(name), list);
+    }
+  }
+  return list;
+}
+
+// ===== Color themes =====
+
+static char *scm_to_name(SCM value) {
+  if (scm_is_symbol(value)) {
+    SCM str = scm_symbol_to_string(value);
+    return scm_to_locale_string(str);
+  }
+  if (scm_is_string(value)) {
+    return scm_to_locale_string(value);
+  }
+  return NULL;
+}
+
+static int theme_class_from_name(const char *name) {
+  if (name == NULL) {
+    return -1;
+  }
+  if (strcmp(name, "normal") == 0) {
+    return HL_NORMAL;
+  }
+  if (strcmp(name, "comment") == 0) {
+    return HL_COMMENT;
+  }
+  if (strcmp(name, "multiline-comment") == 0) {
+    return HL_MLCOMMENT;
+  }
+  if (strcmp(name, "keyword") == 0) {
+    return HL_KEYWORD1;
+  }
+  if (strcmp(name, "type") == 0) {
+    return HL_KEYWORD2;
+  }
+  if (strcmp(name, "string") == 0) {
+    return HL_STRING;
+  }
+  if (strcmp(name, "number") == 0) {
+    return HL_NUMBER;
+  }
+  if (strcmp(name, "match") == 0) {
+    return HL_MATCH;
+  }
+  if (strcmp(name, "directory") == 0) {
+    return HL_DIRECTORY;
+  }
+  return -1;
+}
+
+static int theme_named_color(const char *name, int *out) {
+  static const char *base[] = {"black", "red",     "green", "yellow",
+                               "blue",  "magenta", "cyan",  "white"};
+  if (name == NULL || out == NULL) {
+    return 0;
+  }
+  if (strcmp(name, "default") == 0) {
+    *out = THEME_COLOR_DEFAULT;
+    return 1;
+  }
+  for (int i = 0; i < 8; i++) {
+    if (strcmp(name, base[i]) == 0) {
+      *out = i;
+      return 1;
+    }
+  }
+  if (strncmp(name, "bright-", 7) == 0) {
+    for (int i = 0; i < 8; i++) {
+      if (strcmp(name + 7, base[i]) == 0) {
+        *out = 8 + i;
+        return 1;
+      }
+    }
+  }
+  return 0;
+}
+
+static int theme_color_from_scm(SCM value, int *out) {
+  if (scm_is_integer(value)) {
+    int color = scm_to_int(value);
+    if (color < 0 || color > 255) {
+      return 0;
+    }
+    *out = color;
+    return 1;
+  }
+  char *name = scm_to_name(value);
+  int ok = theme_named_color(name, out);
+  free(name);
+  return ok;
+}
+
+/**
+ * @brief Register or replace a named color theme.
+ * @ingroup plugins
+ * @note Scheme procedure: register-theme! spec
+ * @param spec Scheme alist with name, colors, and optional background.
+ * @return \c SCM_BOOL_T on success, \c SCM_BOOL_F on failure.
+ */
+SCM scmRegisterTheme(SCM spec) {
+  if (!scm_is_true(scm_list_p(spec))) {
+    return SCM_BOOL_F;
+  }
+
+  char *name = dup_scm_string(scm_assq_ref(spec, scm_from_utf8_symbol("name")));
+  if (name == NULL) {
+    return SCM_BOOL_F;
+  }
+
+  int colors[THEME_CLASS_COUNT];
+  int assigned[THEME_CLASS_COUNT];
+  for (int i = 0; i < THEME_CLASS_COUNT; i++) {
+    colors[i] = THEME_COLOR_DEFAULT;
+    assigned[i] = 0;
+  }
+
+  SCM colors_scm = scm_assq_ref(spec, scm_from_utf8_symbol("colors"));
+  if (!scm_is_false(colors_scm) && !scm_is_eq(colors_scm, SCM_UNDEFINED)) {
+    if (!scm_is_true(scm_list_p(colors_scm))) {
+      free(name);
+      return SCM_BOOL_F;
+    }
+    for (SCM rest = colors_scm; !scm_is_null(rest); rest = scm_cdr(rest)) {
+      SCM pair = scm_car(rest);
+      if (!scm_is_pair(pair)) {
+        free(name);
+        return SCM_BOOL_F;
+      }
+      char *class_name = scm_to_name(scm_car(pair));
+      int hl = theme_class_from_name(class_name);
+      free(class_name);
+      int color = THEME_COLOR_DEFAULT;
+      if (hl < 0 || !theme_color_from_scm(scm_cdr(pair), &color)) {
+        free(name);
+        return SCM_BOOL_F;
+      }
+      colors[hl] = color;
+      assigned[hl] = 1;
+    }
+  }
+
+  if (!assigned[HL_MLCOMMENT]) {
+    colors[HL_MLCOMMENT] = colors[HL_COMMENT];
+  }
+
+  int background = THEME_COLOR_DEFAULT;
+  SCM background_scm = scm_assq_ref(spec, scm_from_utf8_symbol("background"));
+  if (!scm_is_false(background_scm) && !scm_is_eq(background_scm, SCM_UNDEFINED)) {
+    if (!theme_color_from_scm(background_scm, &background)) {
+      free(name);
+      return SCM_BOOL_F;
+    }
+  }
+
+  if (editorThemeRegister(name, colors, background) != 0) {
+    return SCM_BOOL_F;
+  }
+  return SCM_BOOL_T;
+}
+
+/**
+ * @brief Activate a registered color theme by name.
+ * @ingroup plugins
+ * @note Scheme procedure: set-theme! name
+ * @param name_scm Scheme string theme name.
+ * @return \c SCM_BOOL_T on success, \c SCM_BOOL_F if the theme is unknown.
+ */
+SCM scmSetTheme(SCM name_scm) {
+  char *name = dup_scm_string(name_scm);
+  if (name == NULL) {
+    return SCM_BOOL_F;
+  }
+  int ok = editorThemeActivate(name) == 0;
+  free(name);
+  return ok ? SCM_BOOL_T : SCM_BOOL_F;
+}
+
+/**
+ * @brief List registered theme names.
+ * @ingroup plugins
+ * @note Scheme procedure: list-themes
+ * @return Scheme list of theme name strings.
+ */
+SCM scmListThemes(void) {
+  SCM list = SCM_EOL;
+  for (int i = editorThemeCount() - 1; i >= 0; i--) {
+    const char *name = editorThemeName(i);
     if (name != NULL) {
       list = scm_cons(scm_from_locale_string(name), list);
     }
