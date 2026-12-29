@@ -71,7 +71,7 @@ if you are using macOS.
 
 | Key      | Action         | Description                                                      |
 | -------- | -------------- | ---------------------------------------------------------------- |
-| `Ctrl+o` | Open path      | Prompts the user for a path to open in ze                        |
+| `Ctrl+o` | Open path      | Open another file and keep the current file loaded               |
 | `Ctrl+w` | Write to file  | Write/Save the current buffer to a file                          |
 | `Ctrl+t` | Clone template | Prompts the user for a template to clone into the current buffer |
 
@@ -121,12 +121,13 @@ if you are using macOS.
 | `Ctrl+_` | Split horizontal | Split the editor into top and bottom panes       |
 | `Ctrl+u` | Next window      | Move keyboard focus to the next pane (wraps)     |
 | `Ctrl+y` | Previous window  | Move keyboard focus to the previous pane (wraps) |
-| `Ctrl+c` | Close window     | When split, close the focused pane if it has no unsaved changes, then unsplit |
+| `Ctrl+c` | Close window     | When split, close the focused pane and keep every open file loaded |
+| `Ctrl+]` | Next buffer      | Show the next open file in the selected window (wraps) |
 
 
-Use `Ctrl+o` in a pane to open a file into **that** pane’s buffer. Quit (`Ctrl+q`) warns if **any** buffer has unsaved changes.
+Use `Ctrl+o` to open another file without closing the current one. If that path is already open, the selected window switches to it. A split shows the same file in the new pane; cycle each pane separately. `previous-buffer!` moves the selected window to the previous open file. Quit (`Ctrl+q`) warns if **any** buffer has unsaved changes.
 
-The same actions are available from Scheme: `split-vertical!`, `split-horizontal!`, `next-window!`, `previous-window!`, `close-window!` (see Advanced Usage).
+The same actions are available from Scheme: `split-vertical!`, `split-horizontal!`, `next-window!`, `previous-window!`, `close-window!`, `next-buffer!`, `previous-buffer!` (see Advanced Usage).
 
 ## Advanced Usage
 
@@ -143,10 +144,11 @@ ze supports Guile Scheme plugins that are automatically loaded at startup.
   - `register-syntax!(spec)` — register or replace a language definition from an alist
   - `syntax-plugin-matches(patterns)` — declare filename patterns for a syntax plugin
   - `list-syntax()` — return registered filetype names
-  - `split-vertical!`, `split-horizontal!` — create a two-pane layout
+  - `split-vertical!`, `split-horizontal!` — create a two-pane layout showing the current file
   - `next-window!`, `previous-window!` — cycle the active pane
-  - `close-window!` — close the focused pane when split if not dirty, then unsplit (`#t` if it closed)
-- **Key specs**: Either a single character (e.g., `"y"`) or Control chords like `"C-y"`.
+  - `close-window!` — close the focused pane when split and keep open files loaded (`#t` if it closed)
+  - `next-buffer!`, `previous-buffer!` — cycle the file shown in the selected window
+- **Key specs**: Either a single character (e.g., `"y"`) or Control chords like `"C-y"` and `"C-]"`.
 - **Input handling**: When a key is pressed, ze checks plugin bindings first. If a bound procedure runs, the built-in handler is skipped for that keypress.
 - **REPL**: Press `Ctrl+x` to open a one-line Scheme prompt inside ze to evaluate expressions in the current environment.
 

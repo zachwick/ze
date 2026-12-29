@@ -1,7 +1,8 @@
 (define notes_template '"/Users/zach/.ze/templates/notes")
 (define readme_template '"/Users/zach/.ze/templates/readme")
 
-;; Built-in split/window keys: C-| vertical, C-_ horizontal, C-u next, C-y previous, C-c close pane.
+;; Built-in split/window keys: C-| vertical, C-_ horizontal, C-u next pane, C-y previous pane, C-c close pane, C-] next buffer.
+;; previous-buffer! has no default key.
 ;; Override with e.g. (bind-key "C-z" split-vertical!)
 
 (define ze_config

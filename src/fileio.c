@@ -116,8 +116,17 @@ static char *normalize_path(const char *in) {
   return out;
 }
 
+static void editor_open_failed(int allocated_new, int previous_idx, char *normalized) {
+  if (allocated_new) {
+    editor_show_buffer(previous_idx);
+    editor_discard_last_buffer();
+  } else {
+    editor_buffer_clear(editor_current_buffer());
+  }
+  free(normalized);
+}
+
 void editorOpen(char *filename) {
-  struct editorBuffer *b = editor_current_buffer();
   char *normalized = NULL;
   if (filename == NULL) {
     char *input = editorPrompt("Path to open: (ESC to cancel) %s", NULL);
@@ -128,11 +137,32 @@ void editorOpen(char *filename) {
     normalized = normalize_path(input);
     free(input);
     filename = normalized;
-    editor_buffer_clear(b);
-  } else {
-    editor_buffer_clear(b);
   }
 
+  int existing = editor_find_buffer_by_filename(filename);
+  if (existing >= 0) {
+    editor_show_buffer(existing);
+    editorSetStatusMessage("Switched to already open file");
+    free(normalized);
+    return;
+  }
+
+  int previous_idx = editor_focused_window()->buffer_idx;
+  int allocated_new = 0;
+  if (!editor_focused_buffer_is_unused()) {
+    int new_idx = editor_add_buffer();
+    if (new_idx < 0) {
+      editorSetStatusMessage("Cannot open file: buffer pool is full");
+      free(normalized);
+      return;
+    }
+    editor_show_buffer(new_idx);
+    allocated_new = 1;
+  } else {
+    editor_buffer_clear(editor_current_buffer());
+  }
+
+  struct editorBuffer *b = editor_current_buffer();
   b->filename = strdup(filename);
   editorSelectSyntaxHighlight(b);
 
@@ -167,7 +197,7 @@ void editorOpen(char *filename) {
       fp = fopen(filename, "r");
       if (!fp) {
         editorSetStatusMessage("Error opening specified file");
-        free(normalized);
+        editor_open_failed(allocated_new, previous_idx, normalized);
         return;
       }
       while ((linelen = getline(&line, &linecap, fp)) != -1) {
@@ -179,12 +209,12 @@ void editorOpen(char *filename) {
       postFileOpenHook();
     } else {
       editorSetStatusMessage("Unknown object at filepath");
-      free(normalized);
+      editor_open_failed(allocated_new, previous_idx, normalized);
       return;
     }
   } else {
     editorSetStatusMessage("Error determining type of object at filepath: %s", strerror(errno));
-    free(normalized);
+    editor_open_failed(allocated_new, previous_idx, normalized);
     return;
   }
 

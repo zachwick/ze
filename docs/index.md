@@ -49,7 +49,7 @@ Use `ze` to start ze, or use `ze <filename>` to start ze and open `filename` all
 
 | chord | name | description |
 | -- | -- | -- |
-| CTRL-o | open path | Prompts the user for a path to open in ze. |
+| CTRL-o | open path | Prompts the user for a path to open in ze. The current file stays open, and the selected window switches to the new file. If that path is already open, the window switches to the existing buffer. |
 | CTRL-w | write to file | Write/Save the current buffer to a file. If the buffer does not have a filepath associated with it, the user will be prompted for a save location.|
 | CTRL-t | clone a template | Prompts the user for a template to clone into the current buffer. |
 | CTRL-s | forward search | Prompt the user for a string to search forward in the document for. While searching, CTRL-n moves to the next match and CTRL-b moves to the previous match. ESC quits searching and returns the cursor to the original position prior to beginning searching. ENTER quits searching and leaves the cursor at the current match. |
@@ -62,7 +62,8 @@ Use `ze` to start ze, or use `ze <filename>` to start ze and open `filename` all
 | CTRL+_ | split horizontal | Two panes stacked |
 | CTRL-u | next window | Move focus to the next pane |
 | CTRL-y | previous window | Move focus to the previous pane |
-| CTRL-c | close window | When split, close the focused pane if it has no unsaved changes, then return to a single pane |
+| CTRL-c | close window | When split, close the focused pane and keep every open file loaded |
+| CTRL-] | next buffer | Show the next open file in the selected window |
 
 ### Moving the cursor
 
@@ -85,7 +86,7 @@ ze supports Guile Scheme plugins that are automatically loaded at startup.
 - **Syntax plugins**: Language highlighting lives in `~/.ze/plugins/syntax/*.scm`. At startup ze only reads each file's `(syntax-plugin-matches ...)` form. Keyword lists and the rest of the plugin load the first time a matching file is opened.
 - **Examples**: `make install` will create `~/.ze/plugins` and copy the example plugins from this repo into it, including `plugins/syntax/`. Existing installs need those syntax files copied in before highlighting works.
 - **Key bindings**: Use `(bind-key key-spec procedure)` to bind keys from Scheme.
-  - Key specs can be a single character (e.g., `"y"`) or a Control chord like `"C-y"`.
+  - Key specs can be a single character (e.g., `"y"`) or a Control chord like `"C-y"` or `"C-]"`.
   - Plugin key bindings are checked before built-in handlers. If a plugin handles a key, ze skips the built-in action for that keypress.
 - **Inline Scheme prompt (REPL)**: Press `CTRL-x` to open a one-line Scheme prompt (`scheme@(guile-user)>`) and evaluate expressions in the current editor environment.
 
@@ -214,7 +215,8 @@ The following Scheme procedures are available to plugins. Return values are note
   - `refresh-screen!()` — force a screen refresh.
 
 - **File I/O and filenames**
-  - `open-file!(path)` — open file into the current buffer.
+  - `open-file!(path)` — open a file, keeping already open files loaded. If the path is already open, switch the selected window to that buffer.
+  - `next-buffer!()` / `previous-buffer!()` — cycle the file shown in the selected window.
   - `save-file!()` — save current buffer to disk.
   - `get-filename()` → current filename string or `#f` if unsaved.
   - `set-filename!(path)` — set (or change) the current buffer filename and select syntax.

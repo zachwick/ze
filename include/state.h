@@ -2,10 +2,11 @@
  * @file state.h
  * @brief Multi-buffer helpers, split layout, and focus management.
  *
- * The global @ref editorConfig "E" holds up to two @ref editorBuffer instances
+ * The global @ref editorConfig "E" holds up to @c ZE_MAX_BUFFERS open buffers
  * and up to two @ref editorWindow panes. At most one split is supported
- * (vertical or horizontal). Use editor_current_buffer() and
- * editor_focused_window() to resolve the active pane for input and rendering.
+ * (vertical or horizontal). Each pane stores the index of the buffer it shows.
+ * Use editor_current_buffer() and editor_focused_window() to resolve the
+ * active pane for input and rendering.
  *
  * @defgroup state State and window layout
  * @ingroup core
@@ -42,12 +43,12 @@ void editor_buffer_clear(struct editorBuffer *b);
 void editor_layout_recompute(void);
 
 /**
- * @brief Create a side-by-side split with a new empty buffer; focus the new pane.
+ * @brief Create a side-by-side split showing the current buffer; focus the new pane.
  */
 void editor_split_vertical(void);
 
 /**
- * @brief Create a stacked split with a new empty buffer; focus the new pane.
+ * @brief Create a stacked split showing the current buffer; focus the new pane.
  */
 void editor_split_horizontal(void);
 
@@ -62,21 +63,54 @@ void editor_next_window(void);
 void editor_prev_window(void);
 
 /**
+ * @brief Show the next open buffer in the focused window (wraps).
+ */
+void editor_next_buffer(void);
+
+/**
+ * @brief Show the previous open buffer in the focused window (wraps).
+ */
+void editor_prev_buffer(void);
+
+/**
+ * @brief Index of an already open buffer with this filename, or -1.
+ */
+int editor_find_buffer_by_filename(const char *filename);
+
+/**
+ * @brief Non-zero if the focused buffer is an empty unnamed scratch buffer.
+ */
+int editor_focused_buffer_is_unused(void);
+
+/**
+ * @brief Append a new empty buffer.
+ * @return New buffer index, or -1 if the pool is full.
+ */
+int editor_add_buffer(void);
+
+/**
+ * @brief Drop the last buffer slot after a failed open.
+ */
+void editor_discard_last_buffer(void);
+
+/**
+ * @brief Point the focused window at @p buffer_idx.
+ */
+void editor_show_buffer(int buffer_idx);
+
+/**
  * @brief Non-zero if any loaded buffer has unsaved changes (quit guard).
  */
 int editor_any_buffer_dirty(void);
 
 /**
- * @brief When split, close the focused pane if its buffer is not dirty and unsplit.
- *
- * The remaining document is kept in @c buffers[0] so a later split does not
- * discard it.
- * @return 0 if the pane was closed, 1 if not split (no-op), 2 if the buffer is dirty.
+ * @brief When split, close the focused pane and keep every open buffer.
+ * @return 0 if the pane was closed, 1 if not split (no-op).
  */
 int editor_try_close_window(void);
 
 /**
- * @brief Free every buffer's rows and filename before process exit.
+ * @brief Free every loaded buffer's rows and filename before process exit.
  */
 void editor_shutdown(void);
 

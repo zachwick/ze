@@ -22,6 +22,7 @@ SRC = \
 
 OBJ = $(SRC:.c=.o)
 DEBUG_OBJ = $(SRC:.c=.debug.o)
+HDRS = $(wildcard include/*.h)
 
 all: ze
 
@@ -36,10 +37,10 @@ ze: $(OBJ)
 ze-debug: $(DEBUG_OBJ)
 	$(CC) -g -o $@ $(DEBUG_OBJ) $(LIBS)
 
-%.debug.o: %.c
+%.debug.o: %.c $(HDRS)
 	$(CC) $(DEBUG_CFLAGS) -c $< -o $@
 
-%.o: %.c
+%.o: %.c $(HDRS)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 test: ze-debug

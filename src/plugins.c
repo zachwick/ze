@@ -276,6 +276,10 @@ static int parse_keyspec(const char *spec, unsigned char *out_code) {
       *out_code = (unsigned char)CTRL_KEY(tolower(letter));
       return 1;
     }
+    if (letter == ']') {
+      *out_code = (unsigned char)CTRL_KEY(']');
+      return 1;
+    }
   } else if (len == 1) {
     *out_code = (unsigned char)spec[0];
     return 1;
@@ -1108,7 +1112,7 @@ SCM scmPreviousWindow(void) {
 }
 
 /**
- * @brief Close the focused pane when split if clean, then unsplit.
+ * @brief Close the focused pane when split. Open buffers stay loaded.
  * @ingroup plugins
  * @note Scheme procedure: close-window!
  * @return \c SCM_BOOL_T if a pane was closed, \c SCM_BOOL_F otherwise.
@@ -1116,5 +1120,27 @@ SCM scmPreviousWindow(void) {
 SCM scmCloseWindow(void) {
   int r = editor_try_close_window();
   return scm_from_bool(r == 0);
+}
+
+/**
+ * @brief Show the next open buffer in the focused window.
+ * @ingroup plugins
+ * @note Scheme procedure: next-buffer!
+ * @return \c SCM_BOOL_T.
+ */
+SCM scmNextBuffer(void) {
+  editor_next_buffer();
+  return SCM_BOOL_T;
+}
+
+/**
+ * @brief Show the previous open buffer in the focused window.
+ * @ingroup plugins
+ * @note Scheme procedure: previous-buffer!
+ * @return \c SCM_BOOL_T.
+ */
+SCM scmPreviousBuffer(void) {
+  editor_prev_buffer();
+  return SCM_BOOL_T;
 }
 

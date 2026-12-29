@@ -57,6 +57,8 @@ SCM scmSplitHorizontal(void);
 SCM scmNextWindow(void);
 SCM scmPreviousWindow(void);
 SCM scmCloseWindow(void);
+SCM scmNextBuffer(void);
+SCM scmPreviousBuffer(void);
 
 SCM pluginsGetHook(const char *name);
 

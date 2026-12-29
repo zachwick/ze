@@ -29,8 +29,8 @@
 /** Convert an ASCII character to its Control-key equivalent. */
 #define CTRL_KEY(k) ((k) & 0x1f)
 
-/** Maximum logical text buffers (each may appear in one pane). */
-#define ZE_MAX_BUFFERS 2
+/** Maximum logical text buffers that may stay open at once. */
+#define ZE_MAX_BUFFERS 16
 /** Maximum tiled windows (one split yields two panes). */
 #define ZE_MAX_WINDOWS 2
 
@@ -97,8 +97,9 @@ typedef struct erow {
 /**
  * Editable document: text rows, cursor, horizontal scroll, filename, and syntax.
  *
- * Each pane shows one buffer; input and Scheme buffer APIs apply to the
- * focused window's buffer (see editor_current_buffer()).
+ * Each pane shows one open buffer; several buffers may stay loaded while a
+ * window cycles which one it displays. Input and Scheme buffer APIs apply to
+ * the focused window's buffer (see editor_current_buffer()).
  */
 struct editorBuffer {
   int cx, cy;
