@@ -1,0 +1,1549 @@
+# Runtime suppressions for Guile, BDW-GC, and macOS system libraries.
+
+{
+   runtime_1
+   Memcheck:Cond
+   fun:GC_push_all_eager
+   fun:GC_push_roots
+   fun:GC_mark_some
+   fun:GC_stopped_mark
+   fun:GC_try_to_collect_inner
+   fun:GC_init.cold.1
+   fun:GC_init
+   fun:scm_i_init_guile
+   fun:scm_i_init_thread_for_guile
+   fun:scm_init_guile
+   fun:main
+}
+
+{
+   runtime_2
+   Memcheck:Cond
+   fun:GC_push_all_eager
+   fun:GC_default_push_other_roots
+   fun:GC_push_roots
+   fun:GC_mark_some
+   fun:GC_stopped_mark
+   fun:GC_try_to_collect_inner
+   fun:GC_init.cold.1
+   fun:GC_init
+   fun:scm_i_init_guile
+   fun:scm_i_init_thread_for_guile
+   fun:scm_init_guile
+   fun:main
+}
+
+{
+   runtime_3
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:look_up_class
+   fun:__26+[NSObject(NSObject) load]_block_invoke
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:+[NSObject(NSObject) load]
+   fun:load_images
+   fun:_ZN5dyld412RuntimeState14notifyObjCInitEPKNS_6LoaderE
+   fun:_ZNK5dyld46Loader23runInitializersBottomUpERNS_12RuntimeStateERN3lsl6VectorI18AuthenticatedValueIPKS0_EEESA_
+   fun:_ZNK5dyld46Loader23runInitializersBottomUpERNS_12RuntimeStateERN3lsl6VectorI18AuthenticatedValueIPKS0_EEESA_
+}
+
+{
+   runtime_4
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:look_up_class
+   fun:__26+[NSObject(NSObject) load]_block_invoke
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:+[NSObject(NSObject) load]
+   fun:load_images
+   fun:_ZN5dyld412RuntimeState14notifyObjCInitEPKNS_6LoaderE
+   fun:_ZNK5dyld46Loader23runInitializersBottomUpERNS_12RuntimeStateERN3lsl6VectorI18AuthenticatedValueIPKS0_EEESA_
+}
+
+{
+   runtime_5
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:look_up_class
+   fun:objc_getFutureClass
+   fun:_CFRuntimeBridgeClasses
+   fun:__CFInitialize
+   fun:_ZNK5dyld416LibSystemHelpers15callInitializerEiPKPKcS4_S4_PKNS_11ProgramVarsEPFviS4_S4_S4_S7_E
+   fun:___ZZNK5dyld46Loader25findAndRunAllInitializersERNS_12RuntimeStateEENK3$_0clEv_block_invoke
+   fun:___ZNK6mach_o5Image18forEachInitializerEU13block_pointerFvjE_block_invoke.82
+   fun:_ZNK6mach_o6Header21parse_segment_commandILb1EEENS0_11SegmentInfoERKNS0_15LoadCommandInfoEtU13block_pointerFvRKS2_RKNS0_11SectionInfoEEPNS_5ErrorE
+   fun:___ZNK6mach_o6Header14forEachSectionEU13block_pointerFvRKNS0_11SectionInfoERbE_block_invoke
+}
+
+{
+   runtime_6
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:look_up_class
+   fun:objc_getFutureClass
+   fun:_CFRuntimeBridgeClasses
+   fun:__CFInitialize
+   fun:_ZNK5dyld416LibSystemHelpers15callInitializerEiPKPKcS4_S4_PKNS_11ProgramVarsEPFviS4_S4_S4_S7_E
+   fun:___ZZNK5dyld46Loader25findAndRunAllInitializersERNS_12RuntimeStateEENK3$_0clEv_block_invoke
+   fun:___ZNK6mach_o5Image18forEachInitializerEU13block_pointerFvjE_block_invoke.82
+   fun:_ZNK6mach_o6Header21parse_segment_commandILb1EEENS0_11SegmentInfoERKNS0_15LoadCommandInfoEtU13block_pointerFvRKS2_RKNS0_11SectionInfoEEPNS_5ErrorE
+}
+
+{
+   runtime_7
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:look_up_class
+   fun:objc_getFutureClass
+   fun:_CFRuntimeBridgeClasses
+   fun:__CFInitialize
+   fun:_ZNK5dyld416LibSystemHelpers15callInitializerEiPKPKcS4_S4_PKNS_11ProgramVarsEPFviS4_S4_S4_S7_E
+   fun:___ZZNK5dyld46Loader25findAndRunAllInitializersERNS_12RuntimeStateEENK3$_0clEv_block_invoke
+   fun:___ZNK6mach_o5Image18forEachInitializerEU13block_pointerFvjE_block_invoke.82
+}
+
+{
+   runtime_8
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:__CFMakeNSBlockClasses
+   fun:__CFInitialize
+   fun:_ZNK5dyld416LibSystemHelpers15callInitializerEiPKPKcS4_S4_PKNS_11ProgramVarsEPFviS4_S4_S4_S7_E
+   fun:___ZZNK5dyld46Loader25findAndRunAllInitializersERNS_12RuntimeStateEENK3$_0clEv_block_invoke
+   fun:___ZNK6mach_o5Image18forEachInitializerEU13block_pointerFvjE_block_invoke.82
+   fun:_ZNK6mach_o6Header21parse_segment_commandILb1EEENS0_11SegmentInfoERKNS0_15LoadCommandInfoEtU13block_pointerFvRKS2_RKNS0_11SectionInfoEEPNS_5ErrorE
+}
+
+{
+   runtime_9
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:look_up_class
+   fun:_NSToDoAtProcessStart
+   fun:_NSInitializePlatform
+   fun:load_images
+   fun:_ZN5dyld412RuntimeState14notifyObjCInitEPKNS_6LoaderE
+   fun:_ZNK5dyld46Loader23runInitializersBottomUpERNS_12RuntimeStateERN3lsl6VectorI18AuthenticatedValueIPKS0_EEESA_
+   fun:_ZNK5dyld46Loader23runInitializersBottomUpERNS_12RuntimeStateERN3lsl6VectorI18AuthenticatedValueIPKS0_EEESA_
+   fun:_ZNK5dyld46Loader23runInitializersBottomUpERNS_12RuntimeStateERN3lsl6VectorI18AuthenticatedValueIPKS0_EEESA_
+   fun:_ZNK5dyld46Loader23runInitializersBottomUpERNS_12RuntimeStateERN3lsl6VectorI18AuthenticatedValueIPKS0_EEESA_
+}
+
+{
+   runtime_10
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:look_up_class
+   fun:_NSToDoAtProcessStart
+   fun:_NSInitializePlatform
+   fun:load_images
+   fun:_ZN5dyld412RuntimeState14notifyObjCInitEPKNS_6LoaderE
+   fun:_ZNK5dyld46Loader23runInitializersBottomUpERNS_12RuntimeStateERN3lsl6VectorI18AuthenticatedValueIPKS0_EEESA_
+   fun:_ZNK5dyld46Loader23runInitializersBottomUpERNS_12RuntimeStateERN3lsl6VectorI18AuthenticatedValueIPKS0_EEESA_
+   fun:_ZNK5dyld46Loader23runInitializersBottomUpERNS_12RuntimeStateERN3lsl6VectorI18AuthenticatedValueIPKS0_EEESA_
+}
+
+{
+   runtime_11
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:look_up_class
+   fun:swift_stdlib_connectNSBaseClasses
+   fun:$ss30_bridgeInitializedSuccessfully33_51965B18B2EC93772E8E839F438C77FCLL_WZ
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:$sSS23_bridgeToObjectiveCImplyXlyF
+   fun:$ss35_SwiftCreateBridgedString_DoNotCall5bytes6length8encodings9UnmanagedVyyXlGSPys5UInt8VG_Sis6UInt32VtF
+   fun:_NSToDoAtProcessStart
+   fun:_NSInitializePlatform
+}
+
+{
+   runtime_12
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss15__StringStorageCMa
+   fun:$ss22_allocateStringStorage33_A317BBF16F3432B4D1DDED3E0452DA4DLL16codeUnitCapacity23precalculatedUTF16Counts02__bC0C_s01_N8AndFlagsABLLVtSi_SiSgtF
+   fun:$sSS23_bridgeToObjectiveCImplyXlyF
+   fun:$ss35_SwiftCreateBridgedString_DoNotCall5bytes6length8encodings9UnmanagedVyyXlGSPys5UInt8VG_Sis6UInt32VtF
+   fun:_NSToDoAtProcessStart
+   fun:_NSInitializePlatform
+}
+
+{
+   runtime_13
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss15__StringStorageCMa
+   fun:$ss22_allocateStringStorage33_A317BBF16F3432B4D1DDED3E0452DA4DLL16codeUnitCapacity23precalculatedUTF16Counts02__bC0C_s01_N8AndFlagsABLLVtSi_SiSgtF
+   fun:$sSS23_bridgeToObjectiveCImplyXlyF
+   fun:$ss35_SwiftCreateBridgedString_DoNotCall5bytes6length8encodings9UnmanagedVyyXlGSPys5UInt8VG_Sis6UInt32VtF
+   fun:_NSToDoAtProcessStart
+}
+
+{
+   runtime_14
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:_NSInitializePlatform
+   fun:load_images
+   fun:_ZN5dyld412RuntimeState14notifyObjCInitEPKNS_6LoaderE
+   fun:_ZNK5dyld46Loader23runInitializersBottomUpERNS_12RuntimeStateERN3lsl6VectorI18AuthenticatedValueIPKS0_EEESA_
+   fun:_ZNK5dyld46Loader23runInitializersBottomUpERNS_12RuntimeStateERN3lsl6VectorI18AuthenticatedValueIPKS0_EEESA_
+   fun:_ZNK5dyld46Loader23runInitializersBottomUpERNS_12RuntimeStateERN3lsl6VectorI18AuthenticatedValueIPKS0_EEESA_
+}
+
+{
+   runtime_15
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:____mainNSThread_block_invoke
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:_NSThreadGet0
+   fun:_NSInitializePlatform
+   fun:load_images
+}
+
+{
+   runtime_16
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:-[NSThread init]
+   fun:____mainNSThread_block_invoke
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:_NSThreadGet0
+   fun:_NSInitializePlatform
+}
+
+{
+   runtime_17
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:__NSDictionaryM_new
+   fun:-[NSThread init]
+   fun:____mainNSThread_block_invoke
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:_NSThreadGet0
+}
+
+{
+   runtime_18
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:look_up_class
+   fun:___NSSetupDispatchDataBridge_block_invoke
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:_NSInitializePlatform
+   fun:load_images
+   fun:_ZN5dyld412RuntimeState14notifyObjCInitEPKNS_6LoaderE
+   fun:_ZNK5dyld46Loader23runInitializersBottomUpERNS_12RuntimeStateERN3lsl6VectorI18AuthenticatedValueIPKS0_EEESA_
+   fun:_ZNK5dyld46Loader23runInitializersBottomUpERNS_12RuntimeStateERN3lsl6VectorI18AuthenticatedValueIPKS0_EEESA_
+}
+
+{
+   runtime_19
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$s10Foundation12_ProcessInfoCMa
+   fun:$s10Foundation12_ProcessInfoC07processC0_WZ
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+}
+
+{
+   runtime_20
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$s10Foundation12_ProcessInfoCMa
+   fun:$s10Foundation12_ProcessInfoC07processC0_WZ
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:$s10Foundation19_NSSwiftProcessInfoCACycfc
+   fun:$s10Foundation19_NSSwiftProcessInfoCACycfcTo
+}
+
+{
+   runtime_21
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCySSGMb
+   fun:$ss22_ContiguousArrayBufferV19_uninitializedCount15minimumCapacityAByxGSi_SitcfCSS_Tt1g5Tm
+   fun:$ss12_ArrayBufferV20_consumeAndCreateNew14bufferIsUnique15minimumCapacity13growForAppendAByxGSb_SiSbtFSS_Tg5Tm
+   fun:$ss15ContiguousArrayV16_createNewBuffer14bufferIsUnique15minimumCapacity13growForAppendySb_SiSbtFSS_Ts5
+   fun:$sSlsE3mapySayqd__Gqd__7ElementQzqd_0_YKXEqd_0_YKs5ErrorRd_0_r0_lFSnySiG_SSs5NeverOTg549$ss11CommandLineO10_argumentsSaySSGvpZfiSSSiXEfU_Tf1cn_n
+   fun:$ss11CommandLineO10_arguments_WZ
+}
+
+{
+   runtime_22
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCys20_DictionaryCodingKeyVGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_23
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCySbGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_24
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCySnySiGGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_25
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCys4Int8VGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_26
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCySS5IndexVGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_27
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCys7UnicodeO4UTF8O15ValidationErrorVGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_28
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCys13EditGraphRect33_2F685B9B783D9B5498AB08A795936D02LLVGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_29
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCySiGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_30
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCys10_HashTableV6BucketVGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_31
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCySJGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_32
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCys6UInt16VGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_33
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCys6UInt32VGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_34
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCys7UnicodeO6ScalarVGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_35
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCySuGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_36
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCys5UInt8VGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_37
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCys5Int64VGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_38
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCySDySSyXlGGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_39
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCys11AnyHashableVGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_40
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCyyXlGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_41
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCyypGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_42
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss22__SwiftDeferredNSArrayCMa
+   fun:$ss22_ContiguousArrayBufferV08_asCocoaB0yXlyF
+   fun:$s10Foundation19_NSSwiftProcessInfoC9argumentsSaySSGvgTo
+   fun:_NSInitializePlatform
+   fun:load_images
+   fun:_ZN5dyld412RuntimeState14notifyObjCInitEPKNS_6LoaderE
+}
+
+{
+   runtime_43
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:look_up_class
+   fun:____FoundationPresent_block_invoke
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:__NSCFDictionaryCreateMutable
+   fun:CFDictionaryCreateMutable
+   fun:__CGColorSpaceCreateWithName_block_invoke
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+}
+
+{
+   runtime_44
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:-[__NSDictionaryM __setObject:forKey:]
+   fun:create
+   fun:ColorSyncProfileCreateSingleton
+   fun:__create_GenericGrayProfile_block_invoke
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+}
+
+{
+   runtime_45
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss18_StringBreadcrumbsCMa
+   fun:_ZNK12_GLOBAL__N_122DecodedMetadataBuilder22createBoundGenericTypeEPKN5swift23TargetContextDescriptorINS1_9InProcessEEEN7__swift9__runtime4llvm8ArrayRefINS1_19MetadataPackOrValueEEESB_
+   fun:_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeMangledTypeEPNS1_4NodeEjbb
+   fun:_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeGenericArgsEPNS1_4NodeEjRN7__swift9__runtime4llvm15SmallVectorImplINS_19MetadataPackOrValueEEE
+   fun:_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeMangledTypeEPNS1_4NodeEjbb
+   fun:_ZL30swift_getTypeByMangledNodeImplN5swift15MetadataRequestERNS_8Demangle9__runtime9DemanglerEPNS2_4NodeEPKPKvNSt3__18functionIFS8_jjEEENSC_IFPKNS_18TargetWitnessTableINS_9InProcessEEEPKNS_14TargetMetadataISG_EEjEEE
+}
+
+{
+   runtime_46
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:realloc
+   fun:__gmp_default_reallocate
+   fun:__gmpz_realloc
+   fun:__gmpz_mul_2exp
+   fun:scm_i_init_guile
+   fun:scm_i_init_thread_for_guile
+   fun:scm_init_guile
+   fun:main
+}
+
+{
+   runtime_47
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:look_up_class
+   fun:__26+[NSObject(NSObject) load]_block_invoke
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:+[NSObject(NSObject) load]
+   fun:load_images
+   fun:_ZN5dyld412RuntimeState14notifyObjCInitEPKNS_6LoaderE
+}
+
+{
+   runtime_48
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:look_up_class
+   fun:objc_getFutureClass
+   fun:_CFRuntimeBridgeClasses
+   fun:__CFInitialize
+   fun:_ZNK5dyld416LibSystemHelpers15callInitializerEiPKPKcS4_S4_PKNS_11ProgramVarsEPFviS4_S4_S4_S7_E
+   fun:___ZZNK5dyld46Loader25findAndRunAllInitializersERNS_12RuntimeStateEENK3$_0clEv_block_invoke
+}
+
+{
+   runtime_49
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:__CFMakeNSBlockClasses
+   fun:__CFInitialize
+   fun:_ZNK5dyld416LibSystemHelpers15callInitializerEiPKPKcS4_S4_PKNS_11ProgramVarsEPFviS4_S4_S4_S7_E
+   fun:___ZZNK5dyld46Loader25findAndRunAllInitializersERNS_12RuntimeStateEENK3$_0clEv_block_invoke
+   fun:___ZNK6mach_o5Image18forEachInitializerEU13block_pointerFvjE_block_invoke.82
+   fun:_ZNK6mach_o6Header21parse_segment_commandILb1EEENS0_11SegmentInfoERKNS0_15LoadCommandInfoEtU13block_pointerFvRKS2_RKNS0_11SectionInfoEEPNS_5ErrorE
+}
+
+{
+   runtime_50
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:look_up_class
+   fun:_NSToDoAtProcessStart
+   fun:_NSInitializePlatform
+   fun:load_images
+   fun:_ZN5dyld412RuntimeState14notifyObjCInitEPKNS_6LoaderE
+   fun:_ZNK5dyld46Loader23runInitializersBottomUpERNS_12RuntimeStateERN3lsl6VectorI18AuthenticatedValueIPKS0_EEESA_
+   fun:_ZNK5dyld46Loader23runInitializersBottomUpERNS_12RuntimeStateERN3lsl6VectorI18AuthenticatedValueIPKS0_EEESA_
+}
+
+{
+   runtime_51
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:look_up_class
+   fun:swift_stdlib_connectNSBaseClasses
+   fun:$ss30_bridgeInitializedSuccessfully33_51965B18B2EC93772E8E839F438C77FCLL_WZ
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:$sSS23_bridgeToObjectiveCImplyXlyF
+   fun:$ss35_SwiftCreateBridgedString_DoNotCall5bytes6length8encodings9UnmanagedVyyXlGSPys5UInt8VG_Sis6UInt32VtF
+   fun:_NSToDoAtProcessStart
+}
+
+{
+   runtime_52
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss15__StringStorageCMa
+   fun:$ss22_allocateStringStorage33_A317BBF16F3432B4D1DDED3E0452DA4DLL16codeUnitCapacity23precalculatedUTF16Counts02__bC0C_s01_N8AndFlagsABLLVtSi_SiSgtF
+   fun:$sSS23_bridgeToObjectiveCImplyXlyF
+   fun:$ss35_SwiftCreateBridgedString_DoNotCall5bytes6length8encodings9UnmanagedVyyXlGSPys5UInt8VG_Sis6UInt32VtF
+   fun:_NSToDoAtProcessStart
+   fun:_NSInitializePlatform
+}
+
+{
+   runtime_53
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss15__StringStorageCMa
+   fun:$ss22_allocateStringStorage33_A317BBF16F3432B4D1DDED3E0452DA4DLL16codeUnitCapacity23precalculatedUTF16Counts02__bC0C_s01_N8AndFlagsABLLVtSi_SiSgtF
+   fun:$sSS23_bridgeToObjectiveCImplyXlyF
+   fun:$ss35_SwiftCreateBridgedString_DoNotCall5bytes6length8encodings9UnmanagedVyyXlGSPys5UInt8VG_Sis6UInt32VtF
+   fun:_NSToDoAtProcessStart
+}
+
+{
+   runtime_54
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:_NSInitializePlatform
+   fun:load_images
+   fun:_ZN5dyld412RuntimeState14notifyObjCInitEPKNS_6LoaderE
+   fun:_ZNK5dyld46Loader23runInitializersBottomUpERNS_12RuntimeStateERN3lsl6VectorI18AuthenticatedValueIPKS0_EEESA_
+   fun:_ZNK5dyld46Loader23runInitializersBottomUpERNS_12RuntimeStateERN3lsl6VectorI18AuthenticatedValueIPKS0_EEESA_
+   fun:_ZNK5dyld46Loader23runInitializersBottomUpERNS_12RuntimeStateERN3lsl6VectorI18AuthenticatedValueIPKS0_EEESA_
+}
+
+{
+   runtime_55
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:____mainNSThread_block_invoke
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:_NSThreadGet0
+   fun:_NSInitializePlatform
+   fun:load_images
+}
+
+{
+   runtime_56
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:-[NSThread init]
+   fun:____mainNSThread_block_invoke
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:_NSThreadGet0
+   fun:_NSInitializePlatform
+}
+
+{
+   runtime_57
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:__NSDictionaryM_new
+   fun:-[NSThread init]
+   fun:____mainNSThread_block_invoke
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:_NSThreadGet0
+}
+
+{
+   runtime_58
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:look_up_class
+   fun:___NSSetupDispatchDataBridge_block_invoke
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:_NSInitializePlatform
+   fun:load_images
+   fun:_ZN5dyld412RuntimeState14notifyObjCInitEPKNS_6LoaderE
+   fun:_ZNK5dyld46Loader23runInitializersBottomUpERNS_12RuntimeStateERN3lsl6VectorI18AuthenticatedValueIPKS0_EEESA_
+}
+
+{
+   runtime_59
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$s10Foundation12_ProcessInfoCMa
+   fun:$s10Foundation12_ProcessInfoC07processC0_WZ
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:$s10Foundation19_NSSwiftProcessInfoCACycfc
+   fun:$s10Foundation19_NSSwiftProcessInfoCACycfcTo
+}
+
+{
+   runtime_60
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$s10Foundation12_ProcessInfoCMa
+   fun:$s10Foundation12_ProcessInfoC07processC0_WZ
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:$s10Foundation19_NSSwiftProcessInfoCACycfc
+}
+
+{
+   runtime_61
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCySSGMb
+   fun:$ss22_ContiguousArrayBufferV19_uninitializedCount15minimumCapacityAByxGSi_SitcfCSS_Tt1g5Tm
+   fun:$ss12_ArrayBufferV20_consumeAndCreateNew14bufferIsUnique15minimumCapacity13growForAppendAByxGSb_SiSbtFSS_Tg5Tm
+   fun:$ss15ContiguousArrayV16_createNewBuffer14bufferIsUnique15minimumCapacity13growForAppendySb_SiSbtFSS_Ts5
+   fun:$sSlsE3mapySayqd__Gqd__7ElementQzqd_0_YKXEqd_0_YKs5ErrorRd_0_r0_lFSnySiG_SSs5NeverOTg549$ss11CommandLineO10_argumentsSaySSGvpZfiSSSiXEfU_Tf1cn_n
+   fun:$ss11CommandLineO10_arguments_WZ
+}
+
+{
+   runtime_62
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCys20_DictionaryCodingKeyVGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_63
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCySbGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_64
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCySnySiGGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_65
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCys4Int8VGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_66
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCySS5IndexVGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_67
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCys7UnicodeO4UTF8O15ValidationErrorVGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_68
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCys13EditGraphRect33_2F685B9B783D9B5498AB08A795936D02LLVGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_69
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCySiGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_70
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCys10_HashTableV6BucketVGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_71
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCySJGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_72
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCys6UInt16VGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_73
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCys6UInt32VGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_74
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCys7UnicodeO6ScalarVGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_75
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCySuGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_76
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCys5UInt8VGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_77
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCys5Int64VGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_78
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCySDySSyXlGGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_79
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCys11AnyHashableVGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_80
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCyyXlGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_81
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss23_ContiguousArrayStorageCyypGMb
+   fun:_ZZL33cacheCanonicalSpecializedMetadataPKN5swift27TargetTypeContextDescriptorINS_9InProcessEEEPlEN3$_08__invokeEPv
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:swift_getCanonicalPrespecializedGenericMetadata
+   fun:__swift_instantiateCanonicalPrespecializedGenericMetadata
+}
+
+{
+   runtime_82
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss22__SwiftDeferredNSArrayCMa
+   fun:$ss22_ContiguousArrayBufferV08_asCocoaB0yXlyF
+   fun:$s10Foundation19_NSSwiftProcessInfoC9argumentsSaySSGvgTo
+   fun:_NSInitializePlatform
+   fun:load_images
+   fun:_ZN5dyld412RuntimeState14notifyObjCInitEPKNS_6LoaderE
+}
+
+{
+   runtime_83
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:look_up_class
+   fun:____FoundationPresent_block_invoke
+   fun:_dispatch_client_callout
+   fun:_dispatch_once_callout
+   fun:__NSCFDictionaryCreateMutable
+   fun:CFDictionaryCreateMutable
+   fun:__CGColorSpaceCreateWithName_block_invoke
+   fun:_dispatch_client_callout
+}
+
+{
+   runtime_84
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:-[__NSDictionaryM __setObject:forKey:]
+   fun:create
+   fun:ColorSyncProfileCreateSingleton
+   fun:__create_GenericGrayProfile_block_invoke
+   fun:_dispatch_client_callout
+}
+
+{
+   runtime_85
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc_type_zone_calloc
+   fun:_ZL24realizeClassWithoutSwiftP10objc_classS0_
+   fun:_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb
+   fun:_ZL35realizeAndInitializeIfNeeded_lockedP11objc_objectP10objc_classb
+   fun:objc_lookUpImpOrForward
+   fun:_objc_msgSend_uncached
+   fun:$ss18_StringBreadcrumbsCMa
+   fun:_ZNK12_GLOBAL__N_122DecodedMetadataBuilder22createBoundGenericTypeEPKN5swift23TargetContextDescriptorINS1_9InProcessEEEN7__swift9__runtime4llvm8ArrayRefINS1_19MetadataPackOrValueEEESB_
+   fun:_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeMangledTypeEPNS1_4NodeEjbb
+   fun:_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeGenericArgsEPNS1_4NodeEjRN7__swift9__runtime4llvm15SmallVectorImplINS_19MetadataPackOrValueEEE
+   fun:_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeMangledTypeEPNS1_4NodeEjbb
+   fun:_ZL30swift_getTypeByMangledNodeImplN5swift15MetadataRequestERNS_8Demangle9__runtime9DemanglerEPNS2_4NodeEPKPKvNSt3__18functionIFS8_jjEEENSC_IFPKNS_18TargetWitnessTableINS_9InProcessEEEPKNS_14TargetMetadataISG_EEjEEE
+}
+
+{
+   runtime_86
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:realloc
+   fun:scm_realloc
+   fun:scm_c_register_extension
+   fun:scm_i_init_guile
+   fun:scm_i_init_thread_for_guile
+   fun:scm_init_guile
+   fun:main
+}
+
+{
+   runtime_87
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc
+   fun:create_subr
+   fun:scm_i_init_guile
+   fun:scm_i_init_thread_for_guile
+   fun:scm_init_guile
+   fun:main
+}

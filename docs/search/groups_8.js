@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['o_0',['File I/O',['../group__fileio.html',1,'']]]
+  ['layout_0',['State and window layout',['../group__state.html',1,'']]]
 ];

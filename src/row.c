@@ -1,6 +1,6 @@
 /**
  * @file row.c
- * @brief Row manipulation and conversion implementations.
+ * @brief Row insert/delete/update; all mutating paths take an explicit @ref editorBuffer.
  * @ingroup row
  */
 #include <stdlib.h>
@@ -8,8 +8,6 @@
 
 #include "ze.h"
 #include "syntax.h"
-
-extern struct editorConfig E;
 
 /**
  * @brief Convert an index in characters (cx) to a render index (rx).
@@ -62,15 +60,8 @@ int editorRowRxToCx(erow *row, int rx) {
 /**
  * @brief Recompute `render`, `rsize`, and syntax highlighting for a row.
  * @ingroup row
- *
- * Allocates/updates @c row->render from @c row->chars expanding tabs, updates
- * @c row->rsize, and recomputes syntax highlighting. Propagates multi-line
- * comment state to the next row when it changes.
- *
- * @param[in,out] row Row to update. Its render buffer is reallocated.
- * @sa editorUpdateSyntax(), editorRowInsertChar(), editorRowDelChar()
  */
-void editorUpdateRow(erow *row) {
+void editorUpdateRow(struct editorBuffer *b, erow *row) {
   int tabs = 0;
   for (int j = 0; j < row->size; j++) {
     if (row->chars[j] == '\t') {
@@ -92,7 +83,7 @@ void editorUpdateRow(erow *row) {
   }
   row->render[idx] = '\0';
   row->rsize = idx;
-  editorUpdateSyntax(row);
+  editorUpdateSyntax(b, row);
 }
 
 /**
@@ -110,37 +101,45 @@ void editorUpdateRow(erow *row) {
  * @param[in] s Pointer to bytes (may contain non-printables; no NUL required).
  * @param[in] len Number of bytes from @p s to copy.
  * @sa editorDelRow(), editorInsertNewline(), editorRowAppendString()
+ *
+ * Shifts rows after @p at, initializes the new row's fields, and updates
+ * indexes and dirty state. Copies exactly @p len bytes from @p s and appends a
+ * NUL terminator.
+ *
+ * Ownership: @p s is not owned and is not modified. The new row holds its own
+ * NUL-terminated copy.
+ *
+ * @param[in] at Destination index in [0, E.numrows]. Out-of-range is ignored.
+ * @param[in] s Pointer to bytes (may contain non-printables; no NUL required).
+ * @param[in] len Number of bytes from @p s to copy.
+ * @sa editorDelRow(), editorInsertNewline(), editorRowAppendString()
  */
-void editorInsertRow(int at, char *s, size_t len) {
-  if (at < 0 || at > E.numrows) {
+void editorInsertRow(struct editorBuffer *b, int at, char *s, size_t len) {
+  if (at < 0 || at > b->numrows) {
     return;
   }
-  E.row = realloc(E.row, sizeof(erow) * (E.numrows + 1));
-  memmove(&E.row[at + 1], &E.row[at], sizeof(erow) * (E.numrows - at));
-  for (int j = at + 1; j <= E.numrows; j++) {
-    E.row[j].idx++;
+  b->row = realloc(b->row, sizeof(erow) * (b->numrows + 1));
+  memmove(&b->row[at + 1], &b->row[at], sizeof(erow) * (b->numrows - at));
+  for (int j = at + 1; j <= b->numrows; j++) {
+    b->row[j].idx++;
   }
-  E.row[at].idx = at;
-  E.row[at].size = (int)len;
-  E.row[at].chars = malloc(len + 1);
-  memcpy(E.row[at].chars, s, len);
-  E.row[at].chars[len] = '\0';
-  E.row[at].rsize = 0;
-  E.row[at].render = NULL;
-  E.row[at].hl = NULL;
-  E.row[at].hl_open_comment = 0;
-  editorUpdateRow(&E.row[at]);
-  E.numrows++;
-  E.dirty++;
+  b->row[at].idx = at;
+  b->row[at].size = (int)len;
+  b->row[at].chars = malloc(len + 1);
+  memcpy(b->row[at].chars, s, len);
+  b->row[at].chars[len] = '\0';
+  b->row[at].rsize = 0;
+  b->row[at].render = NULL;
+  b->row[at].hl = NULL;
+  b->row[at].hl_open_comment = 0;
+  editorUpdateRow(b, &b->row[at]);
+  b->numrows++;
+  b->dirty++;
 }
 
 /**
  * @brief Free dynamic memory associated with a row.
  * @ingroup row
- *
- * Releases @c render, @c chars, and @c hl arrays if allocated.
- *
- * @param[in,out] row Row whose buffers to free.
  */
 void editorFreeRow(erow *row) {
   free(row->render);
@@ -151,37 +150,25 @@ void editorFreeRow(erow *row) {
 /**
  * @brief Delete row at index `at`.
  * @ingroup row
- *
- * Frees the row, compacts the array, updates indices, and marks the buffer dirty.
- *
- * @param[in] at Index of the row to delete in [0, E.numrows).
- * @sa editorInsertRow()
  */
-void editorDelRow(int at) {
-  if (at < 0 || at >= E.numrows) {
+void editorDelRow(struct editorBuffer *b, int at) {
+  if (at < 0 || at >= b->numrows) {
     return;
   }
-  editorFreeRow(&E.row[at]);
-  memmove(&E.row[at], &E.row[at + 1], sizeof(erow) * (E.numrows - at - 1));
-  for (int j = 0; j < E.numrows - 1; j++) {
-    E.row[j].idx--;
+  editorFreeRow(&b->row[at]);
+  memmove(&b->row[at], &b->row[at + 1], sizeof(erow) * (b->numrows - at - 1));
+  for (int j = at; j < b->numrows - 1; j++) {
+    b->row[j].idx--;
   }
-  E.numrows--;
-  E.dirty++;
+  b->numrows--;
+  b->dirty++;
 }
 
 /**
  * @brief Insert a character into a row at index `at`.
  * @ingroup row
- *
- * Reallocates the row text, shifts tail, inserts @p c, updates render and marks dirty.
- *
- * @param[in,out] row Target row. Must be non-NULL.
- * @param[in] at Insertion index; values outside [0, size] clamp to end.
- * @param[in] c Character code to insert (low 8 bits used).
- * @sa editorRowDelChar(), editorUpdateRow()
  */
-void editorRowInsertChar(erow *row, int at, int c) {
+void editorRowInsertChar(struct editorBuffer *b, erow *row, int at, int c) {
   if (at < 0 || at > row->size) {
     at = row->size;
   }
@@ -189,72 +176,48 @@ void editorRowInsertChar(erow *row, int at, int c) {
   memmove(&row->chars[at + 1], &row->chars[at], row->size - at + 1);
   row->size++;
   row->chars[at] = (char)c;
-  editorUpdateRow(row);
-  E.dirty++;
+  editorUpdateRow(b, row);
+  b->dirty++;
 }
 
 /**
  * @brief Append a byte sequence to the end of a row.
  * @ingroup row
- *
- * Extends @p row->chars by @p len bytes from @p s, appends a NUL terminator,
- * updates render and dirty state.
- *
- * @param[in,out] row Target row.
- * @param[in] s Bytes to append; need not be NUL-terminated.
- * @param[in] len Number of bytes from @p s to append.
- * @sa editorRowInsertChar(), editorUpdateRow()
  */
-void editorRowAppendString(erow *row, char *s, size_t len) {
+void editorRowAppendString(struct editorBuffer *b, erow *row, char *s, size_t len) {
   row->chars = realloc(row->chars, row->size + len + 1);
   memcpy(&row->chars[row->size], s, len);
   row->size += (int)len;
   row->chars[row->size] = '\0';
-  editorUpdateRow(row);
-  E.dirty++;
+  editorUpdateRow(b, row);
+  b->dirty++;
 }
 
 /**
  * @brief Delete a character at index `at` in a row.
  * @ingroup row
- *
- * Removes the byte at @p at, shifts the tail left, updates render and marks dirty.
- *
- * @param[in,out] row Target row.
- * @param[in] at Index to delete in [0, size).
- * @sa editorRowInsertChar(), editorUpdateRow()
  */
-void editorRowDelChar(erow *row, int at) {
+void editorRowDelChar(struct editorBuffer *b, erow *row, int at) {
   if (at < 0 || at >= row->size) {
     return;
   }
   memmove(&row->chars[at], &row->chars[at + 1], row->size - at);
   row->size--;
-  editorUpdateRow(row);
-  E.dirty++;
+  editorUpdateRow(b, row);
+  b->dirty++;
 }
 
 /**
- * @brief Delete from a row starting at a character index to the end of the line.
+ * @brief Truncate a row at column `at` (delete from cursor to end of line).
  * @ingroup row
- *
- * Deletes characters from @p at (exclusive) to the end, effectively trimming the
- * line at @p at. Updates render and marks dirty.
- *
- * @param[in,out] row Target row.
- * @param[in] at Index after which characters are removed. Must be in range.
  */
-void editorDelRowAtChar(erow *row, int at) {
+void editorDelRowAtChar(struct editorBuffer *b, erow *row, int at) {
   if (at < 0 || at >= row->size) {
     return;
   }
-  int len_diff = row->size - at - 1;
-  for (int i = at - 1; i < len_diff; i++) {
-    editorRowDelChar(row, i);
-  }
   row->size = at;
-  editorUpdateRow(row);
-  E.dirty++;
+  row->chars[row->size] = '\0';
+  editorUpdateRow(b, row);
+  b->dirty++;
 }
-
 

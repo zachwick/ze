@@ -1,6 +1,6 @@
 /**
  * @file edit.h
- * @brief Editing primitives (insert/delete/newline) operating on the buffer.
+ * @brief Editing primitives (insert/delete/newline) on the focused buffer.
  * @defgroup edit Editing
  * @ingroup core
  * @{

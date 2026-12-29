@@ -10,21 +10,24 @@
 #include "ze.h"
 
 /**
- * Serialize the current buffer into a single string with newlines.
- * @param buflen [out] length of returned string
- * @return Newly allocated string containing the buffer contents
+ * Serialize buffer contents to a heap-allocated string with newline separators.
+ * @param b      Buffer to read (often editor_current_buffer()).
+ * @param buflen Output: byte length of the returned string.
+ * @return Newly allocated buffer, or NULL on allocation failure when @a buflen > 0.
  */
-char* editorRowsToString(int *buflen);
+char* editorRowsToString(struct editorBuffer *b, int *buflen);
 
-/** Prompt for and clone a template into the current buffer. */
+/** Prompt for and clone a template into the focused buffer. */
 void editorCloneTemplate(void);
 
-/** Open a file or directory by path (prompts if NULL). */
+/**
+ * Open a path into the focused buffer (prompts if @a filename is NULL).
+ * Preserves split layout; does not re-run full initEditor().
+ */
 void editorOpen(char *filename);
 
-/** Save the current buffer to `E.filename`, prompting if necessary. */
+/** Save the focused buffer to its filename, prompting if necessary. */
 void editorSave(void);
 
 /** @} */
-
 

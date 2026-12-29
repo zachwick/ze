@@ -11,6 +11,7 @@
 #include <libguile.h>
 
 void initKeyBindings(void);
+void freeKeyBindings(void);
 void loadPlugins(void);
 SCM scmBindKey(SCM keySpec, SCM proc);
 int pluginsHandleKey(unsigned char code);
@@ -46,6 +47,11 @@ SCM scmListBindings(void);
 SCM scmBufferDirty(void);
 SCM scmSetBufferDirty(SCM bool_scm);
 SCM scmCloneTemplate(void);
+SCM scmSplitVertical(void);
+SCM scmSplitHorizontal(void);
+SCM scmNextWindow(void);
+SCM scmPreviousWindow(void);
+SCM scmCloseWindow(void);
 
 SCM pluginsGetHook(const char *name);
 

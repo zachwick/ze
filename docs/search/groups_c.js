@@ -1,6 +1,7 @@
 var searchData=
 [
-  ['templates_0',['Templates',['../group__templates.html',1,'']]],
-  ['terminal_1',['Terminal',['../group__terminal.html',1,'']]],
-  ['types_20and_20globals_2',['Core types and globals',['../group__core.html',1,'']]]
+  ['search_0',['Search',['../group__search.html',1,'']]],
+  ['state_20and_20window_20layout_1',['State and window layout',['../group__state.html',1,'']]],
+  ['status_20bar_2',['Status bar',['../group__status.html',1,'']]],
+  ['syntax_3',['Syntax',['../group__syntax.html',1,'']]]
 ];

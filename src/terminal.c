@@ -1,6 +1,6 @@
 /**
  * @file terminal.c
- * @brief Raw terminal mode helpers and key decoding.
+ * @brief Raw terminal mode, key decoding, and window size (uses @c E.orig_termios).
  * @ingroup terminal
  */
 #include <errno.h>

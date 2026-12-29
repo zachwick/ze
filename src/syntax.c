@@ -9,8 +9,6 @@
 
 #include "ze.h"
 
-extern struct editorConfig E;
-
 char *C_HL_extensions[] = {".c", ".h", ".cpp", NULL};
 char *Python_HL_extensions[] = {".py", NULL};
 char *Ruby_HL_extensions[] = {".rb", ".erb", NULL};
@@ -130,26 +128,26 @@ int is_separator(int c) {
 }
 
 /**
- * @brief Compute highlighting for a row based on current filetype.
+ * @brief Compute highlighting for one row using @a b's syntax rules.
  * @ingroup syntax
  *
- * Updates @c row->hl based on the current filetype rules in @c E.syntax,
- * marking comments, strings, numbers, and keywords. Propagates multi-line
- * comment state to the following row when it changes.
+ * Updates @c row->hl from @c b->syntax (comments, strings, numbers, keywords).
+ * Propagates multi-line comment state to the following row in @a b when it changes.
  *
- * @param[in,out] row Row whose render buffer has been prepared.
+ * @param[in]     b   Buffer that owns @a row and syntax definition.
+ * @param[in,out] row Row whose @c render buffer has been prepared.
  * @sa editorUpdateRow(), editorSelectSyntaxHighlight()
  */
-void editorUpdateSyntax(erow *row) {
+void editorUpdateSyntax(struct editorBuffer *b, erow *row) {
   row->hl = realloc(row->hl, row->rsize);
   memset(row->hl, HL_NORMAL, row->rsize);
-  if (E.syntax == NULL) {
+  if (b->syntax == NULL) {
     return;
   }
-  char **keywords = E.syntax->keywords;
-  char *scs = E.syntax->singleline_comment_start;
-  char *mcs = E.syntax->multiline_comment_start;
-  char *mce = E.syntax->multiline_comment_end;
+  char **keywords = b->syntax->keywords;
+  char *scs = b->syntax->singleline_comment_start;
+  char *mcs = b->syntax->multiline_comment_start;
+  char *mce = b->syntax->multiline_comment_end;
 
   int scs_len = scs ? (int)strlen(scs) : 0;
   int mcs_len = mcs ? (int)strlen(mcs) : 0;
@@ -157,7 +155,7 @@ void editorUpdateSyntax(erow *row) {
 
   int prev_sep = 1;
   int in_string = 0;
-  int in_comment = (row->idx > 0 && E.row[row->idx - 1].hl_open_comment);
+  int in_comment = (row->idx > 0 && b->row[row->idx - 1].hl_open_comment);
 
   int i = 0;
   while (i < row->rsize) {
@@ -192,7 +190,7 @@ void editorUpdateSyntax(erow *row) {
       }
     }
 
-    if (E.syntax->flags & HL_HIGHLIGHT_STRINGS) {
+    if (b->syntax->flags & HL_HIGHLIGHT_STRINGS) {
       if (in_string) {
         row->hl[i] = HL_STRING;
         if (c == '\\' && i + 1 < row->rsize) {
@@ -216,7 +214,7 @@ void editorUpdateSyntax(erow *row) {
       }
     }
 
-    if (E.syntax->flags & HL_HIGHLIGHT_NUMBERS) {
+    if (b->syntax->flags & HL_HIGHLIGHT_NUMBERS) {
       if ((isdigit(c) && (prev_sep || prev_hl == HL_NUMBER)) ||
           (c == '.' && prev_hl == HL_NUMBER)) {
         row->hl[i] = HL_NUMBER;
@@ -253,8 +251,8 @@ void editorUpdateSyntax(erow *row) {
 
   int changed = (row->hl_open_comment != in_comment);
   row->hl_open_comment = in_comment;
-  if (changed && row->idx + 1 < E.numrows) {
-    editorUpdateSyntax(&E.row[row->idx + 1]);
+  if (changed && row->idx + 1 < b->numrows) {
+    editorUpdateSyntax(b, &b->row[row->idx + 1]);
   }
 }
 
@@ -286,30 +284,30 @@ int editorSyntaxToColor(int hl) {
 }
 
 /**
- * @brief Select appropriate language rules based on `E.filename`.
+ * @brief Select language rules from @a b->filename and refresh all rows in @a b.
  * @ingroup syntax
  *
- * Sets @c E.syntax to a matching entry in @c HLDB by extension or substring,
- * and recomputes highlighting for all rows.
+ * Sets @c b->syntax to a matching entry in @c HLDB by extension or substring,
+ * then recomputes highlighting for every row in @a b.
  *
- * @post @c E.syntax may change; row highlights are updated accordingly.
+ * @param[in,out] b Buffer whose filename drives rule selection.
  */
-void editorSelectSyntaxHighlight(void) {
-  E.syntax = NULL;
-  if (E.filename == NULL) {
+void editorSelectSyntaxHighlight(struct editorBuffer *b) {
+  b->syntax = NULL;
+  if (b->filename == NULL) {
     return;
   }
-  char *ext = strrchr(E.filename, '.');
+  char *ext = strrchr(b->filename, '.');
   for (unsigned int j = 0; j < HLDB_ENTRIES; j++) {
     struct editorSyntax *s = &HLDB[j];
     unsigned int i = 0;
     while (s->filematch[i]) {
       int is_ext = (s->filematch[i][0] == '.');
       if ((is_ext && ext && !strcmp(ext, s->filematch[i])) ||
-          (!is_ext && strstr(E.filename, s->filematch[i]))) {
-        E.syntax = s;
-        for (int filerow = 0; filerow < E.numrows; filerow++) {
-          editorUpdateSyntax(&E.row[filerow]);
+          (!is_ext && strstr(b->filename, s->filematch[i]))) {
+        b->syntax = s;
+        for (int filerow = 0; filerow < b->numrows; filerow++) {
+          editorUpdateSyntax(b, &b->row[filerow]);
         }
         return;
       }

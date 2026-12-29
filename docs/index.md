@@ -58,6 +58,11 @@ Use `ze` to start ze, or use `ze <filename>` to start ze and open `filename` all
 | CTRL-k | delete rest of line | Deletes the line from the cursor's current position to the end of the current line. |
 | CTRL-h | delete character | Deletes the character at the cursor's position. |
 | CTRL-x | open REPL | Opens a Guile Scheme REPL |
+| CTRL+\| | split vertical | Two panes side by side; open files with CTRL-o in the focused pane |
+| CTRL+_ | split horizontal | Two panes stacked |
+| CTRL-u | next window | Move focus to the next pane |
+| CTRL-y | previous window | Move focus to the previous pane |
+| CTRL-c | close window | When split, close the focused pane if it has no unsaved changes, then return to a single pane |
 
 ### Moving the cursor
 
@@ -91,12 +96,12 @@ Minimal plugin example (`~/.ze/plugins/hello.scm`):
 (define (ze-hello)
   (set-editor-status "Hello from ze plugin!"))
 
-(bind-key "C-y" ze-hello)
+(bind-key "C-z" ze-hello)
 ```
 
 #### Example Plugins
 
-- **hello.scm** (`C-y`): Sets a friendly status message to demonstrate key binding.
+- **hello.scm** (`C-z`): Sets a friendly status message to demonstrate key binding (uses `C-z` so built-in `C-y` remains previous-window).
 - **format.scm** (`C-l`): Trims trailing whitespace from all lines in the buffer and reports how many lines changed.
 - **go-to-line.scm** (`C-g`): Prompts for a line number and moves the cursor there, refreshing the screen.
 - **file-header.scm** (`C-,`): Inserts a simple 3-line header at the top with file name and detected type; moves cursor below header.
