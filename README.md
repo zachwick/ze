@@ -15,6 +15,8 @@ See [the docs](https://zachwick.github.io/ze/) for more information.
 - **Template system**: Clone predefined templates for common file types
 - **Search functionality**: Forward search with navigation
 - **Split windows**: Two panes (horizontal or vertical), open a file per pane, cycle focus with keyboard shortcuts
+- **Open buffers**: Keep several files loaded, cycle them in the selected window, and close a saved buffer without closing the window
+- **Directory Mode**: Browse a read-only listing, expand subdirectories in place, and filter names
 - **Cross-platform**: Works on macOS, Linux, and other Unix-like systems
 
 ## Installation
@@ -72,7 +74,9 @@ if you are using macOS.
 | Key      | Action         | Description                                                      |
 | -------- | -------------- | ---------------------------------------------------------------- |
 | `Ctrl+o` | Open path      | Open another file or directory and keep the current buffer loaded |
-| `Ctrl+w` | Write to file  | Write/Save the current buffer to a file                          |
+| `Ctrl+w` | Write to file  | Write/Save the current buffer to a file. Directory Mode listings stay read-only |
+| `Ctrl+c` | Close buffer   | Close the current saved buffer, keep the window open, and show the previous buffer |
+| `Ctrl+q` | Quit           | Quit ze. Warns if any open buffer has unsaved changes            |
 | `Ctrl+t` | Clone template | Prompts the user for a template to clone into the current buffer |
 
 
@@ -121,16 +125,26 @@ if you are using macOS.
 | `Ctrl+_` | Split horizontal | Split the editor into top and bottom panes       |
 | `Ctrl+u` | Next window      | Move keyboard focus to the next pane (wraps)     |
 | `Ctrl+y` | Previous window  | Move keyboard focus to the previous pane (wraps) |
-| `Ctrl+c` | Close buffer     | Close the current file if it is saved, keep the window open, and show the previous buffer |
 | `Ctrl+-+` | Close window     | When split, close the focused pane and keep every open file loaded |
 | `Ctrl+]` | Next buffer      | Show the next open file in the selected window (wraps) |
 
 
-Use `Ctrl+o` to open another file without closing the current one. If that path is already open, the selected window switches to it. A split shows the same file in the new pane; cycle each pane separately. `previous-buffer!` moves the selected window to the previous open file. Quit (`Ctrl+q`) warns if **any** buffer has unsaved changes.
+Use `Ctrl+o` to open another file without closing the current one. If that path is already open, the selected window switches to it. A split shows the same file in the new pane; cycle each pane separately. `previous-buffer!` moves the selected window to the previous open file.
 
-Opening a directory shows a read-only listing. Directory names are blue and file names use the default color. Arrow keys move through the names. Enter opens the selected file in a new buffer. Enter on a subdirectory expands its children in place; Enter again collapses that subtree. Enter on `..` replaces the listing with the parent directory. `/` prompts for a filter; matching branches stay visible and expanded, and an empty filter restores the full listing. `Ctrl+w` does not save a directory listing.
+The same actions are available from Scheme: `split-vertical!`, `split-horizontal!`, `next-window!`, `previous-window!`, `close-window!`, `close-buffer!`, `next-buffer!`, `previous-buffer!` (see Advanced Usage).
 
-The same actions are available from Scheme: `split-vertical!`, `split-horizontal!`, `next-window!`, `previous-window!`, `close-window!`, `close-buffer!`, `next-buffer!`, `previous-buffer!` (see Advanced Usage). Closing the last buffer leaves one empty unnamed buffer. A dirty buffer stays open until it is saved.
+#### Directory Mode
+
+Open a directory with `ze <directory>` or `Ctrl+o`. The listing is a read-only Directory Mode buffer. Directory names are blue and file names use the default color. Expanded directories show `v`; collapsed directories show `>`.
+
+| Key | Action | Description |
+| --- | --- | --- |
+| Arrow keys | Move | Move through the visible names |
+| `Enter` | Open or toggle | Open a file in a new buffer, expand or collapse a subdirectory, reload `.`, or replace the listing with the parent for `..` |
+| `/` | Filter | Prompt for a filter. Matching branches stay visible and expanded. An empty filter restores the full listing |
+| `Ctrl+c` | Close buffer | Close the listing and keep the window open |
+
+`Ctrl+w` reports that a Directory Mode listing cannot be saved. Editing keys report that the listing is read-only. Directory Mode needs `~/.ze/plugins/directory.scm`; `make install` copies that plugin.
 
 ## Advanced Usage
 
@@ -140,7 +154,7 @@ ze supports Guile Scheme plugins that are automatically loaded at startup.
 
 - **Location**: Plugins are `.scm` files placed in `~/.ze/plugins`. All non-hidden `.scm` files in that directory are loaded at startup.
 - **Syntax plugins**: Language highlighting lives in `~/.ze/plugins/syntax/*.scm`. At startup ze only reads each file's `(syntax-plugin-matches ...)` form. The rest of the plugin, including keyword lists, loads the first time a matching file is opened.
-- **Examples**: `make install` creates `~/.ze/plugins` and copies the example plugins from the repo, including `plugins/syntax/` and `directory.scm`. Existing installs need those files copied in before highlighting and directory mode work.
+- **Examples**: `make install` creates `~/.ze/plugins` and copies the example plugins from the repo, including `plugins/syntax/` and `directory.scm`. Existing installs need those files copied in before highlighting and Directory Mode work.
 - **API exposed to Scheme** (non-exhaustive):
   - `set-editor-status(string)` — set the status line message
   - `bind-key(key-spec, procedure)` — bind a key to a Scheme procedure
@@ -155,7 +169,7 @@ ze supports Guile Scheme plugins that are automatically loaded at startup.
   - `split-vertical!`, `split-horizontal!` — create a two-pane layout showing the current file
   - `next-window!`, `previous-window!` — cycle the active pane
   - `close-window!` — close the focused pane when split and keep open files loaded (`#t` if it closed)
-  - `close-buffer!` — close the focused buffer if it is saved, keep the window open, and show the previous buffer
+  - `close-buffer!` — close the focused buffer if it is saved, keep the window open, and show the previous buffer (`#t` if it closed). Closing the last buffer leaves one empty unnamed buffer
   - `next-buffer!`, `previous-buffer!` — cycle the file shown in the selected window
 - **Key specs**: Either a single character (e.g., `"y"`) or Control chords like `"C-y"` and `"C-]"`.
 - **Input handling**: When a key is pressed, ze checks plugin bindings first. If a bound procedure runs, the built-in handler is skipped for that keypress.
@@ -186,9 +200,9 @@ Override a hook from a plugin (`~/.ze/plugins/hooks.scm`):
 
 See the Hooks section below for the list of available hooks and their return values.
 
-#### Directory mode
+#### Directory Mode
 
-`directory.scm` turns a directory listing into an interactive buffer. After ze loads a directory, it calls `directory-mode-enter!` if that procedure exists. The plugin colors directories and files, expands or collapses subdirectories in place, and binds Enter and `/` with `bind-directory-key!`, so those keys apply only while a listing is focused. An existing install needs `~/.ze/plugins/directory.scm` copied in before directory mode works.
+`directory.scm` turns a directory listing into an interactive Directory Mode buffer. After ze loads a directory, it calls `directory-mode-enter!` if that procedure exists. The plugin colors directories and files, expands or collapses subdirectories in place, and binds Enter and `/` with `bind-directory-key!`, so those keys apply only while a listing is focused. An existing install needs `~/.ze/plugins/directory.scm` copied in before Directory Mode works.
 
 #### Syntax highlighting plugins
 

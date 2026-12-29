@@ -49,8 +49,9 @@ Use `ze` to start ze, or use `ze <filename>` to start ze and open `filename` all
 
 | chord | name | description |
 | -- | -- | -- |
-| CTRL-o | open path | Prompts the user for a path to open in ze. The current file stays open, and the selected window switches to the new file. If that path is already open, the window switches to the existing buffer. A directory opens as a read-only listing. |
-| CTRL-w | write to file | Write/Save the current buffer to a file. If the buffer does not have a filepath associated with it, the user will be prompted for a save location. Directory listings cannot be saved. |
+| CTRL-o | open path | Prompts the user for a path to open in ze. The current file stays open, and the selected window switches to the new file. If that path is already open, the window switches to the existing buffer. A directory opens as a read-only Directory Mode listing. |
+| CTRL-w | write to file | Write/Save the current buffer to a file. If the buffer does not have a filepath associated with it, the user will be prompted for a save location. Directory Mode listings cannot be saved. |
+| CTRL-q | quit | Quit ze. Warns if any open buffer has unsaved changes. |
 | CTRL-t | clone a template | Prompts the user for a template to clone into the current buffer. |
 | CTRL-s | forward search | Prompt the user for a string to search forward in the document for. While searching, CTRL-n moves to the next match and CTRL-b moves to the previous match. ESC quits searching and returns the cursor to the original position prior to beginning searching. ENTER quits searching and leaves the cursor at the current match. |
 | CTRL-i | insert timestamp | Inserts the current timestamp at the cursor, using the format string "%Y-%m-%d %H:%M:%S" (which yields a timestamp such as "YYYY-MM-DD HH:MM:SS") |
@@ -62,11 +63,30 @@ Use `ze` to start ze, or use `ze <filename>` to start ze and open `filename` all
 | CTRL+_ | split horizontal | Two panes stacked |
 | CTRL-u | next window | Move focus to the next pane |
 | CTRL-y | previous window | Move focus to the previous pane |
-| CTRL-c | close buffer | Close the current file if it is saved, keep the window open, and show the previous buffer. Closing the last buffer leaves one empty unnamed buffer |
+| CTRL-c | close buffer | Close the current saved buffer, keep the window open, and show the previous buffer. A buffer with unsaved changes stays open. Closing the last buffer leaves one empty unnamed buffer |
 | CTRL-+ | close window | When split, close the focused pane and keep every open file loaded |
 | CTRL-] | next buffer | Show the next open file in the selected window |
-| Enter | open directory entry | In a directory listing, open the selected file in a new buffer, expand or collapse a subdirectory, or replace the listing when the entry is `..` |
-| / | filter directory | In a directory listing, prompt for a filter string. Matching branches stay visible, and an empty filter restores the full listing |
+
+### Closing buffers
+
+`CTRL-c` closes the buffer in the selected window and leaves that window open. The window then shows the previous buffer in the cyclic list: the buffer before the closed one, or the last buffer when the closed buffer was first. Any other pane that was showing the closed buffer also switches to that previous buffer.
+
+A buffer with unsaved changes stays open, and the status line asks you to save it first. Closing the last remaining buffer leaves one empty unnamed buffer. `close-buffer!` follows the same rules and returns `#t` when the buffer closed.
+
+`CTRL-+` closes the focused split pane. Every open buffer stays loaded. When the editor has one pane, that key leaves the layout unchanged.
+
+### Directory Mode
+
+Open a directory with `ze <directory>` or `CTRL-o`. The listing is a read-only Directory Mode buffer. Directory names are blue and file names use the default color. Expanded directories show `v`; collapsed directories show `>`.
+
+| chord | name | description |
+| -- | -- | -- |
+| Arrow keys | move | Move through the visible names |
+| Enter | open or toggle | Open the selected file in a new buffer, expand or collapse a subdirectory, reload `.`, or replace the listing with the parent when the entry is `..` |
+| / | filter | Prompt for a filter string. Matching branches stay visible and expanded. An empty filter restores the full listing |
+| CTRL-c | close buffer | Close the listing and keep the window open |
+
+`CTRL-w` reports that a Directory Mode listing cannot be saved. Editing keys report that the listing is read-only. Directory Mode needs `~/.ze/plugins/directory.scm`.
 
 ### Moving the cursor
 
@@ -87,7 +107,7 @@ ze supports Guile Scheme plugins that are automatically loaded at startup.
 
 - **Location**: Place `.scm` files in `~/.ze/plugins`. All non-hidden `.scm` files in that directory are loaded when ze starts.
 - **Syntax plugins**: Language highlighting lives in `~/.ze/plugins/syntax/*.scm`. At startup ze only reads each file's `(syntax-plugin-matches ...)` form. Keyword lists and the rest of the plugin load the first time a matching file is opened.
-- **Examples**: `make install` will create `~/.ze/plugins` and copy the example plugins from this repo into it, including `plugins/syntax/` and `directory.scm`. Existing installs need those files copied in before highlighting and directory mode work.
+- **Examples**: `make install` will create `~/.ze/plugins` and copy the example plugins from this repo into it, including `plugins/syntax/` and `directory.scm`. Existing installs need those files copied in before highlighting and Directory Mode work.
 - **Key bindings**: Use `(bind-key key-spec procedure)` to bind keys from Scheme.
   - Key specs can be a single character (e.g., `"y"`) or a Control chord like `"C-y"` or `"C-]"`.
   - Plugin key bindings are checked before built-in handlers. If a plugin handles a key, ze skips the built-in action for that keypress.
@@ -112,7 +132,7 @@ Minimal plugin example (`~/.ze/plugins/hello.scm`):
 - **go-to-line.scm** (`C-g`): Prompts for a line number and moves the cursor there, refreshing the screen.
 - **file-header.scm** (`C-,`): Inserts a simple 3-line header at the top with file name and detected type; moves cursor below header.
 - **save-and-format.scm** (hook): Implements `postSaveHook` to trim trailing whitespace after saving; if changes were made it re-saves and refreshes the screen, returning a summary string.
-- **directory.scm**: Makes directory listings interactive. Directory names are blue and file names use the default color. Enter opens a file, expands or collapses a subdirectory, and `/` filters the visible names. Existing installs need this file copied into `~/.ze/plugins`.
+- **directory.scm**: Makes directory listings interactive Directory Mode buffers. Directory names are blue and file names use the default color. Enter opens a file, expands or collapses a subdirectory, and `/` filters the visible names. Existing installs need this file copied into `~/.ze/plugins`.
 
 You can remove or modify these by editing/deleting the corresponding files under `~/.ze/plugins`.
 
@@ -223,12 +243,12 @@ The following Scheme procedures are available to plugins. Return values are note
 
 - **File I/O and filenames**
   - `open-file!(path)` — open a file, keeping already open files loaded. If the path is already open, switch the selected window to that buffer.
-  - `open-directory-here!(path)` — replace the focused buffer with a directory listing for `path`.
+  - `open-directory-here!(path)` — replace the focused buffer with a Directory Mode listing for `path`.
   - `path-directory?(path)` → `#t` if `path` names a directory.
-  - `buffer-directory?()` → `#t` if the focused buffer is a directory listing.
+  - `buffer-directory?()` → `#t` if the focused buffer is a Directory Mode listing.
   - `next-buffer!()` / `previous-buffer!()` — cycle the file shown in the selected window.
-  - `close-buffer!()` — close the focused buffer if it is saved, keep the window open, and show the previous buffer.
-  - `save-file!()` — save current buffer to disk. Directory listings cannot be saved.
+  - `close-buffer!()` — close the focused buffer if it is saved, keep the window open, and show the previous buffer. Returns `#t` when the buffer closed, or `#f` when unsaved changes keep it open. Closing the last buffer leaves one empty unnamed buffer.
+  - `save-file!()` — save current buffer to disk. Directory Mode listings cannot be saved.
   - `get-filename()` → current filename string or `#f` if unsaved.
   - `set-filename!(path)` — set (or change) the current buffer filename and select syntax.
   - `prompt(message)` → read a line of input from the user or `#f` if cancelled.
@@ -246,6 +266,11 @@ The following Scheme procedures are available to plugins. Return values are note
 - **Dirty state**
   - `buffer-dirty?()` → `#t` if the buffer has unsaved changes.
   - `set-buffer-dirty!(boolean)` — mark buffer as dirty/clean.
+
+- **Windows**
+  - `split-vertical!()` / `split-horizontal!()` — create a two-pane layout showing the current file.
+  - `next-window!()` / `previous-window!()` — cycle the active pane.
+  - `close-window!()` — close the focused pane when split and keep open files loaded. Returns `#t` if a pane closed.
 
 - **Templates**
   - `clone-template!()` — invoke the template cloning prompt.
