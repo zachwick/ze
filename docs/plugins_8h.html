@@ -119,11 +119,13 @@ This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
 <div class="center"><img src="plugins_8h__dep__incl.png" border="0" usemap="#ainclude_2plugins_8hdep" loading="lazy" alt=""/></div>
 <map name="ainclude_2plugins_8hdep" id="ainclude_2plugins_8hdep">
-<area shape="rect" title="Guile/Scheme plugin API and keybinding integration." alt="" coords="40,5,171,33"/>
+<area shape="rect" title="Guile/Scheme plugin API and keybinding integration." alt="" coords="96,5,227,33"/>
 <area shape="rect" href="input_8c.html" title="Prompt loop, cursor motion, and default keymap (including split/focus keys)." alt="" coords="5,81,94,109"/>
-<area shape="poly" title=" " alt="" coords="89,45,61,82,57,79,84,46"/>
+<area shape="poly" title=" " alt="" coords="132,42,71,83,68,78,126,41"/>
 <area shape="rect" href="main_8c.html" title="Program entry point, Guile registration, and initEditor()." alt="" coords="117,81,206,109"/>
-<area shape="poly" title=" " alt="" coords="126,43,154,81,149,80,123,48"/>
+<area shape="poly" title=" " alt="" coords="163,47,164,82,159,79,160,51"/>
+<area shape="rect" href="state_8c.html" title="Implementation of multi&#45;buffer and split&#45;window layout." alt="" coords="229,81,318,109"/>
+<area shape="poly" title=" " alt="" coords="195,39,256,80,251,81,193,44"/>
 </map>
 </div>
 </div>
@@ -136,7 +138,9 @@ Functions</h2></td></tr>
 <tr class="memitem:gaf84c4738a759dd611ef07a641b257484" id="r_gaf84c4738a759dd611ef07a641b257484"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__plugins.html#gaf84c4738a759dd611ef07a641b257484">freeKeyBindings</a> (void)</td></tr>
 <tr class="memdesc:gaf84c4738a759dd611ef07a641b257484"><td class="mdescLeft">&#160;</td><td class="mdescRight">Free stored key-spec strings allocated by bind-key.  <br /></td></tr>
 <tr class="memitem:ga0c41183a4c941f3e63462920444c932d" id="r_ga0c41183a4c941f3e63462920444c932d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__plugins.html#ga0c41183a4c941f3e63462920444c932d">loadPlugins</a> (void)</td></tr>
-<tr class="memdesc:ga0c41183a4c941f3e63462920444c932d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load Scheme plugins from "$HOME/.ze/plugins" (all .scm files).  <br /></td></tr>
+<tr class="memdesc:ga0c41183a4c941f3e63462920444c932d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load top-level Scheme plugins, then discover syntax plugins without loading them.  <br /></td></tr>
+<tr class="memitem:ga0eb73339addef7f3a927cff66bebcfce" id="r_ga0eb73339addef7f3a927cff66bebcfce"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__plugins.html#ga0eb73339addef7f3a927cff66bebcfce">pluginsFreeSyntaxIndex</a> (void)</td></tr>
+<tr class="memitem:ga14b402339e2cb4341a2fdcd99aa960a2" id="r_ga14b402339e2cb4341a2fdcd99aa960a2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__plugins.html#ga14b402339e2cb4341a2fdcd99aa960a2">pluginsEnsureSyntaxForFilename</a> (const char *filename)</td></tr>
 <tr class="memitem:gae57a724800e6a1a17db4da6ddd2e4722" id="r_gae57a724800e6a1a17db4da6ddd2e4722"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__plugins.html#gae57a724800e6a1a17db4da6ddd2e4722">scmBindKey</a> (SCM keySpec, SCM proc)</td></tr>
 <tr class="memdesc:gae57a724800e6a1a17db4da6ddd2e4722"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bind a key specification to a Scheme procedure.  <br /></td></tr>
 <tr class="memitem:gaf8a22c5f040f52588b876ddefd6ddd1a" id="r_gaf8a22c5f040f52588b876ddefd6ddd1a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__plugins.html#gaf8a22c5f040f52588b876ddefd6ddd1a">pluginsHandleKey</a> (unsigned char code)</td></tr>
@@ -191,6 +195,12 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga70626d22f31d26519307f660719bc119"><td class="mdescLeft">&#160;</td><td class="mdescRight">Select syntax based on a filename, without opening the file.  <br /></td></tr>
 <tr class="memitem:gaa8b6e25318fa2cf14ea511928bc100c0" id="r_gaa8b6e25318fa2cf14ea511928bc100c0"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__plugins.html#gaa8b6e25318fa2cf14ea511928bc100c0">scmGetFiletype</a> (void)</td></tr>
 <tr class="memdesc:gaa8b6e25318fa2cf14ea511928bc100c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the current filetype name from syntax highlighting.  <br /></td></tr>
+<tr class="memitem:ga1bf0ed4c768e52178a4d2bd3041ae483" id="r_ga1bf0ed4c768e52178a4d2bd3041ae483"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__plugins.html#ga1bf0ed4c768e52178a4d2bd3041ae483">scmRegisterSyntax</a> (SCM spec)</td></tr>
+<tr class="memdesc:ga1bf0ed4c768e52178a4d2bd3041ae483"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register or replace a language highlighting definition.  <br /></td></tr>
+<tr class="memitem:ga8554c7e3414e7539ac292841e8d6b3f5" id="r_ga8554c7e3414e7539ac292841e8d6b3f5"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__plugins.html#ga8554c7e3414e7539ac292841e8d6b3f5">scmSyntaxPluginMatches</a> (SCM match_list)</td></tr>
+<tr class="memdesc:ga8554c7e3414e7539ac292841e8d6b3f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Record filename match patterns while discovering a syntax plugin.  <br /></td></tr>
+<tr class="memitem:gaae365928a2218ded6c5ddd3d8d34a494" id="r_gaae365928a2218ded6c5ddd3d8d34a494"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__plugins.html#gaae365928a2218ded6c5ddd3d8d34a494">scmListSyntax</a> (void)</td></tr>
+<tr class="memdesc:gaae365928a2218ded6c5ddd3d8d34a494"><td class="mdescLeft">&#160;</td><td class="mdescRight">List registered syntax filetype names.  <br /></td></tr>
 <tr class="memitem:gaa501599374f6c5187e4770a4b760c4ed" id="r_gaa501599374f6c5187e4770a4b760c4ed"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__plugins.html#gaa501599374f6c5187e4770a4b760c4ed">scmUnbindKey</a> (SCM keySpec)</td></tr>
 <tr class="memdesc:gaa501599374f6c5187e4770a4b760c4ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove a key binding.  <br /></td></tr>
 <tr class="memitem:ga0607204678802489858c34b3e4862c46" id="r_ga0607204678802489858c34b3e4862c46"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__plugins.html#ga0607204678802489858c34b3e4862c46">scmListBindings</a> (void)</td></tr>

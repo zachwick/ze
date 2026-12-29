@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['idx_0',['idx',['../structerow.html#a33daa46412c006cdca26507154f82532',1,'erow']]]
+  ['keywords_0',['keywords',['../structeditorSyntax.html#a3025e72360e66a3984b077592294a4ae',1,'editorSyntax']]]
 ];

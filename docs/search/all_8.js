@@ -12,10 +12,8 @@ var searchData=
   ['hl_5fnumber_9',['HL_NUMBER',['../group__core.html#ggab5583f4e615b0b91c806512b59423a7fa7601c8b381ac249ffa52351976d96554',1,'ze.h']]],
   ['hl_5fopen_5fcomment_10',['hl_open_comment',['../structerow.html#a7b922b08b9155f6d477d0146fecc48c8',1,'erow']]],
   ['hl_5fstring_11',['HL_STRING',['../group__core.html#ggab5583f4e615b0b91c806512b59423a7fa5056fda00bfe4af644df9735486ff41b',1,'ze.h']]],
-  ['hldb_12',['HLDB',['../syntax_8c.html#a0c876f47e5edee69a4f936864cc96830',1,'syntax.c']]],
-  ['hldb_5fentries_13',['HLDB_ENTRIES',['../syntax_8c.html#ac72d068a4180c7a8e9ea0feebc0013ef',1,'syntax.c']]],
-  ['home_5fkey_14',['HOME_KEY',['../group__core.html#ggafc98e1836253d54640dce00e325aa284adbfee56bbc71c97e2ed80ba44706581b',1,'ze.h']]],
-  ['hooks_15',['Hooks',['../index.html#autotoc_md9',1,'Guile Hooks'],['../group__hooks.html',1,'Hooks']]],
-  ['hooks_2ec_16',['hooks.c',['../hooks_8c.html',1,'']]],
-  ['hooks_2eh_17',['hooks.h',['../hooks_8h.html',1,'']]]
+  ['home_5fkey_12',['HOME_KEY',['../group__core.html#ggafc98e1836253d54640dce00e325aa284adbfee56bbc71c97e2ed80ba44706581b',1,'ze.h']]],
+  ['hooks_13',['Hooks',['../index.html#autotoc_md10',1,'Guile Hooks'],['../group__hooks.html',1,'Hooks']]],
+  ['hooks_2ec_14',['hooks.c',['../hooks_8c.html',1,'']]],
+  ['hooks_2eh_15',['hooks.h',['../hooks_8h.html',1,'']]]
 ];

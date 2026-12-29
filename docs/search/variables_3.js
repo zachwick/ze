@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['dirty_0',['dirty',['../structeditorBuffer.html#a7c87ccbc53d5ff2556f1f0f3030752e1',1,'editorBuffer']]]
+  ['e_0',['E',['../group__core.html#ga2102c449d589a72385cc03ed8906854f',1,'E:&#160;state.c'],['../group__core.html#ga2102c449d589a72385cc03ed8906854f',1,'E:&#160;state.c'],['../group__core.html#ga2102c449d589a72385cc03ed8906854f',1,'E:&#160;state.c'],['../group__core.html#ga2102c449d589a72385cc03ed8906854f',1,'E:&#160;state.c'],['../group__core.html#ga2102c449d589a72385cc03ed8906854f',1,'E:&#160;state.c'],['../group__core.html#ga2102c449d589a72385cc03ed8906854f',1,'E:&#160;state.c'],['../group__core.html#ga2102c449d589a72385cc03ed8906854f',1,'E:&#160;state.c']]]
 ];

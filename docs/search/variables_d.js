@@ -1,7 +1,10 @@
 var searchData=
 [
-  ['php_5fhl_5fextensions_0',['PHP_HL_extensions',['../syntax_8c.html#a6a355a95a2e73f483b5e26fab5c1ddcc',1,'syntax.c']]],
-  ['php_5fhl_5fkeywords_1',['PHP_HL_keywords',['../syntax_8c.html#a3adcf3adfd9921c086c79e59001be67b',1,'syntax.c']]],
-  ['python_5fhl_5fextensions_2',['Python_HL_extensions',['../syntax_8c.html#a78ad7379c384a79c089f3deec91d8c83',1,'syntax.c']]],
-  ['python_5fhl_5fkeywords_3',['Python_HL_keywords',['../syntax_8c.html#a9137414f7d8f9e28fcfc78a1691d66ce',1,'syntax.c']]]
+  ['readme_5ftemplate_0',['readme_template',['../group__templates.html#ga979bee5cd42f1961ef57cc551a09d888',1,'readme_template:&#160;main.c'],['../group__templates.html#ga979bee5cd42f1961ef57cc551a09d888',1,'readme_template:&#160;main.c']]],
+  ['render_1',['render',['../structerow.html#a10ba86f063a54e241396b24e5c582599',1,'erow']]],
+  ['row_2',['row',['../structeditorBuffer.html#a73b8706d19da629fb81142cc184fa8ed',1,'editorBuffer']]],
+  ['row0_3',['row0',['../structeditorWindow.html#a3446c3d44a1981cae16dd78df14b2cce',1,'editorWindow']]],
+  ['rowoff_4',['rowoff',['../structeditorBuffer.html#a75e6fea138124cf5695cd9618827d39b',1,'editorBuffer']]],
+  ['rsize_5',['rsize',['../structerow.html#ad0766333428570805c6ac3a4b756b237',1,'erow']]],
+  ['rx_6',['rx',['../structeditorBuffer.html#ac90d75b1277b6faf490dedb0b9b170f9',1,'editorBuffer']]]
 ];

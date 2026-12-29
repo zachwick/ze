@@ -1,5 +1,7 @@
 var searchData=
 [
-  ['advanced_20usage_0',['Advanced Usage',['../index.html#autotoc_md6',1,'']]],
-  ['api_20bindings_1',['Scheme API (bindings)',['../index.html#autotoc_md10',1,'']]]
+  ['a_20new_20language_0',['Adding support for a new language',['../index.html#autotoc_md9',1,'']]],
+  ['adding_20support_20for_20a_20new_20language_1',['Adding support for a new language',['../index.html#autotoc_md9',1,'']]],
+  ['advanced_20usage_2',['Advanced Usage',['../index.html#autotoc_md6',1,'']]],
+  ['api_20bindings_3',['Scheme API (bindings)',['../index.html#autotoc_md11',1,'']]]
 ];

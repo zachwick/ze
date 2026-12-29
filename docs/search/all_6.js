@@ -8,5 +8,6 @@ var searchData=
   ['filetype_5',['filetype',['../structeditorSyntax.html#aa366ea9245f7e37cd46841675fc07148',1,'editorSyntax']]],
   ['flags_6',['flags',['../structeditorSyntax.html#a5d142538e281dfad9bb76ca83d60f971',1,'editorSyntax']]],
   ['focus_7',['focus',['../structeditorConfig.html#a6ab01326c9fb7be284ad01a3a3e486ef',1,'editorConfig']]],
-  ['freekeybindings_8',['freeKeyBindings',['../group__plugins.html#gaf84c4738a759dd611ef07a641b257484',1,'plugins.c']]]
+  ['for_20a_20new_20language_8',['Adding support for a new language',['../index.html#autotoc_md9',1,'']]],
+  ['freekeybindings_9',['freeKeyBindings',['../group__plugins.html#gaf84c4738a759dd611ef07a641b257484',1,'plugins.c']]]
 ];

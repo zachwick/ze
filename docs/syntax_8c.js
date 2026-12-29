@@ -1,25 +1,13 @@
 var syntax_8c =
 [
-    [ "HLDB_ENTRIES", "syntax_8c.html#ac72d068a4180c7a8e9ea0feebc0013ef", null ],
     [ "editorSelectSyntaxHighlight", "group__syntax.html#ga1113f93b5d8358ff0de418a21e38d3d1", null ],
+    [ "editorSyntaxCount", "group__syntax.html#gad63dd9c7851cbb512a21847d66c51c6f", null ],
+    [ "editorSyntaxFilenameMatches", "group__syntax.html#ga905b1ebf784ec931f1fca7d42d06dd9c", null ],
+    [ "editorSyntaxFiletype", "group__syntax.html#ga7c03c11efa18dbe54d09329d54f87484", null ],
+    [ "editorSyntaxRegister", "group__syntax.html#ga80efaa73af8dd483d0029214f413d956", null ],
+    [ "editorSyntaxRehighlightAll", "group__syntax.html#ga1443d92d5ad6d749051dd11b5262e42c", null ],
+    [ "editorSyntaxShutdown", "group__syntax.html#ga6ce9a7b3b253a88dbca03534aba4077c", null ],
     [ "editorSyntaxToColor", "group__syntax.html#ga61d99d26ac6d1ad082b2dc34498fcb9d", null ],
     [ "editorUpdateSyntax", "group__syntax.html#ga031f26b56827e6f9e0c1ba4159753f62", null ],
-    [ "is_separator", "group__syntax.html#gafd2ade8d4e20fc9e78850fa3ccd61ef3", null ],
-    [ "APL_HL_extensions", "syntax_8c.html#af2d0bc6c7790b69c8f00ab3707ca21e6", null ],
-    [ "APL_HL_keywords", "syntax_8c.html#aa56fb0d2918a42cdfebcd79188d6f06d", null ],
-    [ "C_HL_extensions", "syntax_8c.html#a65182c667beb7c85c859d7661b246ac5", null ],
-    [ "C_HL_keywords", "syntax_8c.html#a4925d040b30cb6504c806d02ee1d96b5", null ],
-    [ "HLDB", "syntax_8c.html#a0c876f47e5edee69a4f936864cc96830", null ],
-    [ "PHP_HL_extensions", "syntax_8c.html#a6a355a95a2e73f483b5e26fab5c1ddcc", null ],
-    [ "PHP_HL_keywords", "syntax_8c.html#a3adcf3adfd9921c086c79e59001be67b", null ],
-    [ "Python_HL_extensions", "syntax_8c.html#a78ad7379c384a79c089f3deec91d8c83", null ],
-    [ "Python_HL_keywords", "syntax_8c.html#a9137414f7d8f9e28fcfc78a1691d66ce", null ],
-    [ "Ruby_HL_extensions", "syntax_8c.html#a0e771aa130eba5656da040640d9f7cd0", null ],
-    [ "Ruby_HL_keywords", "syntax_8c.html#a0d92fd861269f88790738548c1416cda", null ],
-    [ "Rust_HL_extensions", "syntax_8c.html#a8ed390fee468d7a30b3ff083ebb5540e", null ],
-    [ "Rust_HL_keywords", "syntax_8c.html#aa73ad5577b36569f82a4040538a9461c", null ],
-    [ "Swift_HL_extensions", "syntax_8c.html#a19feb009fd7a72dcba5284915cc7f4c5", null ],
-    [ "Swift_HL_keywords", "syntax_8c.html#a19743193b3ef43de169db9d9ea1c5609", null ],
-    [ "TypeScript_HL_extensions", "syntax_8c.html#a1dd696fc9a833d855c4a6ac56bf6e66a", null ],
-    [ "TypeScript_HL_keywords", "syntax_8c.html#a4827a021fe8035e165c81ceacda9e0cc", null ]
+    [ "is_separator", "group__syntax.html#gafd2ade8d4e20fc9e78850fa3ccd61ef3", null ]
 ];

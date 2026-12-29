@@ -12,9 +12,5 @@ var searchData=
   ['rowoff_9',['rowoff',['../structeditorBuffer.html#a75e6fea138124cf5695cd9618827d39b',1,'editorBuffer']]],
   ['rows_10',['Rows',['../group__row.html',1,'']]],
   ['rsize_11',['rsize',['../structerow.html#ad0766333428570805c6ac3a4b756b237',1,'erow']]],
-  ['ruby_5fhl_5fextensions_12',['Ruby_HL_extensions',['../syntax_8c.html#a0e771aa130eba5656da040640d9f7cd0',1,'syntax.c']]],
-  ['ruby_5fhl_5fkeywords_13',['Ruby_HL_keywords',['../syntax_8c.html#a0d92fd861269f88790738548c1416cda',1,'syntax.c']]],
-  ['rust_5fhl_5fextensions_14',['Rust_HL_extensions',['../syntax_8c.html#a8ed390fee468d7a30b3ff083ebb5540e',1,'syntax.c']]],
-  ['rust_5fhl_5fkeywords_15',['Rust_HL_keywords',['../syntax_8c.html#aa73ad5577b36569f82a4040538a9461c',1,'syntax.c']]],
-  ['rx_16',['rx',['../structeditorBuffer.html#ac90d75b1277b6faf490dedb0b9b170f9',1,'editorBuffer']]]
+  ['rx_12',['rx',['../structeditorBuffer.html#ac90d75b1277b6faf490dedb0b9b170f9',1,'editorBuffer']]]
 ];

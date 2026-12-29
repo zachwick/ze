@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['scheme_20api_20bindings_0',['Scheme API (bindings)',['../index.html#autotoc_md10',1,'']]],
-  ['system_1',['Plugin System',['../index.html#autotoc_md7',1,'']]]
+  ['new_20language_0',['Adding support for a new language',['../index.html#autotoc_md9',1,'']]]
 ];

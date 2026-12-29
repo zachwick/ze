@@ -5,5 +5,6 @@ var annotated_dup =
     [ "editorConfig", "structeditorConfig.html", "structeditorConfig" ],
     [ "editorSyntax", "structeditorSyntax.html", "structeditorSyntax" ],
     [ "editorWindow", "structeditorWindow.html", "structeditorWindow" ],
-    [ "erow", "structerow.html", "structerow" ]
+    [ "erow", "structerow.html", "structerow" ],
+    [ "syntax_plugin_entry", "structsyntax__plugin__entry.html", "structsyntax__plugin__entry" ]
 ];

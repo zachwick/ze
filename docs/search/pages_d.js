@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['templates_0',['Templates',['../index.html#autotoc_md11',1,'']]],
-  ['the_20cursor_1',['Moving the cursor',['../index.html#autotoc_md5',1,'']]]
+  ['plugin_20system_0',['Plugin System',['../index.html#autotoc_md7',1,'']]],
+  ['plugins_1',['Example Plugins',['../index.html#autotoc_md8',1,'']]]
 ];

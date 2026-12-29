@@ -1,7 +1,8 @@
 var searchData=
 [
-  ['b_0',['b',['../structabuf.html#a690e249d33c22d13e122d06d3466378b',1,'abuf']]],
-  ['buffer_5fcount_1',['buffer_count',['../structeditorConfig.html#a19687f9b84d2dc005f3e2ab719c62b09',1,'editorConfig']]],
-  ['buffer_5fidx_2',['buffer_idx',['../structeditorWindow.html#ac801335cfe83c7fffc4c9fd41fceca49',1,'editorWindow']]],
-  ['buffers_3',['buffers',['../structeditorConfig.html#aaa2bbd73b7be788facff825e397b939b',1,'editorConfig']]]
+  ['chars_0',['chars',['../structerow.html#a5d720c55acd069c48c8e60b5eae7707c',1,'erow']]],
+  ['col0_1',['col0',['../structeditorWindow.html#aebabc852eeb6ded0d51fadd66f835f9c',1,'editorWindow']]],
+  ['coloff_2',['coloff',['../structeditorBuffer.html#a77f3a2a09f85949a3f83c40de29c7a59',1,'editorBuffer']]],
+  ['cx_3',['cx',['../structeditorBuffer.html#a752becdf71c8db3361ed10cd9a6c1693',1,'editorBuffer']]],
+  ['cy_4',['cy',['../structeditorBuffer.html#a5dad948fd9f6c5d48cf80dfa3f4d3c20',1,'editorBuffer']]]
 ];

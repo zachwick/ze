@@ -35,12 +35,13 @@ var NAVTREE =
     [ "Advanced Usage", "index.html#autotoc_md6", [
       [ "Plugin System", "index.html#autotoc_md7", [
         [ "Example Plugins", "index.html#autotoc_md8", null ],
-        [ "Guile Hooks", "index.html#autotoc_md9", null ],
-        [ "Scheme API (bindings)", "index.html#autotoc_md10", null ]
+        [ "Adding support for a new language", "index.html#autotoc_md9", null ],
+        [ "Guile Hooks", "index.html#autotoc_md10", null ],
+        [ "Scheme API (bindings)", "index.html#autotoc_md11", null ]
       ] ],
-      [ "Templates", "index.html#autotoc_md11", null ]
+      [ "Templates", "index.html#autotoc_md12", null ]
     ] ],
-    [ "License", "index.html#autotoc_md12", null ],
+    [ "License", "index.html#autotoc_md13", null ],
     [ "Topics", "topics.html", "topics" ],
     [ "Classes", "annotated.html", [
       [ "Class List", "annotated.html", "annotated_dup" ],
@@ -68,7 +69,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"structeditorConfig.html#aabeaa9e75568df31d63cf02184c254aa"
+"structeditorBuffer.html#a7c87ccbc53d5ff2556f1f0f3030752e1"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

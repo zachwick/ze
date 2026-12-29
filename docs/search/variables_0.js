@@ -1,5 +1,7 @@
 var searchData=
 [
-  ['apl_5fhl_5fextensions_0',['APL_HL_extensions',['../syntax_8c.html#af2d0bc6c7790b69c8f00ab3707ca21e6',1,'syntax.c']]],
-  ['apl_5fhl_5fkeywords_1',['APL_HL_keywords',['../syntax_8c.html#aa56fb0d2918a42cdfebcd79188d6f06d',1,'syntax.c']]]
+  ['b_0',['b',['../structabuf.html#a690e249d33c22d13e122d06d3466378b',1,'abuf']]],
+  ['buffer_5fcount_1',['buffer_count',['../structeditorConfig.html#a19687f9b84d2dc005f3e2ab719c62b09',1,'editorConfig']]],
+  ['buffer_5fidx_2',['buffer_idx',['../structeditorWindow.html#ac801335cfe83c7fffc4c9fd41fceca49',1,'editorWindow']]],
+  ['buffers_3',['buffers',['../structeditorConfig.html#aaa2bbd73b7be788facff825e397b939b',1,'editorConfig']]]
 ];

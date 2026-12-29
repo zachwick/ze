@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['moving_20the_20cursor_0',['Moving the cursor',['../index.html#autotoc_md5',1,'']]]
+  ['language_0',['Adding support for a new language',['../index.html#autotoc_md9',1,'']]],
+  ['license_1',['License',['../index.html#autotoc_md13',1,'']]]
 ];

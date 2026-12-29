@@ -113,7 +113,9 @@ Functions</h2></td></tr>
 <tr class="memitem:gaf84c4738a759dd611ef07a641b257484" id="r_gaf84c4738a759dd611ef07a641b257484"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaf84c4738a759dd611ef07a641b257484">freeKeyBindings</a> (void)</td></tr>
 <tr class="memdesc:gaf84c4738a759dd611ef07a641b257484"><td class="mdescLeft">&#160;</td><td class="mdescRight">Free stored key-spec strings allocated by bind-key.  <br /></td></tr>
 <tr class="memitem:ga0c41183a4c941f3e63462920444c932d" id="r_ga0c41183a4c941f3e63462920444c932d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga0c41183a4c941f3e63462920444c932d">loadPlugins</a> (void)</td></tr>
-<tr class="memdesc:ga0c41183a4c941f3e63462920444c932d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load Scheme plugins from "$HOME/.ze/plugins" (all .scm files).  <br /></td></tr>
+<tr class="memdesc:ga0c41183a4c941f3e63462920444c932d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load top-level Scheme plugins, then discover syntax plugins without loading them.  <br /></td></tr>
+<tr class="memitem:ga0eb73339addef7f3a927cff66bebcfce" id="r_ga0eb73339addef7f3a927cff66bebcfce"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga0eb73339addef7f3a927cff66bebcfce">pluginsFreeSyntaxIndex</a> (void)</td></tr>
+<tr class="memitem:ga14b402339e2cb4341a2fdcd99aa960a2" id="r_ga14b402339e2cb4341a2fdcd99aa960a2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga14b402339e2cb4341a2fdcd99aa960a2">pluginsEnsureSyntaxForFilename</a> (const char *filename)</td></tr>
 <tr class="memitem:gae57a724800e6a1a17db4da6ddd2e4722" id="r_gae57a724800e6a1a17db4da6ddd2e4722"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gae57a724800e6a1a17db4da6ddd2e4722">scmBindKey</a> (SCM keySpec, SCM proc)</td></tr>
 <tr class="memdesc:gae57a724800e6a1a17db4da6ddd2e4722"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bind a key specification to a Scheme procedure.  <br /></td></tr>
 <tr class="memitem:gaf8a22c5f040f52588b876ddefd6ddd1a" id="r_gaf8a22c5f040f52588b876ddefd6ddd1a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaf8a22c5f040f52588b876ddefd6ddd1a">pluginsHandleKey</a> (unsigned char code)</td></tr>
@@ -168,6 +170,12 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga70626d22f31d26519307f660719bc119"><td class="mdescLeft">&#160;</td><td class="mdescRight">Select syntax based on a filename, without opening the file.  <br /></td></tr>
 <tr class="memitem:gaa8b6e25318fa2cf14ea511928bc100c0" id="r_gaa8b6e25318fa2cf14ea511928bc100c0"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaa8b6e25318fa2cf14ea511928bc100c0">scmGetFiletype</a> (void)</td></tr>
 <tr class="memdesc:gaa8b6e25318fa2cf14ea511928bc100c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the current filetype name from syntax highlighting.  <br /></td></tr>
+<tr class="memitem:ga1bf0ed4c768e52178a4d2bd3041ae483" id="r_ga1bf0ed4c768e52178a4d2bd3041ae483"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1bf0ed4c768e52178a4d2bd3041ae483">scmRegisterSyntax</a> (SCM spec)</td></tr>
+<tr class="memdesc:ga1bf0ed4c768e52178a4d2bd3041ae483"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register or replace a language highlighting definition.  <br /></td></tr>
+<tr class="memitem:ga8554c7e3414e7539ac292841e8d6b3f5" id="r_ga8554c7e3414e7539ac292841e8d6b3f5"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga8554c7e3414e7539ac292841e8d6b3f5">scmSyntaxPluginMatches</a> (SCM match_list)</td></tr>
+<tr class="memdesc:ga8554c7e3414e7539ac292841e8d6b3f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Record filename match patterns while discovering a syntax plugin.  <br /></td></tr>
+<tr class="memitem:gaae365928a2218ded6c5ddd3d8d34a494" id="r_gaae365928a2218ded6c5ddd3d8d34a494"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaae365928a2218ded6c5ddd3d8d34a494">scmListSyntax</a> (void)</td></tr>
+<tr class="memdesc:gaae365928a2218ded6c5ddd3d8d34a494"><td class="mdescLeft">&#160;</td><td class="mdescRight">List registered syntax filetype names.  <br /></td></tr>
 <tr class="memitem:gaa501599374f6c5187e4770a4b760c4ed" id="r_gaa501599374f6c5187e4770a4b760c4ed"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaa501599374f6c5187e4770a4b760c4ed">scmUnbindKey</a> (SCM keySpec)</td></tr>
 <tr class="memdesc:gaa501599374f6c5187e4770a4b760c4ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove a key binding.  <br /></td></tr>
 <tr class="memitem:ga0607204678802489858c34b3e4862c46" id="r_ga0607204678802489858c34b3e4862c46"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga0607204678802489858c34b3e4862c46">scmListBindings</a> (void)</td></tr>
@@ -265,7 +273,41 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Load Scheme plugins from "$HOME/.ze/plugins" (all .scm files). </p>
+<p>Load top-level Scheme plugins, then discover syntax plugins without loading them. </p>
+
+</div>
+</div>
+<a id="ga14b402339e2cb4341a2fdcd99aa960a2" name="ga14b402339e2cb4341a2fdcd99aa960a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga14b402339e2cb4341a2fdcd99aa960a2">&#9670;&#160;</a></span>pluginsEnsureSyntaxForFilename()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void pluginsEnsureSyntaxForFilename </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>filename</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ga0eb73339addef7f3a927cff66bebcfce" name="ga0eb73339addef7f3a927cff66bebcfce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0eb73339addef7f3a927cff66bebcfce">&#9670;&#160;</a></span>pluginsFreeSyntaxIndex()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void pluginsFreeSyntaxIndex </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -752,6 +794,27 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="gaae365928a2218ded6c5ddd3d8d34a494" name="gaae365928a2218ded6c5ddd3d8d34a494"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaae365928a2218ded6c5ddd3d8d34a494">&#9670;&#160;</a></span>scmListSyntax()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SCM scmListSyntax </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>List registered syntax filetype names. </p>
+<dl class="section note"><dt>Note</dt><dd>Scheme procedure: list-syntax </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Scheme list of filetype strings. </dd></dl>
+
+</div>
+</div>
 <a id="gadf73418325c779010cb9f90f6ed8b8ea" name="gadf73418325c779010cb9f90f6ed8b8ea"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gadf73418325c779010cb9f90f6ed8b8ea">&#9670;&#160;</a></span>scmMoveCursor()</h2>
 
@@ -893,6 +956,33 @@ Functions</h2></td></tr>
 <p>Force a screen refresh. </p>
 <dl class="section note"><dt>Note</dt><dd>Scheme procedure: refresh-screen! </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd><code>SCM_BOOL_T</code>. </dd></dl>
+
+</div>
+</div>
+<a id="ga1bf0ed4c768e52178a4d2bd3041ae483" name="ga1bf0ed4c768e52178a4d2bd3041ae483"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1bf0ed4c768e52178a4d2bd3041ae483">&#9670;&#160;</a></span>scmRegisterSyntax()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SCM scmRegisterSyntax </td>
+          <td>(</td>
+          <td class="paramtype">SCM</td>          <td class="paramname"><span class="paramname"><em>spec</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Register or replace a language highlighting definition. </p>
+<dl class="section note"><dt>Note</dt><dd>Scheme procedure: register-syntax! spec </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">spec</td><td>Scheme alist with name, match, keywords, types, comments, and flags. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><code>SCM_BOOL_T</code> on success, <code>SCM_BOOL_F</code> on failure. </dd></dl>
 
 </div>
 </div>
@@ -1149,6 +1239,33 @@ Functions</h2></td></tr>
 <p>Split the content area vertically (side-by-side panes). </p>
 <dl class="section note"><dt>Note</dt><dd>Scheme procedure: split-vertical! </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd><code>SCM_BOOL_T</code>. </dd></dl>
+
+</div>
+</div>
+<a id="ga8554c7e3414e7539ac292841e8d6b3f5" name="ga8554c7e3414e7539ac292841e8d6b3f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8554c7e3414e7539ac292841e8d6b3f5">&#9670;&#160;</a></span>scmSyntaxPluginMatches()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SCM scmSyntaxPluginMatches </td>
+          <td>(</td>
+          <td class="paramtype">SCM</td>          <td class="paramname"><span class="paramname"><em>match_list</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Record filename match patterns while discovering a syntax plugin. </p>
+<dl class="section note"><dt>Note</dt><dd>Scheme procedure: syntax-plugin-matches match-list </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">match_list</td><td>Scheme list of filename patterns. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Unspecified value. </dd></dl>
 
 </div>
 </div>

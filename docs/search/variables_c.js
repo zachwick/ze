@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['orig_5ftermios_0',['orig_termios',['../structeditorConfig.html#a23fc1bfe10a36db422d39e1c64ad354e',1,'editorConfig']]]
+  ['path_0',['path',['../structsyntax__plugin__entry.html#a5e52e14eae9cb895839ef0a88212a610',1,'syntax_plugin_entry']]]
 ];

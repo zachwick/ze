@@ -46,8 +46,14 @@ var searchData=
   ['editorscroll_43',['editorScroll',['../group__render.html#gac4bae93e2e5ada20a06816b4162e37ca',1,'render.c']]],
   ['editorselectsyntaxhighlight_44',['editorSelectSyntaxHighlight',['../group__syntax.html#ga1113f93b5d8358ff0de418a21e38d3d1',1,'syntax.c']]],
   ['editorsetstatusmessage_45',['editorSetStatusMessage',['../group__status.html#ga507fc962f80d3c43c23718965348520e',1,'status.c']]],
-  ['editorsyntaxtocolor_46',['editorSyntaxToColor',['../group__syntax.html#ga61d99d26ac6d1ad082b2dc34498fcb9d',1,'syntax.c']]],
-  ['editorupdaterow_47',['editorUpdateRow',['../group__row.html#gab65abf582ff4ed9bc44496d803daa10c',1,'row.c']]],
-  ['editorupdatesyntax_48',['editorUpdateSyntax',['../group__syntax.html#ga031f26b56827e6f9e0c1ba4159753f62',1,'syntax.c']]],
-  ['enablerawmode_49',['enableRawMode',['../group__terminal.html#ga37aaa5d8dd5b525007a0645edf49638f',1,'terminal.c']]]
+  ['editorsyntaxcount_46',['editorSyntaxCount',['../group__syntax.html#gad63dd9c7851cbb512a21847d66c51c6f',1,'editorSyntaxCount(void):&#160;syntax.c'],['../group__syntax.html#gad63dd9c7851cbb512a21847d66c51c6f',1,'editorSyntaxCount(void):&#160;syntax.c']]],
+  ['editorsyntaxfilenamematches_47',['editorSyntaxFilenameMatches',['../group__syntax.html#ga905b1ebf784ec931f1fca7d42d06dd9c',1,'editorSyntaxFilenameMatches(const char *filename, char **filematch):&#160;syntax.c'],['../group__syntax.html#ga905b1ebf784ec931f1fca7d42d06dd9c',1,'editorSyntaxFilenameMatches(const char *filename, char **filematch):&#160;syntax.c']]],
+  ['editorsyntaxfiletype_48',['editorSyntaxFiletype',['../group__syntax.html#ga7c03c11efa18dbe54d09329d54f87484',1,'editorSyntaxFiletype(int index):&#160;syntax.c'],['../group__syntax.html#ga7c03c11efa18dbe54d09329d54f87484',1,'editorSyntaxFiletype(int index):&#160;syntax.c']]],
+  ['editorsyntaxregister_49',['editorSyntaxRegister',['../group__syntax.html#ga80efaa73af8dd483d0029214f413d956',1,'editorSyntaxRegister(char *filetype, char **filematch, char **keywords, char *line_comment, char *block_start, char *block_end, int flags):&#160;syntax.c'],['../group__syntax.html#ga80efaa73af8dd483d0029214f413d956',1,'editorSyntaxRegister(char *filetype, char **filematch, char **keywords, char *line_comment, char *block_start, char *block_end, int flags):&#160;syntax.c']]],
+  ['editorsyntaxrehighlightall_50',['editorSyntaxRehighlightAll',['../group__syntax.html#ga1443d92d5ad6d749051dd11b5262e42c',1,'editorSyntaxRehighlightAll(void):&#160;syntax.c'],['../group__syntax.html#ga1443d92d5ad6d749051dd11b5262e42c',1,'editorSyntaxRehighlightAll(void):&#160;syntax.c']]],
+  ['editorsyntaxshutdown_51',['editorSyntaxShutdown',['../group__syntax.html#ga6ce9a7b3b253a88dbca03534aba4077c',1,'editorSyntaxShutdown(void):&#160;syntax.c'],['../group__syntax.html#ga6ce9a7b3b253a88dbca03534aba4077c',1,'editorSyntaxShutdown(void):&#160;syntax.c']]],
+  ['editorsyntaxtocolor_52',['editorSyntaxToColor',['../group__syntax.html#ga61d99d26ac6d1ad082b2dc34498fcb9d',1,'syntax.c']]],
+  ['editorupdaterow_53',['editorUpdateRow',['../group__row.html#gab65abf582ff4ed9bc44496d803daa10c',1,'row.c']]],
+  ['editorupdatesyntax_54',['editorUpdateSyntax',['../group__syntax.html#ga031f26b56827e6f9e0c1ba4159753f62',1,'syntax.c']]],
+  ['enablerawmode_55',['enableRawMode',['../group__terminal.html#ga37aaa5d8dd5b525007a0645edf49638f',1,'terminal.c']]]
 ];

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['installation_0',['Installation',['../index.html#autotoc_md1',1,'']]]
+  ['hooks_0',['Guile Hooks',['../index.html#autotoc_md10',1,'']]]
 ];

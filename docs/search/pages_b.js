@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['plugin_20system_0',['Plugin System',['../index.html#autotoc_md7',1,'']]],
-  ['plugins_1',['Example Plugins',['../index.html#autotoc_md8',1,'']]]
+  ['moving_20the_20cursor_0',['Moving the cursor',['../index.html#autotoc_md5',1,'']]]
 ];

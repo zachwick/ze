@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['license_0',['License',['../index.html#autotoc_md12',1,'']]]
+  ['keybindings_0',['Default Keybindings',['../index.html#autotoc_md4',1,'']]]
 ];
