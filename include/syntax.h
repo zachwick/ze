@@ -16,7 +16,6 @@
 
 int is_separator(int c);
 void editorUpdateSyntax(struct editorBuffer *b, erow *row);
-int editorSyntaxToColor(int hl);
 void editorSelectSyntaxHighlight(struct editorBuffer *b);
 
 /**

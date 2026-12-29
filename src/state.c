@@ -10,6 +10,8 @@
 #include "row.h"
 #include "state.h"
 #include "syntax.h"
+#include "theme.h"
+#include "status.h"
 #include "plugins.h"
 
 /** Global editor configuration (buffers, windows, terminal). */
@@ -277,5 +279,7 @@ void editor_shutdown(void) {
   E.buffer_count = 0;
   E.nwindows = 0;
   editorSyntaxShutdown();
+  editorThemeShutdown();
+  editorStatusShutdown();
   pluginsFreeSyntaxIndex();
 }

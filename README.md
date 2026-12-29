@@ -11,6 +11,8 @@ See [the docs](https://zachwick.github.io/ze/) for more information.
 - **Simple and lightweight**: Minimal text editor with essential functionality
 - **Extensible**: Uses GNU Guile for scripting and customization
 - **Syntax highlighting**: C, Python, Ruby, PHP, Rust, APL, Swift, and TypeScript via lazy-loaded Guile plugins
+- **Color themes**: Highlight colors come from Scheme theme plugins; switch or replace them without changing C
+- **Status and help text**: The status bar, welcome line, and startup help are supplied by a Scheme plugin
 - **Hooks system**: Pre- and post- hooks for file operations
 - **Template system**: Clone templates registered by Scheme plugins
 - **Search functionality**: Forward search with navigation
@@ -137,7 +139,7 @@ The same actions are available from Scheme: `split-vertical!`, `split-horizontal
 
 #### Directory Mode
 
-Open a directory with `ze <directory>` or `Ctrl+o`. The listing is a read-only Directory Mode buffer. Directory names are blue and file names use the default color. Expanded directories show `v`; collapsed directories show `>`.
+Open a directory with `ze <directory>` or `Ctrl+o`. The listing is a read-only Directory Mode buffer. Directory names use the active theme's `directory` color and file names use the `normal` color. Expanded directories show `v`; collapsed directories show `>`.
 
 | Key | Action | Description |
 | --- | --- | --- |
@@ -156,9 +158,11 @@ ze supports Guile Scheme plugins that are automatically loaded at startup.
 
 - **Location**: Plugins are `.scm` files placed in `~/.ze/plugins`. All non-hidden `.scm` files in that directory are loaded at startup.
 - **Default keymap**: `~/.ze/plugins/keymap.scm` binds the shipped chords with `bind-key`. It loads before `~/.ze/zerc.scm` and the other plugins, so either of those can replace or remove a default with `bind-key` or `unbind-key`.
+- **Default status text**: `~/.ze/plugins/status.scm` sets the status formatter, welcome line, and startup help. It loads before `~/.ze/zerc.scm`, so user config can replace any of those strings.
+- **Theme plugins**: Color themes live in `~/.ze/plugins/themes/*.scm`. `default.scm` loads first so it is the initial theme. Later theme files, `zerc.scm`, and the REPL can register more themes or call `set-theme!`.
 - **Syntax plugins**: Language highlighting lives in `~/.ze/plugins/syntax/*.scm`. At startup ze only reads each file's `(syntax-plugin-matches ...)` form. The rest of the plugin, including keyword lists, loads the first time a matching file is opened.
 - **Template plugins**: Templates live in `~/.ze/plugins/templates/*.scm`. Each file calls `register-template!` with a name, a selector key, and either a file path or a Scheme generator.
-- **Examples**: `make install` creates `~/.ze/plugins` and copies the example plugins from the repo, including `plugins/syntax/`, `plugins/templates/`, `keymap.scm`, and `directory.scm`. Existing installs need those files copied in before highlighting, Directory Mode, the default keymap, and templates work.
+- **Examples**: `make install` creates `~/.ze/plugins` and copies the example plugins from the repo, including `plugins/syntax/`, `plugins/templates/`, `plugins/themes/`, `keymap.scm`, `status.scm`, and `directory.scm`. Existing installs need those files copied in before highlighting, Directory Mode, the default keymap, templates, themes, and status text work.
 - **API exposed to Scheme** (non-exhaustive):
   - `set-editor-status(string)` — set the status line message
   - `bind-key(key-spec, procedure)` — bind a key to a Scheme procedure
@@ -167,6 +171,13 @@ ze supports Guile Scheme plugins that are automatically loaded at startup.
   - `register-syntax!(spec)` — register or replace a language definition from an alist
   - `syntax-plugin-matches(patterns)` — declare filename patterns for a syntax plugin
   - `list-syntax()` — return registered filetype names
+  - `register-theme!(spec)` — register or replace a color theme from an alist
+  - `set-theme!(name)` — activate a registered theme
+  - `list-themes()` — return registered theme names
+  - `set-status-formatter!(procedure)` — set the procedure that returns status-bar text
+  - `set-welcome-message!(text)` — set the empty-buffer welcome line
+  - `set-help-message!(text)` — set the startup help message
+  - `ze-version()` — return the editor version string
   - `register-template!(spec)` — register or replace a template from an alist
   - `quit!`, `open-prompt!`, `find!`, `open-repl!` — quit, open a path, search, and open the Scheme prompt
   - `insert-timestamp!`, `delete-current-line!`, `delete-to-eol!` — timestamp and line editing commands
@@ -272,8 +283,8 @@ Example: add Go highlighting in `~/.ze/plugins/syntax/go.scm`:
 | ----- | ------- |
 | `name` | Filetype shown in the status bar |
 | `match` | Filename patterns used after the plugin loads |
-| `keywords` | Primary keywords, drawn in yellow |
-| `types` | Secondary keywords, drawn in green |
+| `keywords` | Primary keywords, drawn with the active theme's `keyword` color |
+| `types` | Secondary keywords, drawn with the active theme's `type` color |
 | `line-comment` | Start marker for a comment that runs to end of line |
 | `block-comment-start` | Start marker for a multi-line comment |
 | `block-comment-end` | End marker for a multi-line comment |
@@ -289,6 +300,73 @@ Match rules:
 Keyword matching is whole-token: a keyword is highlighted when it is bounded by whitespace, the end of the line, or punctuation such as `, . ( ) + - / * = ~ % < > [ ] ;`.
 
 To ship a language with ze, add the same file under `plugins/syntax/` in the repo and run `make install`. To replace an existing language, register the same `name` again from a later plugin or from the `Ctrl+x` REPL.
+
+### Color themes
+
+Highlight colors are no longer hard-coded. A theme plugin calls `register-theme!` with a name and a mapping from highlight classes to colors, the same way a syntax plugin registers keywords.
+
+```scheme
+(register-theme!
+ '((name . "default")
+   (colors . ((comment . cyan)
+              (multiline-comment . cyan)
+              (keyword . yellow)
+              (type . green)
+              (string . magenta)
+              (number . red)
+              (match . blue)
+              (directory . blue)))))
+```
+
+`register-theme!` fields:
+
+| Field | Meaning |
+| ----- | ------- |
+| `name` | Theme name used by `set-theme!` |
+| `colors` | Alist of highlight class to color |
+| `background` | Optional terminal background color |
+
+Classes: `normal`, `comment`, `multiline-comment`, `keyword`, `type`, `string`, `number`, `match`, and `directory`.
+
+Colors: `black` through `white`, their `bright-` variants, `default`, or an integer palette index from 0 to 255. Palette indexes 0–7 use the standard ANSI colors, 8–15 use the bright colors, and 16–255 use 256-color mode.
+
+Omitted classes use the default foreground. If `multiline-comment` is omitted, it inherits `comment`. An omitted `background` leaves the terminal's default background. An unknown class or invalid color rejects the whole spec and returns `#f`. Re-registering the same `name` replaces that theme. The first registered theme becomes active. The active background is painted across the editor surface and restored to the terminal default on quit.
+
+The shipped themes are `~/.ze/plugins/themes/default.scm`, `~/.ze/plugins/themes/bright.scm`, and `~/.ze/plugins/themes/zenburn.scm`. Switch themes from `~/.ze/zerc.scm` or the `Ctrl+x` REPL:
+
+```scheme
+(set-theme! "zenburn")
+```
+
+`list-themes` returns the registered names.
+
+### Status line and help text
+
+C still draws the inverted status bar, the centered welcome line, and the message bar. A Scheme plugin owns the wording.
+
+`status.scm` installs the default formatter, welcome line, and help string. Override any of them from `zerc.scm` or a later plugin.
+
+```scheme
+(set-status-formatter!
+ (lambda ()
+   (let ((name (or (get-filename) "[No Name]"))
+         (lines (buffer-line-count))
+         (line (+ 1 (cadr (get-cursor)))))
+     (cons (string-append (substring name 0 (min 20 (string-length name)))
+                          " - " (number->string lines) " lines "
+                          (if (buffer-dirty?) "(modified)" ""))
+           (string-append (or (get-filetype) "no ft") " | "
+                          (number->string line) "/" (number->string lines))))))
+
+(set-welcome-message! (string-append "ze -- version " (ze-version)))
+(set-help-message! "HELP: C-o open | C-w save | C-q quit")
+```
+
+The status formatter is a zero-argument procedure. It may return a pair `(left . right)` or a single string for the left side. It can read buffer state with `get-filename`, `buffer-line-count`, `buffer-dirty?`, `get-filetype`, and `get-cursor`. A missing, failing, or malformed formatter leaves the bar empty.
+
+`set-welcome-message!` and `set-help-message!` accept a string or a zero-argument procedure. A procedure is evaluated once when it is set. Pass `#f` to clear the formatter, welcome line, or help text. `ze-version` returns the version used by the default welcome line.
+
+Startup shows the help message after plugins load, unless a plugin has already set a status message.
 
 ### Guile Hooks
 
@@ -344,6 +422,8 @@ The main configuration file is `~/.ze/zerc.scm`. This file contains:
 
 - Custom Guile functions and hooks
 - Keymap overrides with `bind-key` and `unbind-key`
+- Theme selection with `set-theme!`, and extra themes with `register-theme!`
+- Status, welcome, and help overrides with `set-status-formatter!`, `set-welcome-message!`, and `set-help-message!`
 - Editor behavior customization
 
 ## Contributing

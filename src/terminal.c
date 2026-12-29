@@ -179,6 +179,7 @@ static char decode_csi_sequence(const char *seq) {
  * @param[in] s Message passed to perror(). Must be a NUL-terminated string.
  */
 void die(const char *s) {
+  write(STDOUT_FILENO, "\x1b[0m", 4);
   write(STDOUT_FILENO, "\x1b[2J", 4);
   write(STDOUT_FILENO, "\x1b[H", 3);
   perror(s);
@@ -195,6 +196,7 @@ void die(const char *s) {
  */
 void disableRawMode(void) {
   /* Restore the default key encoding before leaving raw mode. */
+  write(STDOUT_FILENO, "\x1b[0m", 4);
   write(STDOUT_FILENO, "\x1b[>4;0m", 7);
   write(STDOUT_FILENO, "\x1b[<u", 4);
   if (tcsetattr(STDIN_FILENO, TCSAFLUSH, &E.orig_termios) == -1) {

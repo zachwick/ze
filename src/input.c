@@ -146,6 +146,7 @@ void editorRequestQuit(void) {
     quit_times--;
     return;
   }
+  write(STDOUT_FILENO, "\x1b[0m", 4);
   write(STDOUT_FILENO, "\x1b[2J", 4);
   write(STDOUT_FILENO, "\x1b[H", 3);
   editor_quit();

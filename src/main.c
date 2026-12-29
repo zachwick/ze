@@ -93,6 +93,13 @@ static void registerSchemeApi(void) {
   scm_c_define_gsubr("register-syntax!", 1, 0, 0, (scm_t_subr)&scmRegisterSyntax);
   scm_c_define_gsubr("syntax-plugin-matches", 1, 0, 0, (scm_t_subr)&scmSyntaxPluginMatches);
   scm_c_define_gsubr("list-syntax", 0, 0, 0, (scm_t_subr)&scmListSyntax);
+  scm_c_define_gsubr("register-theme!", 1, 0, 0, (scm_t_subr)&scmRegisterTheme);
+  scm_c_define_gsubr("set-theme!", 1, 0, 0, (scm_t_subr)&scmSetTheme);
+  scm_c_define_gsubr("list-themes", 0, 0, 0, (scm_t_subr)&scmListThemes);
+  scm_c_define_gsubr("set-status-formatter!", 1, 0, 0, (scm_t_subr)&scmSetStatusFormatter);
+  scm_c_define_gsubr("set-welcome-message!", 1, 0, 0, (scm_t_subr)&scmSetWelcomeMessage);
+  scm_c_define_gsubr("set-help-message!", 1, 0, 0, (scm_t_subr)&scmSetHelpMessage);
+  scm_c_define_gsubr("ze-version", 0, 0, 0, (scm_t_subr)&scmZeVersion);
   scm_c_define_gsubr("unbind-key", 1, 0, 0, (scm_t_subr)&scmUnbindKey);
   scm_c_define_gsubr("list-bindings", 0, 0, 0, (scm_t_subr)&scmListBindings);
   scm_c_define_gsubr("buffer-dirty?", 0, 0, 0, (scm_t_subr)&scmBufferDirty);
@@ -126,16 +133,18 @@ static void registerSchemeApi(void) {
 int main(int argc, char *argv[]) {
   enableRawMode();
   initEditor();
-  editorSetStatusMessage("HELP: C-o open | C-w save | C-s search | C-| split V | C-_ split H | C-u/C-y next/prev pane | C-] next buffer | C-c close buffer | C-+ close pane | C-x guile | C-q quit");
   scm_init_guile();
   initKeyBindings();
   registerSchemeApi();
   loadKeymap();
+  loadStatusPlugin();
+  loadThemePlugins();
   scm_c_primitive_load("/Users/zach/.ze/zerc.scm");
   SCM init_func = scm_variable_ref(scm_c_lookup("ze_config"));
   scm_call_0(init_func);
   loadPlugins();
   loadTemplatePlugins();
+  editorShowStartupHelp();
   if (argc >= 2) {
     editorOpen(argv[1]);
   }
