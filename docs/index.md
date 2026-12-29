@@ -49,8 +49,8 @@ Use `ze` to start ze, or use `ze <filename>` to start ze and open `filename` all
 
 | chord | name | description |
 | -- | -- | -- |
-| CTRL-o | open path | Prompts the user for a path to open in ze. The current file stays open, and the selected window switches to the new file. If that path is already open, the window switches to the existing buffer. |
-| CTRL-w | write to file | Write/Save the current buffer to a file. If the buffer does not have a filepath associated with it, the user will be prompted for a save location.|
+| CTRL-o | open path | Prompts the user for a path to open in ze. The current file stays open, and the selected window switches to the new file. If that path is already open, the window switches to the existing buffer. A directory opens as a read-only listing. |
+| CTRL-w | write to file | Write/Save the current buffer to a file. If the buffer does not have a filepath associated with it, the user will be prompted for a save location. Directory listings cannot be saved. |
 | CTRL-t | clone a template | Prompts the user for a template to clone into the current buffer. |
 | CTRL-s | forward search | Prompt the user for a string to search forward in the document for. While searching, CTRL-n moves to the next match and CTRL-b moves to the previous match. ESC quits searching and returns the cursor to the original position prior to beginning searching. ENTER quits searching and leaves the cursor at the current match. |
 | CTRL-i | insert timestamp | Inserts the current timestamp at the cursor, using the format string "%Y-%m-%d %H:%M:%S" (which yields a timestamp such as "YYYY-MM-DD HH:MM:SS") |
@@ -62,8 +62,11 @@ Use `ze` to start ze, or use `ze <filename>` to start ze and open `filename` all
 | CTRL+_ | split horizontal | Two panes stacked |
 | CTRL-u | next window | Move focus to the next pane |
 | CTRL-y | previous window | Move focus to the previous pane |
-| CTRL-c | close window | When split, close the focused pane and keep every open file loaded |
+| CTRL-c | close buffer | Close the current file if it is saved, keep the window open, and show the previous buffer. Closing the last buffer leaves one empty unnamed buffer |
+| CTRL-+ | close window | When split, close the focused pane and keep every open file loaded |
 | CTRL-] | next buffer | Show the next open file in the selected window |
+| Enter | open directory entry | In a directory listing, open the selected file in a new buffer, expand or collapse a subdirectory, or replace the listing when the entry is `..` |
+| / | filter directory | In a directory listing, prompt for a filter string. Matching branches stay visible, and an empty filter restores the full listing |
 
 ### Moving the cursor
 
@@ -84,10 +87,11 @@ ze supports Guile Scheme plugins that are automatically loaded at startup.
 
 - **Location**: Place `.scm` files in `~/.ze/plugins`. All non-hidden `.scm` files in that directory are loaded when ze starts.
 - **Syntax plugins**: Language highlighting lives in `~/.ze/plugins/syntax/*.scm`. At startup ze only reads each file's `(syntax-plugin-matches ...)` form. Keyword lists and the rest of the plugin load the first time a matching file is opened.
-- **Examples**: `make install` will create `~/.ze/plugins` and copy the example plugins from this repo into it, including `plugins/syntax/`. Existing installs need those syntax files copied in before highlighting works.
+- **Examples**: `make install` will create `~/.ze/plugins` and copy the example plugins from this repo into it, including `plugins/syntax/` and `directory.scm`. Existing installs need those files copied in before highlighting and directory mode work.
 - **Key bindings**: Use `(bind-key key-spec procedure)` to bind keys from Scheme.
   - Key specs can be a single character (e.g., `"y"`) or a Control chord like `"C-y"` or `"C-]"`.
   - Plugin key bindings are checked before built-in handlers. If a plugin handles a key, ze skips the built-in action for that keypress.
+  - `(bind-directory-key! key-spec procedure)` binds a key that runs only while the focused buffer is a directory listing. Directory bindings are checked before global plugin bindings.
 - **Inline Scheme prompt (REPL)**: Press `CTRL-x` to open a one-line Scheme prompt (`scheme@(guile-user)>`) and evaluate expressions in the current editor environment.
 
 Minimal plugin example (`~/.ze/plugins/hello.scm`):
@@ -108,6 +112,7 @@ Minimal plugin example (`~/.ze/plugins/hello.scm`):
 - **go-to-line.scm** (`C-g`): Prompts for a line number and moves the cursor there, refreshing the screen.
 - **file-header.scm** (`C-,`): Inserts a simple 3-line header at the top with file name and detected type; moves cursor below header.
 - **save-and-format.scm** (hook): Implements `postSaveHook` to trim trailing whitespace after saving; if changes were made it re-saves and refreshes the screen, returning a summary string.
+- **directory.scm**: Makes directory listings interactive. Directory names are blue and file names use the default color. Enter opens a file, expands or collapses a subdirectory, and `/` filters the visible names. Existing installs need this file copied into `~/.ze/plugins`.
 
 You can remove or modify these by editing/deleting the corresponding files under `~/.ze/plugins`.
 
@@ -191,6 +196,7 @@ The following Scheme procedures are available to plugins. Return values are note
 - **Status and key bindings**
   - `set-editor-status(string)` — set the status line message.
   - `bind-key(key-spec, procedure)` — bind a key to a Scheme procedure (e.g., `"C-y"`, `"g"`).
+  - `bind-directory-key!(key-spec, procedure)` — bind a key that runs only while a directory listing is focused.
   - `unbind-key(key-spec)` — remove a key binding.
   - `list-bindings()` — returns a list of `(key . procedure)` pairs.
 
@@ -202,6 +208,7 @@ The following Scheme procedures are available to plugins. Return values are note
   - `insert-line!(index, string)` — insert a new line at `index`.
   - `append-line!(string)` — append a new line to the end of the buffer.
   - `delete-line!(index)` — delete the line at `index`.
+  - `set-line-kind!(index, kind)` — mark a directory-listing row as `"directory"` or `"file"`. Directory rows render in blue.
   - `insert-text!(string)` — insert text at the cursor (handles `\n`).
   - `insert-char!(char|string)` — insert a single character at the cursor.
   - `insert-newline!()` — insert a newline at the cursor.
@@ -216,8 +223,12 @@ The following Scheme procedures are available to plugins. Return values are note
 
 - **File I/O and filenames**
   - `open-file!(path)` — open a file, keeping already open files loaded. If the path is already open, switch the selected window to that buffer.
+  - `open-directory-here!(path)` — replace the focused buffer with a directory listing for `path`.
+  - `path-directory?(path)` → `#t` if `path` names a directory.
+  - `buffer-directory?()` → `#t` if the focused buffer is a directory listing.
   - `next-buffer!()` / `previous-buffer!()` — cycle the file shown in the selected window.
-  - `save-file!()` — save current buffer to disk.
+  - `close-buffer!()` — close the focused buffer if it is saved, keep the window open, and show the previous buffer.
+  - `save-file!()` — save current buffer to disk. Directory listings cannot be saved.
   - `get-filename()` → current filename string or `#f` if unsaved.
   - `set-filename!(path)` — set (or change) the current buffer filename and select syntax.
   - `prompt(message)` → read a line of input from the user or `#f` if cancelled.

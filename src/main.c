@@ -68,7 +68,7 @@ void initEditor(void) {
 int main(int argc, char *argv[]) {
   enableRawMode();
   initEditor();
-  editorSetStatusMessage("HELP: C-o open | C-w save | C-s search | C-| split V | C-_ split H | C-u/C-y next/prev pane | C-] next buffer | C-c close pane | C-x guile | C-q quit");
+  editorSetStatusMessage("HELP: C-o open | C-w save | C-s search | C-| split V | C-_ split H | C-u/C-y next/prev pane | C-] next buffer | C-c close buffer | C-+ close pane | C-x guile | C-q quit");
   scm_init_guile();
   initKeyBindings();
   SCM init_func;
@@ -79,6 +79,7 @@ int main(int argc, char *argv[]) {
   scm_call_0(init_func);
   scm_c_define_gsubr("set-editor-status", 1, 0, 0, (scm_t_subr)&scmEditorSetStatusMessage);
   scm_c_define_gsubr("bind-key", 2, 0, 0, (scm_t_subr)&scmBindKey);
+  scm_c_define_gsubr("bind-directory-key!", 2, 0, 0, (scm_t_subr)&scmBindDirectoryKey);
   scm_c_define_gsubr("buffer->string", 0, 0, 0, (scm_t_subr)&scmBufferToString);
   scm_c_define_gsubr("buffer-line-count", 0, 0, 0, (scm_t_subr)&scmBufferLineCount);
   scm_c_define_gsubr("get-line", 1, 0, 0, (scm_t_subr)&scmGetLine);
@@ -86,6 +87,7 @@ int main(int argc, char *argv[]) {
   scm_c_define_gsubr("insert-line!", 2, 0, 0, (scm_t_subr)&scmInsertLine);
   scm_c_define_gsubr("append-line!", 1, 0, 0, (scm_t_subr)&scmAppendLine);
   scm_c_define_gsubr("delete-line!", 1, 0, 0, (scm_t_subr)&scmDeleteLine);
+  scm_c_define_gsubr("set-line-kind!", 2, 0, 0, (scm_t_subr)&scmSetLineKind);
   scm_c_define_gsubr("insert-text!", 1, 0, 0, (scm_t_subr)&scmInsertText);
   scm_c_define_gsubr("insert-char!", 1, 0, 0, (scm_t_subr)&scmInsertChar);
   scm_c_define_gsubr("insert-newline!", 0, 0, 0, (scm_t_subr)&scmInsertNewline);
@@ -95,6 +97,9 @@ int main(int argc, char *argv[]) {
   scm_c_define_gsubr("move-cursor!", 1, 0, 0, (scm_t_subr)&scmMoveCursor);
   scm_c_define_gsubr("screen-size", 0, 0, 0, (scm_t_subr)&scmScreenSize);
   scm_c_define_gsubr("open-file!", 1, 0, 0, (scm_t_subr)&scmOpenFile);
+  scm_c_define_gsubr("open-directory-here!", 1, 0, 0, (scm_t_subr)&scmOpenDirectoryHere);
+  scm_c_define_gsubr("path-directory?", 1, 0, 0, (scm_t_subr)&scmPathDirectory);
+  scm_c_define_gsubr("buffer-directory?", 0, 0, 0, (scm_t_subr)&scmBufferDirectory);
   scm_c_define_gsubr("save-file!", 0, 0, 0, (scm_t_subr)&scmSaveFile);
   scm_c_define_gsubr("get-filename", 0, 0, 0, (scm_t_subr)&scmGetFilename);
   scm_c_define_gsubr("set-filename!", 1, 0, 0, (scm_t_subr)&scmSetFilename);
@@ -116,6 +121,7 @@ int main(int argc, char *argv[]) {
   scm_c_define_gsubr("next-window!", 0, 0, 0, (scm_t_subr)&scmNextWindow);
   scm_c_define_gsubr("previous-window!", 0, 0, 0, (scm_t_subr)&scmPreviousWindow);
   scm_c_define_gsubr("close-window!", 0, 0, 0, (scm_t_subr)&scmCloseWindow);
+  scm_c_define_gsubr("close-buffer!", 0, 0, 0, (scm_t_subr)&scmCloseBuffer);
   scm_c_define_gsubr("next-buffer!", 0, 0, 0, (scm_t_subr)&scmNextBuffer);
   scm_c_define_gsubr("previous-buffer!", 0, 0, 0, (scm_t_subr)&scmPreviousBuffer);
   loadPlugins();

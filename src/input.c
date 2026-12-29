@@ -39,12 +39,10 @@ char* editorPrompt(char *prompt, void (*callback)(char *, int)) {
       free(buf);
       return NULL;
     } else if (c == '\r') {
-      if (buflen != 0) {
-        editorSetStatusMessage("");
-        if (callback) { callback(buf, c); }
-        return buf;
-      }
-    } else if (!iscntrl(c) && c < 128) {
+      editorSetStatusMessage("");
+      if (callback) { callback(buf, c); }
+      return buf;
+    } else if (!iscntrl((unsigned char)c) && (unsigned char)c < 128) {
       if (buflen == bufsize - 1) {
         bufsize *= 2;
         buf = realloc(buf, bufsize);
@@ -97,6 +95,25 @@ void editorProcessKeypress(void) {
   }
   struct editorBuffer *b = editor_current_buffer();
   struct editorWindow *w = editor_focused_window();
+  if (b->readonly) {
+    switch (c) {
+    case '\r':
+    case CTRL_KEY('t'):
+    case CTRL_KEY('i'):
+    case CTRL_KEY('d'):
+    case CTRL_KEY('k'):
+    case BACKSPACE:
+    case CTRL_KEY('h'):
+      editorSetStatusMessage("Directory listing is read-only");
+      return;
+    default:
+      if (!iscntrl((unsigned char)c)) {
+        editorSetStatusMessage("Directory listing is read-only");
+        return;
+      }
+      break;
+    }
+  }
   switch (c) {
   case '\r':
     editorInsertNewline();
@@ -175,6 +192,11 @@ void editorProcessKeypress(void) {
     editor_prev_window();
     break;
   case CTRL_KEY('c'):
+    if (editor_close_buffer()) {
+      editorSetStatusMessage("Save the buffer before closing it");
+    }
+    break;
+  case CLOSE_WINDOW_KEY:
     editor_try_close_window();
     break;
   case CTRL_KEY(']'):

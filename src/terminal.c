@@ -15,6 +15,161 @@
 extern struct editorConfig E;
 
 /**
+ * @brief Map a control-modified key code back to the legacy control byte.
+ * @return Control byte, or -1 if @p code has no legacy control mapping.
+ */
+static int legacy_ctrl_code(int code) {
+  if (code >= 'A' && code <= 'Z') {
+    code = code - 'A' + 'a';
+  }
+  if (code >= 'a' && code <= 'z') {
+    return CTRL_KEY(code);
+  }
+  switch (code) {
+  case ' ':
+  case '2':
+  case '@':
+    return 0;
+  case '[':
+  case '3':
+    return 27;
+  case '\\':
+  case '4':
+    return 28;
+  case ']':
+  case '5':
+    return 29;
+  case '^':
+  case '6':
+    return 30;
+  case '-':
+  case '_':
+  case '/':
+  case '7':
+    return 31;
+  case '?':
+  case '8':
+    return 127;
+  default:
+    return -1;
+  }
+}
+
+/**
+ * @brief Parse a decimal integer and advance @p p.
+ * @return 1 on success, 0 if no digits were present.
+ */
+static int parse_csi_number(const char **p, int *out) {
+  if (**p < '0' || **p > '9') {
+    return 0;
+  }
+  int value = 0;
+  while (**p >= '0' && **p <= '9') {
+    value = value * 10 + (**p - '0');
+    (*p)++;
+  }
+  *out = value;
+  return 1;
+}
+
+/**
+ * @brief Decode a CSI key sequence into an editor key.
+ *
+ * Modified-key reporting turns Ctrl-letter and Ctrl-+ into CSI sequences.
+ * Those are mapped back to the legacy control bytes the rest of the editor
+ * already handles. Ctrl with + or = closes a split pane.
+ *
+ * @param seq CSI body beginning with '['.
+ * @return Decoded key, or ESC if the sequence is not recognized.
+ */
+static char decode_csi_sequence(const char *seq) {
+  int n = (int)strlen(seq);
+  if (n == 2) {
+    switch (seq[1]) {
+    case 'A': return ARROW_UP;
+    case 'B': return ARROW_DOWN;
+    case 'C': return ARROW_RIGHT;
+    case 'D': return ARROW_LEFT;
+    case 'H': return HOME_KEY;
+    case 'F': return END_KEY;
+    }
+  } else if (n == 3 && seq[2] == '~') {
+    switch (seq[1]) {
+    case '1': return HOME_KEY;
+    case '4': return END_KEY;
+    case '5': return PAGE_UP;
+    case '6': return PAGE_DOWN;
+    case '7': return HOME_KEY;
+    case '8': return END_KEY;
+    }
+  }
+
+  const char *p = seq + 1;
+  int first = 0;
+  int mods = 1;
+  int code = 0;
+  if (!parse_csi_number(&p, &first)) {
+    return '\x1b';
+  }
+
+  if (first == 27 && *p == ';') {
+    /* xterm modifyOtherKeys: CSI 27 ; modifiers ; code ~ */
+    p++;
+    if (!parse_csi_number(&p, &mods) || *p != ';') {
+      return '\x1b';
+    }
+    p++;
+    if (!parse_csi_number(&p, &code) || *p != '~' || p[1] != '\0') {
+      return '\x1b';
+    }
+  } else if (seq[n - 1] == 'u') {
+    /* Kitty / CSI-u: CSI code [:shifted] ; modifiers [:event] u */
+    code = first;
+    if (*p == ':') {
+      int shifted = 0;
+      p++;
+      if (parse_csi_number(&p, &shifted) && (shifted == '+' || shifted == '=')) {
+        code = shifted;
+      } else {
+        while (*p != '\0' && *p != ';' && *p != 'u') {
+          p++;
+        }
+      }
+    }
+    if (*p == ';') {
+      p++;
+      if (!parse_csi_number(&p, &mods)) {
+        mods = 1;
+      }
+      while (*p != '\0' && *p != 'u') {
+        p++;
+      }
+    }
+    if (*p != 'u' || p[1] != '\0') {
+      return '\x1b';
+    }
+  } else {
+    return '\x1b';
+  }
+
+  int modbits = mods > 0 ? mods - 1 : 0;
+  int ctrl = (modbits & 4) != 0;
+  if (ctrl && (code == '+' || code == '=')) {
+    return CLOSE_WINDOW_KEY;
+  }
+  if (ctrl) {
+    int mapped = legacy_ctrl_code(code);
+    if (mapped >= 0) {
+      return (char)mapped;
+    }
+  }
+  if (code == 27 && modbits == 0) {
+    return '\x1b';
+  }
+  return '\x1b';
+}
+
+/**
  * @brief Abort the program after resetting the screen and printing perror.
  * @ingroup terminal
  *
@@ -39,6 +194,9 @@ void die(const char *s) {
  * @sa enableRawMode()
  */
 void disableRawMode(void) {
+  /* Restore the default key encoding before leaving raw mode. */
+  write(STDOUT_FILENO, "\x1b[>4;0m", 7);
+  write(STDOUT_FILENO, "\x1b[<u", 4);
   if (tcsetattr(STDIN_FILENO, TCSAFLUSH, &E.orig_termios) == -1) {
     die("tcsetattr");
   }
@@ -71,6 +229,10 @@ void enableRawMode(void) {
   if (tcsetattr(STDIN_FILENO, TCSAFLUSH, &raw) == -1) {
     die("tcsetattr");
   }
+  /* Ask the terminal to report modified keys such as Ctrl-+ as CSI sequences.
+   * A raw Ctrl-+ is otherwise indistinguishable from '+'. */
+  write(STDOUT_FILENO, "\x1b[>4;2m", 7);
+  write(STDOUT_FILENO, "\x1b[>1u", 5);
 }
 
 /**
@@ -92,41 +254,31 @@ char editorReadKey(void) {
   }
 
   if (c == '\x1b') {
-    char seq[3];
+    char seq[32];
+    int n = 0;
 
     if (read(STDIN_FILENO, &seq[0], 1) != 1) {
       return '\x1b';
     }
-    if (read(STDIN_FILENO, &seq[1], 1) != 1) {
-      return '\x1b';
-    }
+    n = 1;
 
     if (seq[0] == '[') {
-      if (seq[1] >= '0' && seq[1] <= '9') {
-        if (read(STDIN_FILENO, &seq[2], 1) != 1) {
+      while (n < (int)sizeof(seq) - 1) {
+        if (read(STDIN_FILENO, &seq[n], 1) != 1) {
           return '\x1b';
         }
-        if (seq[2] == '~') {
-          switch (seq[1]) {
-          case '1': return HOME_KEY;
-          case '4': return END_KEY;
-          case '5': return PAGE_UP;
-          case '6': return PAGE_DOWN;
-          case '7': return HOME_KEY;
-          case '8': return END_KEY;
-          }
-        }
-      } else {
-        switch (seq[1]) {
-        case 'A': return ARROW_UP;
-        case 'B': return ARROW_DOWN;
-        case 'C': return ARROW_RIGHT;
-        case 'D': return ARROW_LEFT;
-        case 'H': return HOME_KEY;
-        case 'F': return END_KEY;
+        unsigned char b = (unsigned char)seq[n];
+        n++;
+        if (b >= 0x40 && b <= 0x7e) {
+          break;
         }
       }
-    } else if (seq[0] == '0') {
+      seq[n] = '\0';
+      return decode_csi_sequence(seq);
+    } else if (seq[0] == 'O') {
+      if (read(STDIN_FILENO, &seq[1], 1) != 1) {
+        return '\x1b';
+      }
       switch (seq[1]) {
       case 'H': return HOME_KEY;
       case 'F': return END_KEY;

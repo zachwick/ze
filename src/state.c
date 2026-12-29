@@ -60,6 +60,8 @@ void editor_buffer_clear(struct editorBuffer *b) {
   b->rowoff = 0;
   b->coloff = 0;
   b->dirty = 0;
+  b->directory = 0;
+  b->readonly = 0;
 }
 
 void editor_layout_recompute(void) {
@@ -196,6 +198,44 @@ void editor_discard_last_buffer(void) {
   }
   E.buffer_count--;
   editor_buffer_clear(&E.buffers[E.buffer_count]);
+}
+
+int editor_close_buffer(void) {
+  if (E.nwindows <= 0 || E.buffer_count <= 0) {
+    return 1;
+  }
+  struct editorWindow *focused = editor_focused_window();
+  int idx = focused->buffer_idx;
+  if (idx < 0 || idx >= E.buffer_count) {
+    return 1;
+  }
+  if (E.buffers[idx].dirty) {
+    return 1;
+  }
+  if (E.buffer_count == 1) {
+    editor_buffer_clear(&E.buffers[0]);
+    focused->buffer_idx = 0;
+    return 0;
+  }
+
+  int prev = (idx + E.buffer_count - 1) % E.buffer_count;
+  editor_buffer_clear(&E.buffers[idx]);
+  if (idx < E.buffer_count - 1) {
+    memmove(&E.buffers[idx], &E.buffers[idx + 1],
+            sizeof(struct editorBuffer) * (size_t)(E.buffer_count - idx - 1));
+  }
+  E.buffer_count--;
+  editor_buffer_init(&E.buffers[E.buffer_count]);
+
+  int shown_prev = (idx == 0) ? E.buffer_count - 1 : prev;
+  for (int i = 0; i < E.nwindows; i++) {
+    if (E.windows[i].buffer_idx == idx) {
+      E.windows[i].buffer_idx = shown_prev;
+    } else if (E.windows[i].buffer_idx > idx) {
+      E.windows[i].buffer_idx--;
+    }
+  }
+  return 0;
 }
 
 void editor_show_buffer(int buffer_idx) {

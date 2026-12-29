@@ -46,7 +46,9 @@ enum editorKey {
   PAGE_DOWN = CTRL_KEY('v'),
   HOME_KEY = CTRL_KEY('a'),
   END_KEY = CTRL_KEY('e'),
-  BACKSPACE = 127
+  BACKSPACE = 127,
+  /** Internal code for the pane-close chord after CSI decoding. */
+  CLOSE_WINDOW_KEY = 0x1e
 };
 
 /**
@@ -60,7 +62,17 @@ enum editorHighlight {
   HL_KEYWORD2,
   HL_STRING,
   HL_NUMBER,
-  HL_MATCH
+  HL_MATCH,
+  HL_DIRECTORY
+};
+
+/**
+ * Per-row kind used to color directory listings.
+ */
+enum editorRowKind {
+  ROW_KIND_NORMAL = 0,
+  ROW_KIND_DIRECTORY,
+  ROW_KIND_FILE
 };
 
 /** Enable number highlighting for a language. */
@@ -92,6 +104,8 @@ typedef struct erow {
   char *render;
   unsigned char *hl;
   int hl_open_comment;
+  /** Directory-listing kind: normal, directory, or file. */
+  int kind;
 } erow;
 
 /**
@@ -111,6 +125,10 @@ struct editorBuffer {
   int dirty;
   char *filename;
   struct editorSyntax *syntax;
+  /** Non-zero when this buffer is a directory listing. */
+  int directory;
+  /** Non-zero when key-driven edits are ignored. */
+  int readonly;
 };
 
 /**
