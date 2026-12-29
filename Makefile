@@ -53,7 +53,7 @@ install: build
 	mkdir -p $(HOME)/.ze
 	# Only copy example config if one doesn't already exist
 	if [ ! -f $(HOME)/.ze/zerc.scm ]; then cp zerc.scm $(HOME)/.ze/; fi
-	# Install example plugins to ~/.ze/plugins
+	# Install example plugins to ~/.ze/plugins, including keymap.scm and templates/
 	mkdir -p $(HOME)/.ze/plugins
 	if [ -d plugins ]; then cp -R plugins/* $(HOME)/.ze/plugins/; fi
 	# Install example templates to ~/.ze/templates

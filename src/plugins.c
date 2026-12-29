@@ -4,6 +4,7 @@
  * @ingroup plugins
  */
 #include "ze.h"
+#include "plugins.h"
 
 #include <dirent.h>
 #include <ctype.h>
@@ -11,6 +12,7 @@
 #include <limits.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 #include <sys/stat.h>
 #include <libguile.h>
 #include "status.h"
@@ -21,10 +23,23 @@
 #include "render.h"
 #include "syntax.h"
 #include "state.h"
+#include "search.h"
+#include "init.h"
 
 static SCM key_bindings[256];
 static char *key_specs[256];
 static SCM directory_bindings[256];
+
+struct template_entry {
+  char *name;
+  char *key;
+  char *path;
+  SCM generator;
+};
+
+static struct template_entry *templates = NULL;
+static int template_count = 0;
+static int template_cap = 0;
 
 // Hook registry (optional; falls back to global Scheme names if not set)
 static SCM hook_preDirOpen = SCM_BOOL_F;
@@ -279,8 +294,12 @@ static int parse_keyspec(const char *spec, unsigned char *out_code) {
       *out_code = (unsigned char)CTRL_KEY(tolower(letter));
       return 1;
     }
-    if (letter == ']') {
-      *out_code = (unsigned char)CTRL_KEY(']');
+    if (letter == ']' || letter == '|' || letter == '_') {
+      *out_code = (unsigned char)CTRL_KEY(letter);
+      return 1;
+    }
+    if (letter == '+') {
+      *out_code = (unsigned char)CLOSE_WINDOW_KEY;
       return 1;
     }
   } else if (len == 1) {
@@ -296,21 +315,33 @@ static int parse_keyspec(const char *spec, unsigned char *out_code) {
  * @param code Key code.
  * @return 1 if a binding was invoked, 0 otherwise.
  */
-int pluginsHandleKey(unsigned char code) {
+int pluginsHandleDirectoryKey(unsigned char code) {
   struct editorBuffer *b = editor_current_buffer();
-  if (b->directory) {
-    SCM dir_proc = directory_bindings[code];
-    if (scm_is_true(dir_proc) && scm_is_true(scm_procedure_p(dir_proc))) {
-      scm_call_0(dir_proc);
-      return 1;
-    }
+  if (!b->directory) {
+    return 0;
   }
+  SCM dir_proc = directory_bindings[code];
+  if (scm_is_true(dir_proc) && scm_is_true(scm_procedure_p(dir_proc))) {
+    scm_call_0(dir_proc);
+    return 1;
+  }
+  return 0;
+}
+
+int pluginsHandleGlobalKey(unsigned char code) {
   SCM proc = key_bindings[code];
   if (scm_is_true(proc) && scm_is_true(scm_procedure_p(proc))) {
     scm_call_0(proc);
     return 1;
   }
   return 0;
+}
+
+int pluginsHandleKey(unsigned char code) {
+  if (pluginsHandleDirectoryKey(code)) {
+    return 1;
+  }
+  return pluginsHandleGlobalKey(code);
 }
 
 /**
@@ -365,7 +396,25 @@ void freeKeyBindings(void) {
 }
 
 /**
- * @brief Load top-level Scheme plugins, then discover syntax plugins without loading them.
+ * @brief Load the shipped default keymap before user config and plugins.
+ * @ingroup plugins
+ */
+void loadKeymap(void) {
+  const char *home_dir = getenv("HOME");
+  if (home_dir == NULL) {
+    return;
+  }
+  char keymap_path[PATH_MAX];
+  memset(keymap_path, 0, sizeof(keymap_path));
+  snprintf(keymap_path, sizeof(keymap_path), "%s/.ze/plugins/keymap.scm", home_dir);
+  struct stat st;
+  if (stat(keymap_path, &st) == 0 && S_ISREG(st.st_mode)) {
+    scm_c_primitive_load(keymap_path);
+  }
+}
+
+/**
+ * @brief Load top-level Scheme plugins except the keymap, then discover syntax plugins.
  * @ingroup plugins
  */
 void loadPlugins(void) {
@@ -384,6 +433,7 @@ void loadPlugins(void) {
         if (!entry) continue;
         const char *name = entry->d_name;
         if (name[0] == '.') { free(entry); continue; }
+        if (strcmp(name, "keymap.scm") == 0) { free(entry); continue; }
         const char *ext = strrchr(name, '.');
         if (ext == NULL || strcmp(ext, ".scm") != 0) { free(entry); continue; }
         char plugin_path[PATH_MAX];
@@ -396,6 +446,70 @@ void loadPlugins(void) {
     }
   }
   discoverSyntaxPlugins();
+}
+
+/**
+ * @brief Load template plugins from ~/.ze/plugins/templates.
+ * @ingroup plugins
+ */
+void loadTemplatePlugins(void) {
+  const char *home_dir = getenv("HOME");
+  if (home_dir == NULL) {
+    return;
+  }
+  char templates_dir[PATH_MAX];
+  memset(templates_dir, 0, sizeof(templates_dir));
+  snprintf(templates_dir, sizeof(templates_dir), "%s/.ze/plugins/templates", home_dir);
+  struct stat st;
+  if (stat(templates_dir, &st) != 0 || !(st.st_mode & S_IFDIR)) {
+    return;
+  }
+  struct dirent **entries;
+  int num_entries = scandir(templates_dir, &entries, NULL, alphasort);
+  if (num_entries < 0) {
+    return;
+  }
+  for (int i = 0; i < num_entries; i++) {
+    struct dirent *entry = entries[i];
+    if (!entry) {
+      continue;
+    }
+    const char *name = entry->d_name;
+    if (name[0] == '.') {
+      free(entry);
+      continue;
+    }
+    const char *ext = strrchr(name, '.');
+    if (ext == NULL || strcmp(ext, ".scm") != 0) {
+      free(entry);
+      continue;
+    }
+    char plugin_path[PATH_MAX];
+    memset(plugin_path, 0, sizeof(plugin_path));
+    snprintf(plugin_path, sizeof(plugin_path), "%s/%s", templates_dir, name);
+    scm_c_primitive_load(plugin_path);
+    free(entry);
+  }
+  free(entries);
+}
+
+/**
+ * @brief Release registered template names, keys, paths, and generators.
+ * @ingroup plugins
+ */
+void freeTemplates(void) {
+  for (int i = 0; i < template_count; i++) {
+    free(templates[i].name);
+    free(templates[i].key);
+    free(templates[i].path);
+    if (scm_is_true(templates[i].generator)) {
+      scm_gc_unprotect_object(templates[i].generator);
+    }
+  }
+  free(templates);
+  templates = NULL;
+  template_count = 0;
+  template_cap = 0;
 }
 
 /**
@@ -1204,6 +1318,184 @@ SCM scmCloneTemplate(void) {
   return SCM_BOOL_T;
 }
 
+static int template_index_by_name(const char *name) {
+  for (int i = 0; i < template_count; i++) {
+    if (strcmp(templates[i].name, name) == 0) {
+      return i;
+    }
+  }
+  return -1;
+}
+
+/**
+ * @brief Register or replace a template definition.
+ * @ingroup plugins
+ * @note Scheme procedure: register-template! spec
+ * @param spec Scheme alist with name, key, and either path or generator.
+ * @return \c SCM_BOOL_T on success, \c SCM_BOOL_F on failure.
+ */
+SCM scmRegisterTemplate(SCM spec) {
+  if (!scm_is_true(scm_list_p(spec))) {
+    return SCM_BOOL_F;
+  }
+  char *name = dup_scm_string(scm_assq_ref(spec, scm_from_utf8_symbol("name")));
+  char *key = dup_scm_string(scm_assq_ref(spec, scm_from_utf8_symbol("key")));
+  SCM path_scm = scm_assq_ref(spec, scm_from_utf8_symbol("path"));
+  SCM generator = scm_assq_ref(spec, scm_from_utf8_symbol("generator"));
+  char *path = dup_scm_string(path_scm);
+  int has_generator = scm_is_true(generator) && scm_is_true(scm_procedure_p(generator));
+  if (name == NULL || key == NULL || key[0] == '\0' || (path == NULL && !has_generator)) {
+    free(name);
+    free(key);
+    free(path);
+    return SCM_BOOL_F;
+  }
+
+  int idx = template_index_by_name(name);
+  if (idx < 0) {
+    if (template_count == template_cap) {
+      int next_cap = template_cap == 0 ? 4 : template_cap * 2;
+      struct template_entry *grown = realloc(templates, (size_t)next_cap * sizeof(*grown));
+      if (grown == NULL) {
+        free(name);
+        free(key);
+        free(path);
+        return SCM_BOOL_F;
+      }
+      templates = grown;
+      template_cap = next_cap;
+    }
+    idx = template_count++;
+    templates[idx].name = NULL;
+    templates[idx].key = NULL;
+    templates[idx].path = NULL;
+    templates[idx].generator = SCM_BOOL_F;
+  } else {
+    free(templates[idx].name);
+    free(templates[idx].key);
+    free(templates[idx].path);
+    if (scm_is_true(templates[idx].generator)) {
+      scm_gc_unprotect_object(templates[idx].generator);
+    }
+  }
+
+  templates[idx].name = name;
+  templates[idx].key = key;
+  templates[idx].path = path;
+  templates[idx].generator = has_generator ? generator : SCM_BOOL_F;
+  if (has_generator) {
+    scm_gc_protect_object(templates[idx].generator);
+  }
+  return SCM_BOOL_T;
+}
+
+static void insert_template_text(struct editorBuffer *b, const char *text) {
+  const char *start = text;
+  while (start != NULL) {
+    const char *nl = strchr(start, '\n');
+    size_t len = nl == NULL ? strlen(start) : (size_t)(nl - start);
+    if (len > 0 && start[len - 1] == '\r') {
+      len--;
+    }
+    editorInsertRow(b, b->numrows, (char *)start, len);
+    if (nl == NULL) {
+      break;
+    }
+    start = nl + 1;
+    if (*start == '\0') {
+      break;
+    }
+  }
+}
+
+static int insert_template_file(struct editorBuffer *b, const char *path) {
+  FILE *fp = fopen(path, "r");
+  if (fp == NULL) {
+    return 0;
+  }
+  char *line = NULL;
+  size_t linecap = 0;
+  ssize_t linelen;
+  while ((linelen = getline(&line, &linecap, fp)) != -1) {
+    while (linelen > 0 && (line[linelen - 1] == '\n' || line[linelen - 1] == '\r')) {
+      linelen--;
+    }
+    editorInsertRow(b, b->numrows, line, (size_t)linelen);
+  }
+  free(line);
+  fclose(fp);
+  return 1;
+}
+
+/**
+ * @brief Prompt for a registered template and insert it into the focused buffer.
+ * @ingroup plugins
+ */
+void editorCloneTemplate(void) {
+  struct editorBuffer *b = editor_current_buffer();
+  if (template_count <= 0) {
+    editorSetStatusMessage("No templates registered");
+    return;
+  }
+
+  size_t prompt_len = strlen("Select Template: ") + 4;
+  for (int i = 0; i < template_count; i++) {
+    prompt_len += strlen(templates[i].key) + strlen(templates[i].name) + 8;
+  }
+  char *prompt = malloc(prompt_len);
+  if (prompt == NULL) {
+    editorSetStatusMessage("Out of memory");
+    return;
+  }
+  strcpy(prompt, "Select Template:");
+  for (int i = 0; i < template_count; i++) {
+    strcat(prompt, " (");
+    strcat(prompt, templates[i].key);
+    strcat(prompt, ") ");
+    strcat(prompt, templates[i].name);
+    if (i + 1 < template_count) {
+      strcat(prompt, " |");
+    }
+  }
+  strcat(prompt, " %s");
+
+  char *choice = editorPrompt(prompt, NULL);
+  free(prompt);
+  if (choice == NULL) {
+    editorSetStatusMessage("Template selection cancelled");
+    return;
+  }
+
+  int idx = -1;
+  for (int i = 0; i < template_count; i++) {
+    if (strcasecmp(choice, templates[i].key) == 0) {
+      idx = i;
+      break;
+    }
+  }
+  free(choice);
+  if (idx < 0) {
+    editorSetStatusMessage("Template not found");
+    return;
+  }
+
+  editorSetStatusMessage("Load %s template", templates[idx].name);
+  if (scm_is_true(templates[idx].generator)) {
+    SCM result = scm_call_0(templates[idx].generator);
+    if (!scm_is_string(result)) {
+      editorSetStatusMessage("Template generator did not return text");
+      return;
+    }
+    char *text = scm_to_locale_string(result);
+    insert_template_text(b, text);
+    free(text);
+  } else if (templates[idx].path == NULL || !insert_template_file(b, templates[idx].path)) {
+    editorSetStatusMessage("Error opening template");
+    return;
+  }
+  b->dirty = 0;
+}
+
 /**
  * @brief Split the content area vertically (side-by-side panes).
  * @ingroup plugins
@@ -1292,6 +1584,127 @@ SCM scmNextBuffer(void) {
  */
 SCM scmPreviousBuffer(void) {
   editor_prev_buffer();
+  return SCM_BOOL_T;
+}
+
+/**
+ * @brief Quit the editor, confirming first when a buffer is dirty.
+ * @ingroup plugins
+ * @note Scheme procedure: quit!
+ * @return \c SCM_BOOL_T when quit is still pending confirmation.
+ */
+SCM scmQuit(void) {
+  editorRequestQuit();
+  return SCM_BOOL_T;
+}
+
+/**
+ * @brief Prompt for a path and open it.
+ * @ingroup plugins
+ * @note Scheme procedure: open-prompt!
+ * @return \c SCM_BOOL_T.
+ */
+SCM scmOpenPrompt(void) {
+  editorOpen(NULL);
+  return SCM_BOOL_T;
+}
+
+/**
+ * @brief Start interactive forward search.
+ * @ingroup plugins
+ * @note Scheme procedure: find!
+ * @return \c SCM_BOOL_T.
+ */
+SCM scmFind(void) {
+  editorFind();
+  return SCM_BOOL_T;
+}
+
+/**
+ * @brief Insert the current timestamp at the cursor.
+ * @ingroup plugins
+ * @note Scheme procedure: insert-timestamp!
+ * @return \c SCM_BOOL_T.
+ */
+SCM scmInsertTimestamp(void) {
+  editorInsertTimestamp();
+  return SCM_BOOL_T;
+}
+
+/**
+ * @brief Delete the line under the cursor.
+ * @ingroup plugins
+ * @note Scheme procedure: delete-current-line!
+ * @return \c SCM_BOOL_T.
+ */
+SCM scmDeleteCurrentLine(void) {
+  editorDeleteCurrentLine();
+  return SCM_BOOL_T;
+}
+
+/**
+ * @brief Delete from the cursor to the end of the current line.
+ * @ingroup plugins
+ * @note Scheme procedure: delete-to-eol!
+ * @return \c SCM_BOOL_T.
+ */
+SCM scmDeleteToEol(void) {
+  editorDeleteToEol();
+  return SCM_BOOL_T;
+}
+
+/**
+ * @brief Move the cursor up by one screen.
+ * @ingroup plugins
+ * @note Scheme procedure: page-up!
+ * @return \c SCM_BOOL_T.
+ */
+SCM scmPageUp(void) {
+  editorPageUp();
+  return SCM_BOOL_T;
+}
+
+/**
+ * @brief Move the cursor down by one screen.
+ * @ingroup plugins
+ * @note Scheme procedure: page-down!
+ * @return \c SCM_BOOL_T.
+ */
+SCM scmPageDown(void) {
+  editorPageDown();
+  return SCM_BOOL_T;
+}
+
+/**
+ * @brief Move the cursor to the start of the current line.
+ * @ingroup plugins
+ * @note Scheme procedure: move-home!
+ * @return \c SCM_BOOL_T.
+ */
+SCM scmMoveHome(void) {
+  editorMoveHome();
+  return SCM_BOOL_T;
+}
+
+/**
+ * @brief Move the cursor to the end of the current line.
+ * @ingroup plugins
+ * @note Scheme procedure: move-end!
+ * @return \c SCM_BOOL_T.
+ */
+SCM scmMoveEnd(void) {
+  editorMoveEnd();
+  return SCM_BOOL_T;
+}
+
+/**
+ * @brief Open the one-line Scheme prompt.
+ * @ingroup plugins
+ * @note Scheme procedure: open-repl!
+ * @return \c SCM_BOOL_T.
+ */
+SCM scmOpenRepl(void) {
+  editorExec();
   return SCM_BOOL_T;
 }
 

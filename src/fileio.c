@@ -9,7 +9,6 @@
 #include <errno.h>
 #include <stdlib.h>
 #include <string.h>
-#include <strings.h>
 #include <sys/stat.h>
 #include <unistd.h>
 #include <dirent.h>
@@ -18,7 +17,6 @@
 #include "status.h"
 #include "syntax.h"
 #include "hooks.h"
-#include "templates.h"
 #include "input.h"
 #include "state.h"
 #include "plugins.h"
@@ -46,44 +44,6 @@ char* editorRowsToString(struct editorBuffer *b, int *buflen) {
   }
   *p = '\0';
   return buf;
-}
-
-void editorCloneTemplate(void) {
-  struct editorBuffer *b = editor_current_buffer();
-  FILE *templateFile = NULL;
-  char *template = editorPrompt("Select Template: (N)otes | (R)eadme %s", NULL);
-  if (template == NULL) {
-    editorSetStatusMessage("Template selection cancelled");
-    return;
-  }
-  if (strcasecmp(template, "n") == 0) {
-    editorSetStatusMessage("Load Notes template");
-    templateFile = notes_template ? fopen(notes_template, "r") : NULL;
-  } else if (strcasecmp(template, "r") == 0) {
-    editorSetStatusMessage("Load README template");
-    templateFile = readme_template ? fopen(readme_template, "r") : NULL;
-  } else {
-    editorSetStatusMessage("Template not found");
-    free(template);
-    return;
-  }
-  free(template);
-  if (!templateFile) {
-    editorSetStatusMessage("Error opening template");
-    return;
-  }
-  char *line = NULL;
-  size_t linecap = 0;
-  ssize_t linelen;
-  while ((linelen = getline(&line, &linecap, templateFile)) != -1) {
-    while (linelen > 0 && (line[linelen - 1] == '\n' || line[linelen - 1] == '\r')) {
-      linelen--;
-    }
-    editorInsertRow(b, b->numrows, line, (size_t)linelen);
-  }
-  free(line);
-  fclose(templateFile);
-  b->dirty = 0;
 }
 
 static int _true_selector(const struct dirent *empty) {

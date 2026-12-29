@@ -14,25 +14,18 @@
 #include "search.h"
 #include "fileio.h"
 #include "init.h"
-#include "templates.h"
 #include "input.h"
 #include "state.h"
 
 extern struct editorConfig E;
 
-char* notes_template = NULL;
-char* readme_template = NULL;
-
 /**
- * @brief Release buffers, key specs, and template paths before leaving the editor.
+ * @brief Release buffers and key specs before leaving the editor.
  */
 void editor_quit(void) {
   editor_shutdown();
   freeKeyBindings();
-  free(notes_template);
-  free(readme_template);
-  notes_template = NULL;
-  readme_template = NULL;
+  freeTemplates();
 }
 
 /**
@@ -63,20 +56,9 @@ void initEditor(void) {
 }
 
 /**
- * @brief Start raw mode, Guile, plugins, optional file argv[1], main loop.
+ * @brief Register the Scheme procedures available to config files and plugins.
  */
-int main(int argc, char *argv[]) {
-  enableRawMode();
-  initEditor();
-  editorSetStatusMessage("HELP: C-o open | C-w save | C-s search | C-| split V | C-_ split H | C-u/C-y next/prev pane | C-] next buffer | C-c close buffer | C-+ close pane | C-x guile | C-q quit");
-  scm_init_guile();
-  initKeyBindings();
-  SCM init_func;
-  SCM notes_template_scm;
-  SCM readme_template_scm;
-  scm_c_primitive_load("/Users/zach/.ze/zerc.scm");
-  init_func = scm_variable_ref(scm_c_lookup("ze_config"));
-  scm_call_0(init_func);
+static void registerSchemeApi(void) {
   scm_c_define_gsubr("set-editor-status", 1, 0, 0, (scm_t_subr)&scmEditorSetStatusMessage);
   scm_c_define_gsubr("bind-key", 2, 0, 0, (scm_t_subr)&scmBindKey);
   scm_c_define_gsubr("bind-directory-key!", 2, 0, 0, (scm_t_subr)&scmBindDirectoryKey);
@@ -116,6 +98,7 @@ int main(int argc, char *argv[]) {
   scm_c_define_gsubr("buffer-dirty?", 0, 0, 0, (scm_t_subr)&scmBufferDirty);
   scm_c_define_gsubr("set-buffer-dirty!", 1, 0, 0, (scm_t_subr)&scmSetBufferDirty);
   scm_c_define_gsubr("clone-template!", 0, 0, 0, (scm_t_subr)&scmCloneTemplate);
+  scm_c_define_gsubr("register-template!", 1, 0, 0, (scm_t_subr)&scmRegisterTemplate);
   scm_c_define_gsubr("split-vertical!", 0, 0, 0, (scm_t_subr)&scmSplitVertical);
   scm_c_define_gsubr("split-horizontal!", 0, 0, 0, (scm_t_subr)&scmSplitHorizontal);
   scm_c_define_gsubr("next-window!", 0, 0, 0, (scm_t_subr)&scmNextWindow);
@@ -124,11 +107,35 @@ int main(int argc, char *argv[]) {
   scm_c_define_gsubr("close-buffer!", 0, 0, 0, (scm_t_subr)&scmCloseBuffer);
   scm_c_define_gsubr("next-buffer!", 0, 0, 0, (scm_t_subr)&scmNextBuffer);
   scm_c_define_gsubr("previous-buffer!", 0, 0, 0, (scm_t_subr)&scmPreviousBuffer);
+  scm_c_define_gsubr("quit!", 0, 0, 0, (scm_t_subr)&scmQuit);
+  scm_c_define_gsubr("open-prompt!", 0, 0, 0, (scm_t_subr)&scmOpenPrompt);
+  scm_c_define_gsubr("find!", 0, 0, 0, (scm_t_subr)&scmFind);
+  scm_c_define_gsubr("insert-timestamp!", 0, 0, 0, (scm_t_subr)&scmInsertTimestamp);
+  scm_c_define_gsubr("delete-current-line!", 0, 0, 0, (scm_t_subr)&scmDeleteCurrentLine);
+  scm_c_define_gsubr("delete-to-eol!", 0, 0, 0, (scm_t_subr)&scmDeleteToEol);
+  scm_c_define_gsubr("page-up!", 0, 0, 0, (scm_t_subr)&scmPageUp);
+  scm_c_define_gsubr("page-down!", 0, 0, 0, (scm_t_subr)&scmPageDown);
+  scm_c_define_gsubr("move-home!", 0, 0, 0, (scm_t_subr)&scmMoveHome);
+  scm_c_define_gsubr("move-end!", 0, 0, 0, (scm_t_subr)&scmMoveEnd);
+  scm_c_define_gsubr("open-repl!", 0, 0, 0, (scm_t_subr)&scmOpenRepl);
+}
+
+/**
+ * @brief Start raw mode, Guile, plugins, optional file argv[1], main loop.
+ */
+int main(int argc, char *argv[]) {
+  enableRawMode();
+  initEditor();
+  editorSetStatusMessage("HELP: C-o open | C-w save | C-s search | C-| split V | C-_ split H | C-u/C-y next/prev pane | C-] next buffer | C-c close buffer | C-+ close pane | C-x guile | C-q quit");
+  scm_init_guile();
+  initKeyBindings();
+  registerSchemeApi();
+  loadKeymap();
+  scm_c_primitive_load("/Users/zach/.ze/zerc.scm");
+  SCM init_func = scm_variable_ref(scm_c_lookup("ze_config"));
+  scm_call_0(init_func);
   loadPlugins();
-  notes_template_scm = scm_variable_ref(scm_c_lookup("notes_template"));
-  notes_template = scm_to_locale_string(notes_template_scm);
-  readme_template_scm = scm_variable_ref(scm_c_lookup("readme_template"));
-  readme_template = scm_to_locale_string(readme_template_scm);
+  loadTemplatePlugins();
   if (argc >= 2) {
     editorOpen(argv[1]);
   }

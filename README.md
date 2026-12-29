@@ -12,7 +12,7 @@ See [the docs](https://zachwick.github.io/ze/) for more information.
 - **Extensible**: Uses GNU Guile for scripting and customization
 - **Syntax highlighting**: C, Python, Ruby, PHP, Rust, APL, Swift, and TypeScript via lazy-loaded Guile plugins
 - **Hooks system**: Pre- and post- hooks for file operations
-- **Template system**: Clone predefined templates for common file types
+- **Template system**: Clone templates registered by Scheme plugins
 - **Search functionality**: Forward search with navigation
 - **Split windows**: Two panes (horizontal or vertical), open a file per pane, cycle focus with keyboard shortcuts
 - **Open buffers**: Keep several files loaded, cycle them in the selected window, and close a saved buffer without closing the window
@@ -59,6 +59,8 @@ if you are using macOS.
 - Open a file: `ze <filename>`
 
 ### Default Keybindings
+
+The shipped chords are bound by `~/.ze/plugins/keymap.scm`. Override them from `~/.ze/zerc.scm` or a plugin with `bind-key` and `unbind-key`.
 
 #### Guile Scheme REPL
 
@@ -153,15 +155,22 @@ Open a directory with `ze <directory>` or `Ctrl+o`. The listing is a read-only D
 ze supports Guile Scheme plugins that are automatically loaded at startup.
 
 - **Location**: Plugins are `.scm` files placed in `~/.ze/plugins`. All non-hidden `.scm` files in that directory are loaded at startup.
+- **Default keymap**: `~/.ze/plugins/keymap.scm` binds the shipped chords with `bind-key`. It loads before `~/.ze/zerc.scm` and the other plugins, so either of those can replace or remove a default with `bind-key` or `unbind-key`.
 - **Syntax plugins**: Language highlighting lives in `~/.ze/plugins/syntax/*.scm`. At startup ze only reads each file's `(syntax-plugin-matches ...)` form. The rest of the plugin, including keyword lists, loads the first time a matching file is opened.
-- **Examples**: `make install` creates `~/.ze/plugins` and copies the example plugins from the repo, including `plugins/syntax/` and `directory.scm`. Existing installs need those files copied in before highlighting and Directory Mode work.
+- **Template plugins**: Templates live in `~/.ze/plugins/templates/*.scm`. Each file calls `register-template!` with a name, a selector key, and either a file path or a Scheme generator.
+- **Examples**: `make install` creates `~/.ze/plugins` and copies the example plugins from the repo, including `plugins/syntax/`, `plugins/templates/`, `keymap.scm`, and `directory.scm`. Existing installs need those files copied in before highlighting, Directory Mode, the default keymap, and templates work.
 - **API exposed to Scheme** (non-exhaustive):
   - `set-editor-status(string)` — set the status line message
   - `bind-key(key-spec, procedure)` — bind a key to a Scheme procedure
   - `bind-directory-key!(key-spec, procedure)` — bind a key that runs only in a directory listing
+  - `unbind-key(key-spec)` — remove a key binding
   - `register-syntax!(spec)` — register or replace a language definition from an alist
   - `syntax-plugin-matches(patterns)` — declare filename patterns for a syntax plugin
   - `list-syntax()` — return registered filetype names
+  - `register-template!(spec)` — register or replace a template from an alist
+  - `quit!`, `open-prompt!`, `find!`, `open-repl!` — quit, open a path, search, and open the Scheme prompt
+  - `insert-timestamp!`, `delete-current-line!`, `delete-to-eol!` — timestamp and line editing commands
+  - `page-up!`, `page-down!`, `move-home!`, `move-end!` — viewport and line-edge commands
   - `buffer-directory?()` — `#t` when the focused buffer is a directory listing
   - `path-directory?(path)` — `#t` when `path` names a directory
   - `open-directory-here!(path)` — replace the focused listing with another directory
@@ -171,8 +180,8 @@ ze supports Guile Scheme plugins that are automatically loaded at startup.
   - `close-window!` — close the focused pane when split and keep open files loaded (`#t` if it closed)
   - `close-buffer!` — close the focused buffer if it is saved, keep the window open, and show the previous buffer (`#t` if it closed). Closing the last buffer leaves one empty unnamed buffer
   - `next-buffer!`, `previous-buffer!` — cycle the file shown in the selected window
-- **Key specs**: Either a single character (e.g., `"y"`) or Control chords like `"C-y"` and `"C-]"`.
-- **Input handling**: When a key is pressed, ze checks plugin bindings first. If a bound procedure runs, the built-in handler is skipped for that keypress.
+- **Key specs**: A single character (e.g., `"y"`), or a Control chord such as `"C-y"`, `"C-]"`, `"C-|"`, `"C-_"`, or `"C-+"`.
+- **Input handling**: Directory Mode bindings run first. Otherwise a `bind-key` procedure runs when one is bound. An unbound printable character is inserted.
 - **REPL**: Press `Ctrl+x` to open a one-line Scheme prompt inside ze to evaluate expressions in the current environment.
 
 #### Minimal examples
@@ -185,7 +194,7 @@ Bind a key and set a status message (`~/.ze/plugins/hello.scm`):
 (define (ze-hello)
   (set-editor-status "Hello from ze plugin!"))
 
-;; Use e.g. C-z so it does not override built-in C-y (previous window)
+;; Use e.g. C-z so it does not override the default C-y previous-window chord
 (bind-key "C-z" ze-hello)
 ```
 
@@ -298,42 +307,43 @@ ze supports various Guile hooks for customization:
 
 ### Templates
 
-To add a new template, you must make changes in three places in `ze.c` and one place in your `zerc.scm` configuration file:
+`Ctrl+t` prompts for a registered template and inserts it at the end of the current buffer. The shipped Notes and README templates live in `~/.ze/plugins/templates/` and read `~/.ze/templates/notes` and `~/.ze/templates/readme`.
 
-1. **Define global variable** in `ze.c` (around line 90):
-  ```c
-   char* email_template = "";
-  ```
-2. **Add template option** in `editorCloneTemplate` method:
-  ```c
-   char *template = editorPrompt("Select Template: (N)otes | (R)eadme | (E)mail", NULL);
-  ```
-3. **Add template handling** in the if/else block:
-  ```c
-   else if (strcasecmp(template, "e") == 0) {
-     editorSetStatusMessage("Load Email template");
-     templateFile = fopen(email_template, "r");
-   }
-  ```
-4. **Define template path** in `zerc.scm`:
-  ```scheme
-   (define email_template '"/Users/zwick/.ze/templates/email")
-  ```
-5. **Read template in main method**:
-  ```c
-   SCM email_template_scm;
-   email_template_scm = scm_variable_ref(scm_c_lookup("email_template"));
-   email_template = scm_to_locale_string(email_template_scm);
-  ```
+Add a template by creating a new `.scm` file in `~/.ze/plugins/templates/`:
 
-After making these changes, run `make install` to build and install your new version of ze.
+```scheme
+(register-template!
+ `((name . "Email")
+   (key . "e")
+   (path . ,(string-append (getenv "HOME") "/.ze/templates/email"))))
+```
+
+A generator can return the template text instead of naming a file:
+
+```scheme
+(register-template!
+ `((name . "Stamp")
+   (key . "s")
+   (generator . ,(lambda () "Created with ze\n"))))
+```
+
+`register-template!` fields:
+
+| Field | Meaning |
+| ----- | ------- |
+| `name` | Label shown in the template prompt |
+| `key` | Selector typed at the prompt |
+| `path` | Template file to insert |
+| `generator` | Scheme procedure that returns the template text |
+
+Re-registering the same `name` replaces that template.
 
 ## Configuration
 
 The main configuration file is `~/.ze/zerc.scm`. This file contains:
 
-- Template file paths
 - Custom Guile functions and hooks
+- Keymap overrides with `bind-key` and `unbind-key`
 - Editor behavior customization
 
 ## Contributing
