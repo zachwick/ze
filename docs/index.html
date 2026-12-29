@@ -123,7 +123,7 @@ Default Keybindings</h1>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">chord  </th><th class="markdownTableHeadNone">name  </th><th class="markdownTableHeadNone">description  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">CTRL-o  </td><td class="markdownTableBodyNone">open path  </td><td class="markdownTableBodyNone">Prompts the user for a path to open in ze.  </td></tr>
+<td class="markdownTableBodyNone">CTRL-o  </td><td class="markdownTableBodyNone">open path  </td><td class="markdownTableBodyNone">Prompts the user for a path to open in ze. The current file stays open, and the selected window switches to the new file. If that path is already open, the window switches to the existing buffer.  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">CTRL-w  </td><td class="markdownTableBodyNone">write to file  </td><td class="markdownTableBodyNone">Write/Save the current buffer to a file. If the buffer does not have a filepath associated with it, the user will be prompted for a save location.  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -149,7 +149,9 @@ Default Keybindings</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">CTRL-y  </td><td class="markdownTableBodyNone">previous window  </td><td class="markdownTableBodyNone">Move focus to the previous pane  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">CTRL-c  </td><td class="markdownTableBodyNone">close window  </td><td class="markdownTableBodyNone">When split, close the focused pane if it has no unsaved changes, then return to a single pane  </td></tr>
+<td class="markdownTableBodyNone">CTRL-c  </td><td class="markdownTableBodyNone">close window  </td><td class="markdownTableBodyNone">When split, close the focused pane and keep every open file loaded  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">CTRL-]  </td><td class="markdownTableBodyNone">next buffer  </td><td class="markdownTableBodyNone">Show the next open file in the selected window  </td></tr>
 </table>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
 Moving the cursor</h2>
@@ -179,7 +181,7 @@ Plugin System</h2>
 <li><b>Syntax plugins</b>: Language highlighting lives in <span class="tt">~/.ze/plugins/syntax/*.scm</span>. At startup ze only reads each file's <span class="tt">(syntax-plugin-matches ...)</span> form. Keyword lists and the rest of the plugin load the first time a matching file is opened.</li>
 <li><b>Examples</b>: <span class="tt">make install</span> will create <span class="tt">~/.ze/plugins</span> and copy the example plugins from this repo into it, including <span class="tt">plugins/syntax/</span>. Existing installs need those syntax files copied in before highlighting works.</li>
 <li><b>Key bindings</b>: Use <span class="tt">(bind-key key-spec procedure)</span> to bind keys from Scheme.<ul>
-<li>Key specs can be a single character (e.g., <span class="tt">"y"</span>) or a Control chord like <span class="tt">"C-y"</span>.</li>
+<li>Key specs can be a single character (e.g., <span class="tt">"y"</span>) or a Control chord like <span class="tt">"C-y"</span> or <span class="tt">"C-]"</span>.</li>
 <li>Plugin key bindings are checked before built-in handlers. If a plugin handles a key, ze skips the built-in action for that keypress.</li>
 </ul>
 </li>
@@ -318,7 +320,8 @@ Scheme API (bindings)</h3>
 </ul>
 </li>
 <li><b>File I/O and filenames</b><ul>
-<li><span class="tt">open-file!(path)</span> — open file into the current buffer.</li>
+<li><span class="tt">open-file!(path)</span> — open a file, keeping already open files loaded. If the path is already open, switch the selected window to that buffer.</li>
+<li><span class="tt">next-buffer!()</span> / <span class="tt">previous-buffer!()</span> — cycle the file shown in the selected window.</li>
 <li><span class="tt">save-file!()</span> — save current buffer to disk.</li>
 <li><span class="tt">get-filename()</span> → current filename string or <span class="tt">#f</span> if unsaved.</li>
 <li><span class="tt">set-filename!(path)</span> — set (or change) the current buffer filename and select syntax.</li>

@@ -195,7 +195,11 @@ Functions</h2></td></tr>
 <tr class="memitem:gad291a9794a921e6283889d27e8bb9356" id="r_gad291a9794a921e6283889d27e8bb9356"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gad291a9794a921e6283889d27e8bb9356">scmPreviousWindow</a> (void)</td></tr>
 <tr class="memdesc:gad291a9794a921e6283889d27e8bb9356"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move focus to the previous window (cycles).  <br /></td></tr>
 <tr class="memitem:ga127cf75431dce9f75d19227c474712b3" id="r_ga127cf75431dce9f75d19227c474712b3"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga127cf75431dce9f75d19227c474712b3">scmCloseWindow</a> (void)</td></tr>
-<tr class="memdesc:ga127cf75431dce9f75d19227c474712b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Close the focused pane when split if clean, then unsplit.  <br /></td></tr>
+<tr class="memdesc:ga127cf75431dce9f75d19227c474712b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Close the focused pane when split. Open buffers stay loaded.  <br /></td></tr>
+<tr class="memitem:ga069889e437c467fe673804e2984d77d9" id="r_ga069889e437c467fe673804e2984d77d9"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga069889e437c467fe673804e2984d77d9">scmNextBuffer</a> (void)</td></tr>
+<tr class="memdesc:ga069889e437c467fe673804e2984d77d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Show the next open buffer in the focused window.  <br /></td></tr>
+<tr class="memitem:gae8cd567faa40d537e771d407d2c1ea30" id="r_gae8cd567faa40d537e771d407d2c1ea30"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gae8cd567faa40d537e771d407d2c1ea30">scmPreviousBuffer</a> (void)</td></tr>
+<tr class="memdesc:gae8cd567faa40d537e771d407d2c1ea30"><td class="mdescLeft">&#160;</td><td class="mdescRight">Show the previous open buffer in the focused window.  <br /></td></tr>
 <tr class="memitem:ga55ad8c5cfa0f6c6eb6870755911782b2" id="r_ga55ad8c5cfa0f6c6eb6870755911782b2"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga55ad8c5cfa0f6c6eb6870755911782b2">pluginsGetHook</a> (const char *name)</td></tr>
 <tr class="memdesc:ga55ad8c5cfa0f6c6eb6870755911782b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fetch a registered hook by name.  <br /></td></tr>
 </table>
@@ -522,7 +526,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Close the focused pane when split if clean, then unsplit. </p>
+<p>Close the focused pane when split. Open buffers stay loaded. </p>
 <dl class="section note"><dt>Note</dt><dd>Scheme procedure: close-window! </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd><code>SCM_BOOL_T</code> if a pane was closed, <code>SCM_BOOL_F</code> otherwise. </dd></dl>
 
@@ -842,6 +846,27 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ga069889e437c467fe673804e2984d77d9" name="ga069889e437c467fe673804e2984d77d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga069889e437c467fe673804e2984d77d9">&#9670;&#160;</a></span>scmNextBuffer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SCM scmNextBuffer </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Show the next open buffer in the focused window. </p>
+<dl class="section note"><dt>Note</dt><dd>Scheme procedure: next-buffer! </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><code>SCM_BOOL_T</code>. </dd></dl>
+
+</div>
+</div>
 <a id="ga2c7b3a6aef6357485ef3ea1a368b8a25" name="ga2c7b3a6aef6357485ef3ea1a368b8a25"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga2c7b3a6aef6357485ef3ea1a368b8a25">&#9670;&#160;</a></span>scmNextWindow()</h2>
 
@@ -886,6 +911,27 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section return"><dt>Returns</dt><dd><code>SCM_BOOL_T</code>. </dd></dl>
+
+</div>
+</div>
+<a id="gae8cd567faa40d537e771d407d2c1ea30" name="gae8cd567faa40d537e771d407d2c1ea30"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae8cd567faa40d537e771d407d2c1ea30">&#9670;&#160;</a></span>scmPreviousBuffer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SCM scmPreviousBuffer </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Show the previous open buffer in the focused window. </p>
+<dl class="section note"><dt>Note</dt><dd>Scheme procedure: previous-buffer! </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd><code>SCM_BOOL_T</code>. </dd></dl>
 
 </div>

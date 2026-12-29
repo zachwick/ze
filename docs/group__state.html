@@ -119,22 +119,56 @@ Functions</h2></td></tr>
 <tr class="memitem:gae8d971fcc2590146eb0dcfa527b0571c" id="r_gae8d971fcc2590146eb0dcfa527b0571c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gae8d971fcc2590146eb0dcfa527b0571c">editor_layout_recompute</a> (void)</td></tr>
 <tr class="memdesc:gae8d971fcc2590146eb0dcfa527b0571c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Recompute <code>windows</code>[] from <code>term_rows</code>, <code>term_cols</code>, and <code>split_axis</code>.  <br /></td></tr>
 <tr class="memitem:gae83a178fae6e2e7984215fba63bb904f" id="r_gae83a178fae6e2e7984215fba63bb904f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gae83a178fae6e2e7984215fba63bb904f">editor_split_vertical</a> (void)</td></tr>
-<tr class="memdesc:gae83a178fae6e2e7984215fba63bb904f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a side-by-side split with a new empty buffer; focus the new pane.  <br /></td></tr>
+<tr class="memdesc:gae83a178fae6e2e7984215fba63bb904f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a side-by-side split showing the current buffer; focus the new pane.  <br /></td></tr>
 <tr class="memitem:ga31d7bde00d2306011894912ed507492b" id="r_ga31d7bde00d2306011894912ed507492b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga31d7bde00d2306011894912ed507492b">editor_split_horizontal</a> (void)</td></tr>
-<tr class="memdesc:ga31d7bde00d2306011894912ed507492b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a stacked split with a new empty buffer; focus the new pane.  <br /></td></tr>
+<tr class="memdesc:ga31d7bde00d2306011894912ed507492b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a stacked split showing the current buffer; focus the new pane.  <br /></td></tr>
 <tr class="memitem:ga36a3ddaeb013b79ac6ae6354be348495" id="r_ga36a3ddaeb013b79ac6ae6354be348495"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga36a3ddaeb013b79ac6ae6354be348495">editor_next_window</a> (void)</td></tr>
 <tr class="memdesc:ga36a3ddaeb013b79ac6ae6354be348495"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advance focus to the next window (wraps).  <br /></td></tr>
 <tr class="memitem:gaebe18a14589d3329cdaff40f6436e9fc" id="r_gaebe18a14589d3329cdaff40f6436e9fc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaebe18a14589d3329cdaff40f6436e9fc">editor_prev_window</a> (void)</td></tr>
 <tr class="memdesc:gaebe18a14589d3329cdaff40f6436e9fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move focus to the previous window (wraps).  <br /></td></tr>
+<tr class="memitem:ga0906009e59fb8a63df7c3ee807f319de" id="r_ga0906009e59fb8a63df7c3ee807f319de"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga0906009e59fb8a63df7c3ee807f319de">editor_next_buffer</a> (void)</td></tr>
+<tr class="memdesc:ga0906009e59fb8a63df7c3ee807f319de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Show the next open buffer in the focused window (wraps).  <br /></td></tr>
+<tr class="memitem:ga61533402bf65cf9f988c15ee7e2e8062" id="r_ga61533402bf65cf9f988c15ee7e2e8062"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga61533402bf65cf9f988c15ee7e2e8062">editor_prev_buffer</a> (void)</td></tr>
+<tr class="memdesc:ga61533402bf65cf9f988c15ee7e2e8062"><td class="mdescLeft">&#160;</td><td class="mdescRight">Show the previous open buffer in the focused window (wraps).  <br /></td></tr>
+<tr class="memitem:ga80c376dd709c6bdd4e03e0a6b90b8f69" id="r_ga80c376dd709c6bdd4e03e0a6b90b8f69"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga80c376dd709c6bdd4e03e0a6b90b8f69">editor_find_buffer_by_filename</a> (const char *filename)</td></tr>
+<tr class="memdesc:ga80c376dd709c6bdd4e03e0a6b90b8f69"><td class="mdescLeft">&#160;</td><td class="mdescRight">Index of an already open buffer with this filename, or -1.  <br /></td></tr>
+<tr class="memitem:gad12b926d5bdcc3005695f9e2c3d7679b" id="r_gad12b926d5bdcc3005695f9e2c3d7679b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gad12b926d5bdcc3005695f9e2c3d7679b">editor_focused_buffer_is_unused</a> (void)</td></tr>
+<tr class="memdesc:gad12b926d5bdcc3005695f9e2c3d7679b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Non-zero if the focused buffer is an empty unnamed scratch buffer.  <br /></td></tr>
+<tr class="memitem:gaf0fcb4acd1a500c8872f80b4b88f3109" id="r_gaf0fcb4acd1a500c8872f80b4b88f3109"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaf0fcb4acd1a500c8872f80b4b88f3109">editor_add_buffer</a> (void)</td></tr>
+<tr class="memdesc:gaf0fcb4acd1a500c8872f80b4b88f3109"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append a new empty buffer.  <br /></td></tr>
+<tr class="memitem:ga062f57d992cb2376077e50b130044bdb" id="r_ga062f57d992cb2376077e50b130044bdb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga062f57d992cb2376077e50b130044bdb">editor_discard_last_buffer</a> (void)</td></tr>
+<tr class="memdesc:ga062f57d992cb2376077e50b130044bdb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drop the last buffer slot after a failed open.  <br /></td></tr>
+<tr class="memitem:ga24e17d611629275d12a745908ade3fc6" id="r_ga24e17d611629275d12a745908ade3fc6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga24e17d611629275d12a745908ade3fc6">editor_show_buffer</a> (int buffer_idx)</td></tr>
+<tr class="memdesc:ga24e17d611629275d12a745908ade3fc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Point the focused window at <code class="param">buffer_idx</code>.  <br /></td></tr>
 <tr class="memitem:gafe05618c29ae3ec1ee7999abbb31a88f" id="r_gafe05618c29ae3ec1ee7999abbb31a88f"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gafe05618c29ae3ec1ee7999abbb31a88f">editor_any_buffer_dirty</a> (void)</td></tr>
 <tr class="memdesc:gafe05618c29ae3ec1ee7999abbb31a88f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Non-zero if any loaded buffer has unsaved changes (quit guard).  <br /></td></tr>
 <tr class="memitem:ga46db500a644ba2027b0ade964e8243de" id="r_ga46db500a644ba2027b0ade964e8243de"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga46db500a644ba2027b0ade964e8243de">editor_try_close_window</a> (void)</td></tr>
-<tr class="memdesc:ga46db500a644ba2027b0ade964e8243de"><td class="mdescLeft">&#160;</td><td class="mdescRight">When split, close the focused pane if its buffer is not dirty and unsplit.  <br /></td></tr>
+<tr class="memdesc:ga46db500a644ba2027b0ade964e8243de"><td class="mdescLeft">&#160;</td><td class="mdescRight">When split, close the focused pane and keep every open buffer.  <br /></td></tr>
 <tr class="memitem:gaa02f103aa2f40c769d77676d1f1d6854" id="r_gaa02f103aa2f40c769d77676d1f1d6854"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaa02f103aa2f40c769d77676d1f1d6854">editor_shutdown</a> (void)</td></tr>
-<tr class="memdesc:gaa02f103aa2f40c769d77676d1f1d6854"><td class="mdescLeft">&#160;</td><td class="mdescRight">Free every buffer's rows and filename before process exit.  <br /></td></tr>
+<tr class="memdesc:gaa02f103aa2f40c769d77676d1f1d6854"><td class="mdescLeft">&#160;</td><td class="mdescRight">Free every loaded buffer's rows and filename before process exit.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="gaf0fcb4acd1a500c8872f80b4b88f3109" name="gaf0fcb4acd1a500c8872f80b4b88f3109"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf0fcb4acd1a500c8872f80b4b88f3109">&#9670;&#160;</a></span>editor_add_buffer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int editor_add_buffer </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Append a new empty buffer. </p>
+<dl class="section return"><dt>Returns</dt><dd>New buffer index, or -1 if the pool is full. </dd></dl>
+
+</div>
+</div>
 <a id="gafe05618c29ae3ec1ee7999abbb31a88f" name="gafe05618c29ae3ec1ee7999abbb31a88f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gafe05618c29ae3ec1ee7999abbb31a88f">&#9670;&#160;</a></span>editor_any_buffer_dirty()</h2>
 
@@ -212,6 +246,63 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ga062f57d992cb2376077e50b130044bdb" name="ga062f57d992cb2376077e50b130044bdb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga062f57d992cb2376077e50b130044bdb">&#9670;&#160;</a></span>editor_discard_last_buffer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void editor_discard_last_buffer </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Drop the last buffer slot after a failed open. </p>
+
+</div>
+</div>
+<a id="ga80c376dd709c6bdd4e03e0a6b90b8f69" name="ga80c376dd709c6bdd4e03e0a6b90b8f69"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga80c376dd709c6bdd4e03e0a6b90b8f69">&#9670;&#160;</a></span>editor_find_buffer_by_filename()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int editor_find_buffer_by_filename </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>filename</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Index of an already open buffer with this filename, or -1. </p>
+
+</div>
+</div>
+<a id="gad12b926d5bdcc3005695f9e2c3d7679b" name="gad12b926d5bdcc3005695f9e2c3d7679b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad12b926d5bdcc3005695f9e2c3d7679b">&#9670;&#160;</a></span>editor_focused_buffer_is_unused()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int editor_focused_buffer_is_unused </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Non-zero if the focused buffer is an empty unnamed scratch buffer. </p>
+
+</div>
+</div>
 <a id="ga4eb972110f5bc40e85c17170e327f382" name="ga4eb972110f5bc40e85c17170e327f382"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga4eb972110f5bc40e85c17170e327f382">&#9670;&#160;</a></span>editor_focused_window()</h2>
 
@@ -251,6 +342,25 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ga0906009e59fb8a63df7c3ee807f319de" name="ga0906009e59fb8a63df7c3ee807f319de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0906009e59fb8a63df7c3ee807f319de">&#9670;&#160;</a></span>editor_next_buffer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void editor_next_buffer </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Show the next open buffer in the focused window (wraps). </p>
+
+</div>
+</div>
 <a id="ga36a3ddaeb013b79ac6ae6354be348495" name="ga36a3ddaeb013b79ac6ae6354be348495"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga36a3ddaeb013b79ac6ae6354be348495">&#9670;&#160;</a></span>editor_next_window()</h2>
 
@@ -267,6 +377,25 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Advance focus to the next window (wraps). </p>
+
+</div>
+</div>
+<a id="ga61533402bf65cf9f988c15ee7e2e8062" name="ga61533402bf65cf9f988c15ee7e2e8062"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga61533402bf65cf9f988c15ee7e2e8062">&#9670;&#160;</a></span>editor_prev_buffer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void editor_prev_buffer </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Show the previous open buffer in the focused window (wraps). </p>
 
 </div>
 </div>
@@ -289,6 +418,25 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ga24e17d611629275d12a745908ade3fc6" name="ga24e17d611629275d12a745908ade3fc6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga24e17d611629275d12a745908ade3fc6">&#9670;&#160;</a></span>editor_show_buffer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void editor_show_buffer </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>buffer_idx</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Point the focused window at <code class="param">buffer_idx</code>. </p>
+
+</div>
+</div>
 <a id="gaa02f103aa2f40c769d77676d1f1d6854" name="gaa02f103aa2f40c769d77676d1f1d6854"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gaa02f103aa2f40c769d77676d1f1d6854">&#9670;&#160;</a></span>editor_shutdown()</h2>
 
@@ -304,7 +452,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Free every buffer's rows and filename before process exit. </p>
+<p>Free every loaded buffer's rows and filename before process exit. </p>
 
 </div>
 </div>
@@ -323,7 +471,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Create a stacked split with a new empty buffer; focus the new pane. </p>
+<p>Create a stacked split showing the current buffer; focus the new pane. </p>
 
 </div>
 </div>
@@ -342,7 +490,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Create a side-by-side split with a new empty buffer; focus the new pane. </p>
+<p>Create a side-by-side split showing the current buffer; focus the new pane. </p>
 
 </div>
 </div>
@@ -361,10 +509,9 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>When split, close the focused pane if its buffer is not dirty and unsplit. </p>
-<p>The remaining document is kept in <code>buffers</code>[0] so a later split does not discard it. </p><dl class="section return"><dt>Returns</dt><dd>0 if the pane was closed, 1 if not split (no-op), 2 if the buffer is dirty.</dd></dl>
-<p>When split, close the focused pane if its buffer is not dirty and unsplit.</p>
-<p>After unsplit, the surviving document always lives in <code>buffers</code>[0] so a later split (which reinitializes <code>buffers</code>[1]) cannot discard it. </p>
+<p>When split, close the focused pane and keep every open buffer. </p>
+<dl class="section return"><dt>Returns</dt><dd>0 if the pane was closed, 1 if not split (no-op).</dd></dl>
+<p>When split, close the focused pane and keep every open buffer. </p>
 
 </div>
 </div>
