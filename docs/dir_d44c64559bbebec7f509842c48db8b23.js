@@ -15,6 +15,7 @@ var dir_d44c64559bbebec7f509842c48db8b23 =
     [ "syntax.h", "syntax_8h.html", "syntax_8h" ],
     [ "templates.h", "templates_8h.html", "templates_8h" ],
     [ "terminal.h", "terminal_8h.html", "terminal_8h" ],
+    [ "theme.h", "theme_8h.html", "theme_8h" ],
     [ "util.h", "util_8h.html", "util_8h" ],
     [ "ze.h", "ze_8h.html", "ze_8h" ]
 ];

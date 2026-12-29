@@ -92,7 +92,7 @@ $(function(){initNavTree('status_8h.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>Status/message bar helpers and Scheme binding.  
+<p>Status/message bar helpers, Scheme presentation strings, and bindings.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="ze_8h_source.html">ze.h</a>&quot;</code><br />
 <code>#include &lt;libguile.h&gt;</code><br />
@@ -101,7 +101,7 @@ Include dependency graph for status.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="status_8h__incl.png" border="0" usemap="#ainclude_2status_8h" loading="lazy" alt=""/></div>
 <map name="ainclude_2status_8h" id="ainclude_2status_8h">
-<area shape="rect" title="Status/message bar helpers and Scheme binding." alt="" coords="116,5,240,33"/>
+<area shape="rect" title="Status/message bar helpers, Scheme presentation strings, and bindings." alt="" coords="116,5,240,33"/>
 <area shape="rect" href="ze_8h.html" title="Core editor types, macros, and global configuration." alt="" coords="110,81,158,109"/>
 <area shape="poly" title=" " alt="" coords="172,32,152,69,148,66,168,35"/>
 <area shape="rect" title=" " alt="" coords="183,81,264,109"/>
@@ -119,17 +119,23 @@ This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
 <div class="center"><img src="status_8h__dep__incl.png" border="0" usemap="#ainclude_2status_8hdep" loading="lazy" alt=""/></div>
 <map name="ainclude_2status_8hdep" id="ainclude_2status_8hdep">
-<area shape="rect" title="Status/message bar helpers and Scheme binding." alt="" coords="218,5,342,33"/>
+<area shape="rect" title="Status/message bar helpers, Scheme presentation strings, and bindings." alt="" coords="390,5,514,33"/>
 <area shape="rect" href="fileio_8c.html" title="Load/save paths into the focused buffer; serialize rows for hooks." alt="" coords="5,81,93,109"/>
-<area shape="poly" title=" " alt="" coords="225,41,91,83,89,78,223,36"/>
+<area shape="poly" title=" " alt="" coords="374,36,106,84,94,86,92,81,104,78,374,30"/>
 <area shape="rect" href="hooks_8c.html" title="Invokes user Scheme hooks around directory/file open and save (focused buffer)." alt="" coords="116,81,211,109"/>
-<area shape="poly" title=" " alt="" coords="249,41,185,83,183,78,243,42"/>
+<area shape="poly" title=" " alt="" coords="388,38,212,84,211,79,383,37"/>
 <area shape="rect" href="input_8c.html" title="Prompt loop, cursor motion, and key dispatch." alt="" coords="236,81,324,109"/>
-<area shape="poly" title=" " alt="" coords="282,47,282,82,278,79,278,51"/>
+<area shape="poly" title=" " alt="" coords="409,39,311,83,309,78,404,40"/>
 <area shape="rect" href="main_8c.html" title="Program entry point, Guile registration, and initEditor()." alt="" coords="348,81,436,109"/>
-<area shape="poly" title=" " alt="" coords="313,39,374,81,369,80,311,44"/>
+<area shape="poly" title=" " alt="" coords="434,44,404,83,401,78,429,47"/>
 <area shape="rect" href="plugins_8c.html" title="Guile/Scheme plugin API, keybindings, and window/split Scheme primitives." alt="" coords="460,81,563,109"/>
-<area shape="poly" title=" " alt="" coords="336,36,473,80,468,81,335,41"/>
+<area shape="poly" title=" " alt="" coords="473,43,504,81,499,80,471,48"/>
+<area shape="rect" href="render_8c.html" title="Multi&#45;pane draw, status/message bars, and focused cursor placement." alt="" coords="588,81,684,109"/>
+<area shape="poly" title=" " alt="" coords="499,37,606,81,600,80,498,42"/>
+<area shape="rect" href="state_8c.html" title="Implementation of multi&#45;buffer and split&#45;window layout." alt="" coords="708,81,796,109"/>
+<area shape="poly" title=" " alt="" coords="521,35,710,82,704,83,520,40"/>
+<area shape="rect" href="status_8c.html" title="Transient message line and Scheme&#45;owned status, welcome, and help text." alt="" coords="820,81,915,109"/>
+<area shape="poly" title=" " alt="" coords="529,30,808,78,823,84,817,83,807,84,529,35"/>
 </map>
 </div>
 </div>
@@ -141,9 +147,19 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga507fc962f80d3c43c23718965348520e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the transient status message using printf-style formatting.  <br /></td></tr>
 <tr class="memitem:ga1c63fc730021cf6a11906c14b59fab75" id="r_ga1c63fc730021cf6a11906c14b59fab75"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__status.html#ga1c63fc730021cf6a11906c14b59fab75">scmEditorSetStatusMessage</a> (SCM message)</td></tr>
 <tr class="memdesc:ga1c63fc730021cf6a11906c14b59fab75"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the status message from a Scheme string.  <br /></td></tr>
+<tr class="memitem:ga68da97ab63c5a56074c445941e10ec0e" id="r_ga68da97ab63c5a56074c445941e10ec0e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__status.html#ga68da97ab63c5a56074c445941e10ec0e">editorStatusBarText</a> (char **left, char **right)</td></tr>
+<tr class="memdesc:ga68da97ab63c5a56074c445941e10ec0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fill left and right status-bar text from the Scheme formatter.  <br /></td></tr>
+<tr class="memitem:gaa2519de12d3573db8b24eb51840d02da" id="r_gaa2519de12d3573db8b24eb51840d02da"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__status.html#gaa2519de12d3573db8b24eb51840d02da">editorWelcomeMessage</a> (void)</td></tr>
+<tr class="memitem:ga12bd5584e9bbbf47d51777016804df2d" id="r_ga12bd5584e9bbbf47d51777016804df2d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__status.html#ga12bd5584e9bbbf47d51777016804df2d">editorShowStartupHelp</a> (void)</td></tr>
+<tr class="memdesc:ga12bd5584e9bbbf47d51777016804df2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Show the stored startup help if no earlier message was set.  <br /></td></tr>
+<tr class="memitem:ga29a815a7530e6a5783e39476437970e6" id="r_ga29a815a7530e6a5783e39476437970e6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__status.html#ga29a815a7530e6a5783e39476437970e6">editorStatusShutdown</a> (void)</td></tr>
+<tr class="memitem:ga215a84a302d8e657ddf51ac427734d21" id="r_ga215a84a302d8e657ddf51ac427734d21"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__status.html#ga215a84a302d8e657ddf51ac427734d21">scmSetStatusFormatter</a> (SCM proc)</td></tr>
+<tr class="memitem:gaaf79c3fa25bf5306b9ea57d276290cdf" id="r_gaaf79c3fa25bf5306b9ea57d276290cdf"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__status.html#gaaf79c3fa25bf5306b9ea57d276290cdf">scmSetWelcomeMessage</a> (SCM value)</td></tr>
+<tr class="memitem:ga726270e189b3423becb9f25759e37eeb" id="r_ga726270e189b3423becb9f25759e37eeb"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__status.html#ga726270e189b3423becb9f25759e37eeb">scmSetHelpMessage</a> (SCM value)</td></tr>
+<tr class="memitem:gafa75960b63688dfbb41b4ca15c9013f2" id="r_gafa75960b63688dfbb41b4ca15c9013f2"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__status.html#gafa75960b63688dfbb41b4ca15c9013f2">scmZeVersion</a> (void)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Status/message bar helpers and Scheme binding. </p>
+<div class="textblock"><p>Status/message bar helpers, Scheme presentation strings, and bindings. </p>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

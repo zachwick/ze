@@ -96,46 +96,55 @@ $(function(){initNavTree('render_8c.html','',''); });
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;ctype.h&gt;</code><br />
 <code>#include &lt;stdio.h&gt;</code><br />
+<code>#include &lt;stdlib.h&gt;</code><br />
 <code>#include &lt;string.h&gt;</code><br />
 <code>#include &lt;unistd.h&gt;</code><br />
 <code>#include &quot;<a class="el" href="ze_8h_source.html">ze.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="row_8h_source.html">row.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="buffer_8h_source.html">buffer.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="syntax_8h_source.html">syntax.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="theme_8h_source.html">theme.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="status_8h_source.html">status.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="state_8h_source.html">state.h</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for render.c:</div>
 <div class="dyncontent">
 <div class="center"><img src="render_8c__incl.png" border="0" usemap="#asrc_2render_8c" loading="lazy" alt=""/></div>
 <map name="asrc_2render_8c" id="asrc_2render_8c">
-<area shape="rect" title="Multi&#45;pane draw, status/message bars, and focused cursor placement." alt="" coords="346,5,443,33"/>
+<area shape="rect" title="Multi&#45;pane draw, status/message bars, and focused cursor placement." alt="" coords="440,5,536,33"/>
 <area shape="rect" title=" " alt="" coords="5,81,75,109"/>
-<area shape="poly" title=" " alt="" coords="344,31,233,53,91,83,89,78,232,48,348,28"/>
+<area shape="poly" title=" " alt="" coords="437,27,288,49,91,83,89,78,287,44,442,25"/>
 <area shape="rect" title=" " alt="" coords="99,81,165,109"/>
-<area shape="poly" title=" " alt="" coords="346,36,181,83,179,78,349,31"/>
+<area shape="poly" title=" " alt="" coords="437,30,326,52,181,83,179,78,324,47,442,28"/>
 <area shape="rect" title=" " alt="" coords="189,81,259,109"/>
-<area shape="poly" title=" " alt="" coords="362,35,269,77,267,72,366,32"/>
-<area shape="rect" title=" " alt="" coords="283,81,357,109"/>
-<area shape="poly" title=" " alt="" coords="383,32,346,72,343,68,379,35"/>
-<area shape="rect" href="ze_8h.html" title="Core editor types, macros, and global configuration." alt="" coords="528,157,576,184"/>
-<area shape="poly" title=" " alt="" coords="396,31,404,69,411,89,422,107,442,125,465,139,515,161,510,160,463,144,439,129,418,110,406,92,398,71,394,36"/>
-<area shape="rect" href="row_8h.html" title="Row data structure manipulation and conversions." alt="" coords="432,81,488,109"/>
-<area shape="poly" title=" " alt="" coords="407,31,441,70,436,69,406,36"/>
-<area shape="rect" href="buffer_8h.html" title="Simple append&#45;only string buffer used for terminal drawing." alt="" coords="513,81,583,109"/>
-<area shape="poly" title=" " alt="" coords="422,31,510,74,505,74,422,36"/>
-<area shape="rect" href="syntax_8h.html" title="Syntax highlighting engine and language selection per buffer." alt="" coords="607,81,684,109"/>
-<area shape="poly" title=" " alt="" coords="440,31,594,77,589,79,439,36"/>
-<area shape="rect" href="state_8h.html" title="Multi&#45;buffer helpers, split layout, and focus management." alt="" coords="708,81,774,109"/>
-<area shape="poly" title=" " alt="" coords="443,27,554,48,696,80,690,81,553,53,444,32"/>
-<area shape="rect" title=" " alt="" coords="423,232,497,260"/>
-<area shape="poly" title=" " alt="" coords="538,184,489,225,487,220,533,186"/>
-<area shape="rect" title=" " alt="" coords="520,232,584,260"/>
-<area shape="poly" title=" " alt="" coords="554,183,554,218,550,215,550,187"/>
-<area shape="rect" title=" " alt="" coords="608,232,691,260"/>
-<area shape="poly" title=" " alt="" coords="570,182,623,224,618,222,569,187"/>
-<area shape="poly" title=" " alt="" coords="477,107,527,147,521,147,476,112"/>
-<area shape="poly" title=" " alt="" coords="631,108,582,149,579,145,626,110"/>
-<area shape="poly" title=" " alt="" coords="711,108,592,157,590,152,705,110"/>
+<area shape="poly" title=" " alt="" coords="439,35,275,82,273,77,443,32"/>
+<area shape="rect" title=" " alt="" coords="282,81,352,109"/>
+<area shape="poly" title=" " alt="" coords="455,35,363,77,360,72,460,32"/>
+<area shape="rect" title=" " alt="" coords="377,81,450,109"/>
+<area shape="poly" title=" " alt="" coords="477,32,439,72,436,68,472,35"/>
+<area shape="rect" href="ze_8h.html" title="Core editor types, macros, and global configuration." alt="" coords="714,157,763,184"/>
+<area shape="poly" title=" " alt="" coords="489,31,496,70,503,90,515,107,535,123,558,136,607,154,656,164,702,170,696,170,656,169,605,160,555,141,532,128,511,110,498,92,491,71,487,35"/>
+<area shape="rect" href="row_8h.html" title="Row data structure manipulation and conversions." alt="" coords="525,81,582,109"/>
+<area shape="poly" title=" " alt="" coords="500,31,534,70,529,69,499,36"/>
+<area shape="rect" href="buffer_8h.html" title="Simple append&#45;only string buffer used for terminal drawing." alt="" coords="606,81,676,109"/>
+<area shape="poly" title=" " alt="" coords="516,31,603,74,598,74,515,36"/>
+<area shape="rect" href="theme_8h.html" title="Named highlight&#45;color themes and the active color lookup." alt="" coords="701,81,776,109"/>
+<area shape="poly" title=" " alt="" coords="533,31,688,78,683,79,533,36"/>
+<area shape="rect" href="status_8h.html" title="Status/message bar helpers, Scheme presentation strings, and bindings." alt="" coords="890,81,963,109"/>
+<area shape="poly" title=" " alt="" coords="536,24,684,44,877,80,872,81,683,50,537,29"/>
+<area shape="rect" href="state_8h.html" title="Multi&#45;buffer helpers, split layout, and focus management." alt="" coords="800,81,866,109"/>
+<area shape="poly" title=" " alt="" coords="536,27,647,48,788,80,782,81,646,53,537,32"/>
+<area shape="rect" title=" " alt="" coords="610,232,683,260"/>
+<area shape="poly" title=" " alt="" coords="725,184,676,225,674,220,720,186"/>
+<area shape="rect" title=" " alt="" coords="707,232,770,260"/>
+<area shape="poly" title=" " alt="" coords="741,183,741,218,737,215,737,187"/>
+<area shape="rect" title=" " alt="" coords="794,232,878,260"/>
+<area shape="poly" title=" " alt="" coords="757,182,810,224,804,222,755,187"/>
+<area shape="poly" title=" " alt="" coords="582,105,703,154,697,154,581,110"/>
+<area shape="poly" title=" " alt="" coords="740,107,741,143,737,139,737,111"/>
+<area shape="poly" title=" " alt="" coords="896,109,778,157,776,152,890,110"/>
+<area shape="rect" title=" " alt="" coords="886,157,967,184"/>
+<area shape="poly" title=" " alt="" coords="928,107,929,143,925,139,925,111"/>
+<area shape="poly" title=" " alt="" coords="819,108,769,149,766,145,814,110"/>
 </map>
 </div>
 </div><table class="memberdecls">

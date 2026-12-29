@@ -15,6 +15,7 @@ var group__core =
     [ "Syntax", "group__syntax.html", "group__syntax" ],
     [ "Templates", "group__templates.html", "group__templates" ],
     [ "Terminal", "group__terminal.html", "group__terminal" ],
+    [ "Color themes", "group__theme.html", "group__theme" ],
     [ "Utilities", "group__util.html", "group__util" ],
     [ "editorSyntax", "structeditorSyntax.html", [
       [ "filematch", "structeditorSyntax.html#a9455fa58e1f665fadb963f2254546eb4", null ],

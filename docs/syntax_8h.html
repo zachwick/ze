@@ -116,19 +116,17 @@ This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
 <div class="center"><img src="syntax_8h__dep__incl.png" border="0" usemap="#ainclude_2syntax_8hdep" loading="lazy" alt=""/></div>
 <map name="ainclude_2syntax_8hdep" id="ainclude_2syntax_8hdep">
-<area shape="rect" title="Syntax highlighting engine and language selection per buffer." alt="" coords="284,5,412,33"/>
+<area shape="rect" title="Syntax highlighting engine and language selection per buffer." alt="" coords="218,5,346,33"/>
 <area shape="rect" href="fileio_8c.html" title="Load/save paths into the focused buffer; serialize rows for hooks." alt="" coords="5,81,93,109"/>
-<area shape="poly" title=" " alt="" coords="280,40,94,85,92,80,279,35"/>
+<area shape="poly" title=" " alt="" coords="227,41,92,83,90,78,226,35"/>
 <area shape="rect" href="plugins_8c.html" title="Guile/Scheme plugin API, keybindings, and window/split Scheme primitives." alt="" coords="116,81,219,109"/>
-<area shape="poly" title=" " alt="" coords="304,39,200,83,199,78,299,40"/>
-<area shape="rect" href="render_8c.html" title="Multi&#45;pane draw, status/message bars, and focused cursor placement." alt="" coords="244,81,340,109"/>
-<area shape="poly" title=" " alt="" coords="331,44,303,83,300,78,326,47"/>
-<area shape="rect" href="row_8c.html" title="Row insert/delete/update; all mutating paths take an explicit editorBuffer." alt="" coords="364,81,443,109"/>
-<area shape="poly" title=" " alt="" coords="368,43,396,81,391,80,366,48"/>
-<area shape="rect" href="state_8c.html" title="Implementation of multi&#45;buffer and split&#45;window layout." alt="" coords="468,81,556,109"/>
-<area shape="poly" title=" " alt="" coords="391,37,485,81,480,80,390,42"/>
-<area shape="rect" href="syntax_8c.html" title="Syntax highlighting engine implementation." alt="" coords="579,81,679,109"/>
-<area shape="poly" title=" " alt="" coords="413,35,582,80,576,81,412,40"/>
+<area shape="poly" title=" " alt="" coords="252,41,189,83,187,78,246,42"/>
+<area shape="rect" href="row_8c.html" title="Row insert/delete/update; all mutating paths take an explicit editorBuffer." alt="" coords="243,81,322,109"/>
+<area shape="poly" title=" " alt="" coords="284,47,284,82,280,79,280,51"/>
+<area shape="rect" href="state_8c.html" title="Implementation of multi&#45;buffer and split&#45;window layout." alt="" coords="346,81,434,109"/>
+<area shape="poly" title=" " alt="" coords="315,40,374,81,369,80,313,45"/>
+<area shape="rect" href="syntax_8c.html" title="Syntax highlighting engine implementation." alt="" coords="458,81,557,109"/>
+<area shape="poly" title=" " alt="" coords="337,36,470,80,465,81,336,41"/>
 </map>
 </div>
 </div>
@@ -140,8 +138,6 @@ Functions</h2></td></tr>
 <tr class="memdesc:gafd2ade8d4e20fc9e78850fa3ccd61ef3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Determine whether a byte is a token separator for highlighting.  <br /></td></tr>
 <tr class="memitem:ga031f26b56827e6f9e0c1ba4159753f62" id="r_ga031f26b56827e6f9e0c1ba4159753f62"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__syntax.html#ga031f26b56827e6f9e0c1ba4159753f62">editorUpdateSyntax</a> (struct <a class="el" href="structeditorBuffer.html">editorBuffer</a> *b, <a class="el" href="structerow.html">erow</a> *row)</td></tr>
 <tr class="memdesc:ga031f26b56827e6f9e0c1ba4159753f62"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute highlighting for one row using <em class="arg">b's</em> syntax rules.  <br /></td></tr>
-<tr class="memitem:ga61d99d26ac6d1ad082b2dc34498fcb9d" id="r_ga61d99d26ac6d1ad082b2dc34498fcb9d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__syntax.html#ga61d99d26ac6d1ad082b2dc34498fcb9d">editorSyntaxToColor</a> (int hl)</td></tr>
-<tr class="memdesc:ga61d99d26ac6d1ad082b2dc34498fcb9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Map a highlight class to an ANSI color code.  <br /></td></tr>
 <tr class="memitem:ga1113f93b5d8358ff0de418a21e38d3d1" id="r_ga1113f93b5d8358ff0de418a21e38d3d1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__syntax.html#ga1113f93b5d8358ff0de418a21e38d3d1">editorSelectSyntaxHighlight</a> (struct <a class="el" href="structeditorBuffer.html">editorBuffer</a> *b)</td></tr>
 <tr class="memdesc:ga1113f93b5d8358ff0de418a21e38d3d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Select language rules from <em class="arg">b-&gt;filename</em> and refresh all rows in <em class="arg">b</em>.  <br /></td></tr>
 <tr class="memitem:ga905b1ebf784ec931f1fca7d42d06dd9c" id="r_ga905b1ebf784ec931f1fca7d42d06dd9c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__syntax.html#ga905b1ebf784ec931f1fca7d42d06dd9c">editorSyntaxFilenameMatches</a> (const char *filename, char **filematch)</td></tr>

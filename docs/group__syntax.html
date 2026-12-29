@@ -112,8 +112,6 @@ Functions</h2></td></tr>
 <tr class="memdesc:gafd2ade8d4e20fc9e78850fa3ccd61ef3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Determine whether a byte is a token separator for highlighting.  <br /></td></tr>
 <tr class="memitem:ga031f26b56827e6f9e0c1ba4159753f62" id="r_ga031f26b56827e6f9e0c1ba4159753f62"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga031f26b56827e6f9e0c1ba4159753f62">editorUpdateSyntax</a> (struct <a class="el" href="structeditorBuffer.html">editorBuffer</a> *b, <a class="el" href="structerow.html">erow</a> *row)</td></tr>
 <tr class="memdesc:ga031f26b56827e6f9e0c1ba4159753f62"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute highlighting for one row using <em class="arg">b's</em> syntax rules.  <br /></td></tr>
-<tr class="memitem:ga61d99d26ac6d1ad082b2dc34498fcb9d" id="r_ga61d99d26ac6d1ad082b2dc34498fcb9d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga61d99d26ac6d1ad082b2dc34498fcb9d">editorSyntaxToColor</a> (int hl)</td></tr>
-<tr class="memdesc:ga61d99d26ac6d1ad082b2dc34498fcb9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Map a highlight class to an ANSI color code.  <br /></td></tr>
 <tr class="memitem:ga1113f93b5d8358ff0de418a21e38d3d1" id="r_ga1113f93b5d8358ff0de418a21e38d3d1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1113f93b5d8358ff0de418a21e38d3d1">editorSelectSyntaxHighlight</a> (struct <a class="el" href="structeditorBuffer.html">editorBuffer</a> *b)</td></tr>
 <tr class="memdesc:ga1113f93b5d8358ff0de418a21e38d3d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Select language rules from <em class="arg">b-&gt;filename</em> and refresh all rows in <em class="arg">b</em>.  <br /></td></tr>
 <tr class="memitem:ga905b1ebf784ec931f1fca7d42d06dd9c" id="r_ga905b1ebf784ec931f1fca7d42d06dd9c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga905b1ebf784ec931f1fca7d42d06dd9c">editorSyntaxFilenameMatches</a> (const char *filename, char **filematch)</td></tr>
@@ -298,32 +296,6 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Free the runtime registry. </p>
-
-</div>
-</div>
-<a id="ga61d99d26ac6d1ad082b2dc34498fcb9d" name="ga61d99d26ac6d1ad082b2dc34498fcb9d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga61d99d26ac6d1ad082b2dc34498fcb9d">&#9670;&#160;</a></span>editorSyntaxToColor()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">int editorSyntaxToColor </td>
-          <td>(</td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>hl</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Map a highlight class to an ANSI color code. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">hl</td><td>One of HL_* constants. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>ANSI color code suitable for 30–37 range. </dd></dl>
 
 </div>
 </div>

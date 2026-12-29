@@ -14,5 +14,6 @@ var dir_68267d1309a1af8e8297ef4c3efbcdba =
     [ "status.c", "status_8c.html", "status_8c" ],
     [ "syntax.c", "syntax_8c.html", "syntax_8c" ],
     [ "terminal.c", "terminal_8c.html", "terminal_8c" ],
+    [ "theme.c", "theme_8c.html", "theme_8c" ],
     [ "util.c", "util_8c.html", "util_8c" ]
 ];
