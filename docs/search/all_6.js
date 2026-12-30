@@ -1,14 +1,11 @@
 var searchData=
 [
-  ['file_20i_20o_0',['File I/O',['../group__fileio.html',1,'']]],
-  ['fileio_2ec_1',['fileio.c',['../fileio_8c.html',1,'']]],
-  ['fileio_2eh_2',['fileio.h',['../fileio_8h.html',1,'']]],
-  ['filematch_3',['filematch',['../structeditorSyntax.html#a9455fa58e1f665fadb963f2254546eb4',1,'editorSyntax']]],
-  ['filename_4',['filename',['../structeditorBuffer.html#abd4f52034a92bcaf14bd812a87bc12aa',1,'editorBuffer']]],
-  ['filetype_5',['filetype',['../structeditorSyntax.html#aa366ea9245f7e37cd46841675fc07148',1,'editorSyntax']]],
-  ['flags_6',['flags',['../structeditorSyntax.html#a5d142538e281dfad9bb76ca83d60f971',1,'editorSyntax']]],
-  ['focus_7',['focus',['../structeditorConfig.html#a6ab01326c9fb7be284ad01a3a3e486ef',1,'editorConfig']]],
-  ['for_20a_20new_20language_8',['Adding support for a new language',['../index.html#autotoc_md11',1,'']]],
-  ['freekeybindings_9',['freeKeyBindings',['../group__plugins.html#gaf84c4738a759dd611ef07a641b257484',1,'plugins.c']]],
-  ['freetemplates_10',['freeTemplates',['../group__plugins.html#ga9dbc17f984f9f8ef3af07d873d2ecafa',1,'plugins.c']]]
+  ['default_20keybindings_0',['Default Keybindings',['../index.html#autotoc_md5',1,'']]],
+  ['developer_20plugins_1',['Developer plugins',['../index.html#autotoc_md15',1,'']]],
+  ['die_2',['die',['../group__terminal.html#gaefa25608d36aae10af5209451e23e8e2',1,'terminal.c']]],
+  ['directory_3',['directory',['../structeditorBuffer.html#ae4b57a97b36ac965ca2802ed08f9b4b9',1,'editorBuffer']]],
+  ['directory_20mode_4',['Directory Mode',['../index.html#autotoc_md7',1,'']]],
+  ['dirty_5',['dirty',['../structeditorBuffer.html#a7c87ccbc53d5ff2556f1f0f3030752e1',1,'editorBuffer']]],
+  ['disablerawmode_6',['disableRawMode',['../group__terminal.html#gaf950834ca7c59ac798ad1995a16e6d06',1,'terminal.c']]],
+  ['documentation_7',['Documentation',['../index.html#autotoc_md4',1,'']]]
 ];

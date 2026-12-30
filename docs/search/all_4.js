@@ -1,10 +1,14 @@
 var searchData=
 [
-  ['default_20keybindings_0',['Default Keybindings',['../index.html#autotoc_md4',1,'']]],
-  ['die_1',['die',['../group__terminal.html#gaefa25608d36aae10af5209451e23e8e2',1,'terminal.c']]],
-  ['directory_2',['directory',['../structeditorBuffer.html#ae4b57a97b36ac965ca2802ed08f9b4b9',1,'editorBuffer']]],
-  ['directory_20mode_3',['Directory Mode',['../index.html#autotoc_md6',1,'']]],
-  ['dirty_4',['dirty',['../structeditorBuffer.html#a7c87ccbc53d5ff2556f1f0f3030752e1',1,'editorBuffer']]],
-  ['disablerawmode_5',['disableRawMode',['../group__terminal.html#gaf950834ca7c59ac798ad1995a16e6d06',1,'terminal.c']]],
-  ['documentation_6',['Documentation',['../index.html#autotoc_md3',1,'']]]
+  ['b_0',['b',['../structabuf.html#a690e249d33c22d13e122d06d3466378b',1,'abuf']]],
+  ['background_1',['background',['../structeditorTheme.html#ad2b3ee5d9bf890aff909126bfdaef147',1,'editorTheme']]],
+  ['backspace_2',['BACKSPACE',['../group__core.html#ggafc98e1836253d54640dce00e325aa284ad2534cebcf6f430484b7c931dd657ddc',1,'ze.h']]],
+  ['bar_3',['Status bar',['../group__status.html',1,'']]],
+  ['bindings_4',['Scheme API (bindings)',['../index.html#autotoc_md17',1,'']]],
+  ['buffer_5',['Append buffer',['../group__buffer.html',1,'']]],
+  ['buffer_2ec_6',['buffer.c',['../buffer_8c.html',1,'']]],
+  ['buffer_2eh_7',['buffer.h',['../buffer_8h.html',1,'']]],
+  ['buffer_5fcount_8',['buffer_count',['../structeditorConfig.html#a19687f9b84d2dc005f3e2ab719c62b09',1,'editorConfig']]],
+  ['buffer_5fidx_9',['buffer_idx',['../structeditorWindow.html#ac801335cfe83c7fffc4c9fd41fceca49',1,'editorWindow']]],
+  ['buffers_10',['buffers',['../structeditorConfig.html#aaa2bbd73b7be788facff825e397b939b',1,'editorConfig::buffers'],['../index.html#autotoc_md6',1,'Closing buffers']]]
 ];

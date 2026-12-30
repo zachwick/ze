@@ -1,15 +1,8 @@
 var searchData=
 [
-  ['i_20o_0',['File I/O',['../group__fileio.html',1,'']]],
-  ['idx_1',['idx',['../structerow.html#a33daa46412c006cdca26507154f82532',1,'erow']]],
-  ['index_2emd_2',['index.md',['../index_8md.html',1,'']]],
-  ['init_2eh_3',['init.h',['../init_8h.html',1,'']]],
-  ['initeditor_4',['initEditor',['../group__init.html#ga979919615ca983efccb1209f1a39cf5a',1,'main.c']]],
-  ['initialization_5',['Initialization',['../group__init.html',1,'']]],
-  ['initkeybindings_6',['initKeyBindings',['../group__plugins.html#gaf2c717f60b190173e56454ae476a4cf5',1,'plugins.c']]],
-  ['input_7',['Input',['../group__input.html',1,'']]],
-  ['input_2ec_8',['input.c',['../input_8c.html',1,'']]],
-  ['input_2eh_9',['input.h',['../input_8h.html',1,'']]],
-  ['installation_10',['Installation',['../index.html#autotoc_md1',1,'']]],
-  ['is_5fseparator_11',['is_separator',['../group__syntax.html#gafd2ade8d4e20fc9e78850fa3ccd61ef3',1,'syntax.c']]]
+  ['generator_0',['generator',['../structtemplate__entry.html#aa3612d8a5a0f906f4cef75a06a8629ae',1,'template_entry']]],
+  ['getcursorposition_1',['getCursorPosition',['../group__terminal.html#ga485c870734764c8e5acce9e16e4d70ac',1,'terminal.c']]],
+  ['getwindowsize_2',['getWindowSize',['../group__terminal.html#gaeb7a921b1f250259a639fe7b24166021',1,'terminal.c']]],
+  ['globals_3',['Core types and globals',['../group__core.html',1,'']]],
+  ['guile_20hooks_4',['Guile Hooks',['../index.html#autotoc_md16',1,'']]]
 ];

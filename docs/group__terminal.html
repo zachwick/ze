@@ -110,6 +110,8 @@ Files</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="memitem:gaefa25608d36aae10af5209451e23e8e2" id="r_gaefa25608d36aae10af5209451e23e8e2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaefa25608d36aae10af5209451e23e8e2">die</a> (const char *s)</td></tr>
 <tr class="memdesc:gaefa25608d36aae10af5209451e23e8e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Abort the program after resetting the screen and printing perror.  <br /></td></tr>
+<tr class="memitem:ga1c1bd9b15d6347927e7e1ffc05f49498" id="r_ga1c1bd9b15d6347927e7e1ffc05f49498"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1c1bd9b15d6347927e7e1ffc05f49498">editorFatal</a> (const char *fmt,...)</td></tr>
+<tr class="memdesc:ga1c1bd9b15d6347927e7e1ffc05f49498"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restore the terminal, print <code class="param">fmt</code> to stderr, and exit with status 1.  <br /></td></tr>
 <tr class="memitem:gaf950834ca7c59ac798ad1995a16e6d06" id="r_gaf950834ca7c59ac798ad1995a16e6d06"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaf950834ca7c59ac798ad1995a16e6d06">disableRawMode</a> (void)</td></tr>
 <tr class="memdesc:gaf950834ca7c59ac798ad1995a16e6d06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restore cooked terminal mode.  <br /></td></tr>
 <tr class="memitem:ga37aaa5d8dd5b525007a0645edf49638f" id="r_ga37aaa5d8dd5b525007a0645edf49638f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga37aaa5d8dd5b525007a0645edf49638f">enableRawMode</a> (void)</td></tr>
@@ -167,6 +169,44 @@ Functions</h2></td></tr>
 <p>Restore cooked terminal mode. </p>
 <p>Restores original termios captured in <code>E.orig_termios</code>. On failure, calls <a class="el" href="#gaefa25608d36aae10af5209451e23e8e2" title="Abort the program after resetting the screen and printing perror.">die()</a>.</p>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="#ga37aaa5d8dd5b525007a0645edf49638f" title="Enable raw terminal mode and register an atexit handler.">enableRawMode()</a> </dd></dl>
+
+</div>
+</div>
+<a id="ga1c1bd9b15d6347927e7e1ffc05f49498" name="ga1c1bd9b15d6347927e7e1ffc05f49498"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1c1bd9b15d6347927e7e1ffc05f49498">&#9670;&#160;</a></span>editorFatal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void editorFatal </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>fmt</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>...</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restore the terminal, print <code class="param">fmt</code> to stderr, and exit with status 1. </p>
+<p>Restore the screen, print a startup error, and exit.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">fmt</td><td>printf-style format string.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Unlike <a class="el" href="#gaefa25608d36aae10af5209451e23e8e2" title="Abort the program after resetting the screen and printing perror.">die()</a>, this prints <code class="param">fmt</code> directly so configuration errors are not passed through perror().</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">fmt</td><td>printf-style format string. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">...</td><td>Format arguments. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

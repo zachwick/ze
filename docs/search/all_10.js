@@ -1,20 +1,6 @@
 var searchData=
 [
-  ['readonly_0',['readonly',['../structeditorBuffer.html#a8c874ee58c9f0fac975c466ef5a5b033',1,'editorBuffer']]],
-  ['render_1',['render',['../structerow.html#a10ba86f063a54e241396b24e5c582599',1,'erow']]],
-  ['render_2ec_2',['render.c',['../render_8c.html',1,'']]],
-  ['render_2eh_3',['render.h',['../render_8h.html',1,'']]],
-  ['rendering_4',['Rendering',['../group__render.html',1,'']]],
-  ['right_5',['right',['../structstatus__format__out.html#a3b3a1807f90d4567efa6c975004ba6eb',1,'status_format_out']]],
-  ['row_6',['row',['../structeditorBuffer.html#a73b8706d19da629fb81142cc184fa8ed',1,'editorBuffer']]],
-  ['row_2ec_7',['row.c',['../row_8c.html',1,'']]],
-  ['row_2eh_8',['row.h',['../row_8h.html',1,'']]],
-  ['row0_9',['row0',['../structeditorWindow.html#a3446c3d44a1981cae16dd78df14b2cce',1,'editorWindow']]],
-  ['row_5fkind_5fdirectory_10',['ROW_KIND_DIRECTORY',['../group__core.html#gga2a9432bb40b719971df32b1278c014c3a3c6ce61d2941017bd503a5e75f0ca226',1,'ze.h']]],
-  ['row_5fkind_5ffile_11',['ROW_KIND_FILE',['../group__core.html#gga2a9432bb40b719971df32b1278c014c3a4ea456f3234f65318b1623712525b80c',1,'ze.h']]],
-  ['row_5fkind_5fnormal_12',['ROW_KIND_NORMAL',['../group__core.html#gga2a9432bb40b719971df32b1278c014c3a8590f6240ab77d87efe7eef45932093d',1,'ze.h']]],
-  ['rowoff_13',['rowoff',['../structeditorBuffer.html#a75e6fea138124cf5695cd9618827d39b',1,'editorBuffer']]],
-  ['rows_14',['Rows',['../group__row.html',1,'']]],
-  ['rsize_15',['rsize',['../structerow.html#ad0766333428570805c6ac3a4b756b237',1,'erow']]],
-  ['rx_16',['rx',['../structeditorBuffer.html#ac90d75b1277b6faf490dedb0b9b170f9',1,'editorBuffer']]]
+  ['o_0',['File I/O',['../group__fileio.html',1,'']]],
+  ['ok_1',['ok',['../structstatus__format__out.html#ab5b090d49aee7da77651973934df54d2',1,'status_format_out']]],
+  ['orig_5ftermios_2',['orig_termios',['../structeditorConfig.html#a23fc1bfe10a36db422d39e1c64ad354e',1,'editorConfig']]]
 ];

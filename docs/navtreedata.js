@@ -25,25 +25,31 @@
 var NAVTREE =
 [
   [ "ze", "index.html", [
-    [ "Installation", "index.html#autotoc_md1", null ],
-    [ "CLI Usage", "index.html#autotoc_md2", [
-      [ "Documentation", "index.html#autotoc_md3", null ]
+    [ "Installation", "index.html#autotoc_md1", [
+      [ "Upgrading from 1.0.0", "index.html#autotoc_md2", null ]
     ] ],
-    [ "Default Keybindings", "index.html#autotoc_md4", [
-      [ "Closing buffers", "index.html#autotoc_md5", null ],
-      [ "Directory Mode", "index.html#autotoc_md6", null ],
-      [ "Moving the cursor", "index.html#autotoc_md7", null ]
+    [ "CLI Usage", "index.html#autotoc_md3", [
+      [ "Documentation", "index.html#autotoc_md4", null ]
     ] ],
-    [ "Advanced Usage", "index.html#autotoc_md8", [
-      [ "Plugin System", "index.html#autotoc_md9", [
-        [ "Example Plugins", "index.html#autotoc_md10", null ],
-        [ "Adding support for a new language", "index.html#autotoc_md11", null ],
-        [ "Guile Hooks", "index.html#autotoc_md12", null ],
-        [ "Scheme API (bindings)", "index.html#autotoc_md13", null ]
+    [ "Default Keybindings", "index.html#autotoc_md5", [
+      [ "Closing buffers", "index.html#autotoc_md6", null ],
+      [ "Directory Mode", "index.html#autotoc_md7", null ],
+      [ "Moving the cursor", "index.html#autotoc_md8", null ]
+    ] ],
+    [ "Advanced Usage", "index.html#autotoc_md9", [
+      [ "Plugin System", "index.html#autotoc_md10", [
+        [ "Example Plugins", "index.html#autotoc_md11", null ],
+        [ "Adding support for a new language", "index.html#autotoc_md12", null ]
       ] ],
-      [ "Templates", "index.html#autotoc_md14", null ]
+      [ "Color themes", "index.html#autotoc_md13", null ],
+      [ "Status line and help text", "index.html#autotoc_md14", null ],
+      [ "Developer plugins", "index.html#autotoc_md15", [
+        [ "Guile Hooks", "index.html#autotoc_md16", null ],
+        [ "Scheme API (bindings)", "index.html#autotoc_md17", null ]
+      ] ],
+      [ "Templates", "index.html#autotoc_md18", null ]
     ] ],
-    [ "License", "index.html#autotoc_md15", null ],
+    [ "License", "index.html#autotoc_md19", null ],
     [ "Topics", "topics.html", "topics" ],
     [ "Classes", "annotated.html", [
       [ "Class List", "annotated.html", "annotated_dup" ],
@@ -71,7 +77,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"group__state.html#gae83a178fae6e2e7984215fba63bb904f"
+"group__state.html#ga93544ed4b35928c4794183aa2bafba22"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

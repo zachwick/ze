@@ -93,31 +93,38 @@ $(function(){initNavTree('index.html','',''); });
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md_docs_2index"></a></p>
 <p>ze - zach's extensible text editor</p>
-<p>ze is a simple text editor that uses GNU Guile as its extension language. It supports running guile code as pre- and post- hooks upon opening a file, opening a directory, or saving a file. Syntax highlighting for C, Python, Ruby, PHP, Rust, APL, Swift, and TypeScript is provided by Guile plugins that load when a matching file is opened.</p>
+<p>ze is an extensible text editor that uses GNU Guile as its extension language. It supports running guile code as pre- and post- hooks upon opening a file, opening a directory, or saving a file. Syntax highlighting is provided by Guile plugins that load when a matching file is opened.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
 Installation</h1>
 <p>First, you must install GNU Guile (and its related libraries) on your system. You can follow the <a href="https://www.gnu.org/software/guile/download/">official installation instructions</a> or by simply doing</p>
 <div class="fragment"><div class="line">brew install guile</div>
 </div><!-- fragment --><p>if you are using macOS.</p>
-<p>Next, you must clone the repo. This is usually done by something like</p>
+<p>Next, clone the repo:</p>
 <div class="fragment"><div class="line">git clone git@github.com:zachwick/ze</div>
-</div><!-- fragment --><p>Once you have a local clone of the repo, you must edit the path supplied to <span class="tt">scm_c_primitive_load</span> in the <span class="tt"><a class="el" href="main_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title="Start raw mode, Guile, plugins, optional file argv[1], main loop.">main</a></span> method to match wherever your local <span class="tt">zerc.scm</span> configuration file is located. A common practice is to copy the example configuration file from the repo into a <span class="tt">.ze</span> directory in your home directory. You can do this by the following:</p>
-<div class="fragment"><div class="line">mkdir ~/.ze</div>
-<div class="line">cp path/to/local/clone/zerc.scm ~/.ze/</div>
-</div><!-- fragment --><p>You should also copy the example file templates into this newly created <span class="tt">~/.ze</span> directory. The template plugins under <span class="tt">~/.ze/plugins/templates/</span> read those files.</p>
-<div class="fragment"><div class="line">cp -R templates ~/.ze/templates</div>
-</div><!-- fragment --><p>Finally, simply invoke <span class="tt">make install</span> to build ze and put the resulting binary in your PATH.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+<div class="line">cd ze</div>
+<div class="line">make install</div>
+</div><!-- fragment --><p><span class="tt">make install</span> builds ze, copies the binary to <span class="tt">~/.local/bin</span>, and installs missing files under <span class="tt">~/.ze</span>. ze loads <span class="tt">~/.ze/zerc.scm</span> from <span class="tt">$HOME</span>. Required startup files are <span class="tt">~/.ze/zerc.scm</span>, <span class="tt">~/.ze/plugins/keymap.scm</span>, <span class="tt">~/.ze/plugins/status.scm</span>, <span class="tt">~/.ze/plugins/commands.scm</span>, <span class="tt">~/.ze/plugins/directory.scm</span>, <span class="tt">~/.ze/plugins/editing.scm</span>, and <span class="tt">~/.ze/plugins/themes/default.scm</span>. Startup stops with an error if any of those files, <span class="tt">ze_config</span>, or a required hook is missing.</p>
+<p><span class="tt">make install</span> copies a shipped file only when that destination path does not already exist, so local edits to <span class="tt">zerc.scm</span> or a plugin are kept.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+Upgrading from 1.0.0</h2>
+<ol type="1">
+<li>Run <span class="tt">make install</span> from a 2.0 checkout. That adds the new required plugins and leaves an existing <span class="tt">~/.ze/zerc.scm</span> in place.</li>
+<li>Keep the 1.0 hooks in <span class="tt">zerc.scm</span>. The old <span class="tt">notes_template</span> and <span class="tt">readme_template</span> variables are unused; templates now load from <span class="tt">~/.ze/plugins/templates/</span>.</li>
+<li>If <span class="tt">~/.ze/plugins</span> still contains the 1.0 demo plugins <span class="tt">hello.scm</span>, <span class="tt">format.scm</span>, <span class="tt">go-to-line.scm</span>, <span class="tt">file-header.scm</span>, or <span class="tt">save-and-format.scm</span>, move them to <span class="tt">~/.ze/plugins/examples/</span> or delete them. Those files load at startup and can replace <span class="tt">C-g</span> or <span class="tt">postSaveHook</span>.</li>
+<li>Restart ze. <span class="tt">C-o</span> now keeps the current file open, directories open in Directory Mode, and Tab indents.</li>
+</ol>
+<p>To refresh a shipped plugin you have not customized, copy that file from the repo into <span class="tt">~/.ze/plugins</span>.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
 CLI Usage</h1>
 <p>Use <span class="tt">ze</span> to start ze, or use <span class="tt">ze &lt;filename&gt;</span> to start ze and open <span class="tt">filename</span> all at once.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
 Documentation</h2>
 <ul>
 <li><a href="modules.html">Modules</a></li>
 <li><a href="files.html">Files</a></li>
 <li><a href="annotated.html">Classes</a></li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
 Default Keybindings</h1>
 <p>The shipped chords are bound by <span class="tt">~/.ze/plugins/keymap.scm</span> through <span class="tt">bind-key</span>. <span class="tt">~/.ze/zerc.scm</span> and later plugins can replace or remove any of them.</p>
 <table class="markdownTable">
@@ -134,7 +141,11 @@ Default Keybindings</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">CTRL-s  </td><td class="markdownTableBodyNone">forward search  </td><td class="markdownTableBodyNone">Prompt the user for a string to search forward in the document for. While searching, CTRL-n moves to the next match and CTRL-b moves to the previous match. ESC quits searching and returns the cursor to the original position prior to beginning searching. ENTER quits searching and leaves the cursor at the current match.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">CTRL-i  </td><td class="markdownTableBodyNone">insert timestamp  </td><td class="markdownTableBodyNone">Inserts the current timestamp at the cursor, using the format string "%Y-%m-%d %H:%M:%S" (which yields a timestamp such as "YYYY-MM-DD HH:MM:SS")  </td></tr>
+<td class="markdownTableBodyNone">CTRL-j  </td><td class="markdownTableBodyNone">next error  </td><td class="markdownTableBodyNone">Jump to the next <span class="tt"><a href="file:line">file:line</a></span> location from the last build or test.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Tab  </td><td class="markdownTableBodyNone">indent  </td><td class="markdownTableBodyNone">Inserts one indentation level. Makefile buffers insert a literal tab.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Enter  </td><td class="markdownTableBodyNone">new line  </td><td class="markdownTableBodyNone">Inserts a newline and keeps the current indentation.  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">CTRL-d  </td><td class="markdownTableBodyNone">delete line  </td><td class="markdownTableBodyNone">Deletes the entire line that the cursor is currently on.  </td></tr>
 <tr class="markdownTableRowEven">
@@ -144,9 +155,9 @@ Default Keybindings</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">CTRL-x  </td><td class="markdownTableBodyNone">open REPL  </td><td class="markdownTableBodyNone">Opens a Guile Scheme REPL  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">CTRL+|  </td><td class="markdownTableBodyNone">split vertical  </td><td class="markdownTableBodyNone">Two panes side by side; open files with CTRL-o in the focused pane  </td></tr>
+<td class="markdownTableBodyNone">CTRL-|  </td><td class="markdownTableBodyNone">split vertical  </td><td class="markdownTableBodyNone">Two panes side by side; open files with CTRL-o in the focused pane  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">CTRL+_  </td><td class="markdownTableBodyNone">split horizontal  </td><td class="markdownTableBodyNone">Two panes stacked  </td></tr>
+<td class="markdownTableBodyNone">CTRL-_  </td><td class="markdownTableBodyNone">split horizontal  </td><td class="markdownTableBodyNone">Two panes stacked  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">CTRL-u  </td><td class="markdownTableBodyNone">next window  </td><td class="markdownTableBodyNone">Move focus to the next pane  </td></tr>
 <tr class="markdownTableRowEven">
@@ -158,14 +169,15 @@ Default Keybindings</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">CTRL-]  </td><td class="markdownTableBodyNone">next buffer  </td><td class="markdownTableBodyNone">Show the next open file in the selected window  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+<p><span class="tt">insert-timestamp!</span> remains available from the <span class="tt">CTRL-x</span> REPL.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
 Closing buffers</h2>
 <p><span class="tt">CTRL-c</span> closes the buffer in the selected window and leaves that window open. The window then shows the previous buffer in the cyclic list: the buffer before the closed one, or the last buffer when the closed buffer was first. Any other pane that was showing the closed buffer also switches to that previous buffer.</p>
 <p>A buffer with unsaved changes stays open, and the status line asks you to save it first. Closing the last remaining buffer leaves one empty unnamed buffer. <span class="tt">close-buffer!</span> follows the same rules and returns <span class="tt">#t</span> when the buffer closed.</p>
 <p><span class="tt">CTRL-+</span> closes the focused split pane. Every open buffer stays loaded. When the editor has one pane, that key leaves the layout unchanged.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
 Directory Mode</h2>
-<p>Open a directory with <span class="tt">ze &lt;directory&gt;</span> or <span class="tt">CTRL-o</span>. The listing is a read-only Directory Mode buffer. Directory names are blue and file names use the default color. Expanded directories show <span class="tt">v</span>; collapsed directories show <span class="tt">&gt;</span>.</p>
+<p>Open a directory with <span class="tt">ze &lt;directory&gt;</span> or <span class="tt">CTRL-o</span>. The listing is a read-only Directory Mode buffer. Directory names use the active theme's <span class="tt">directory</span> color and file names use the <span class="tt">normal</span> color. Expanded directories show <span class="tt">v</span>; collapsed directories show <span class="tt">&gt;</span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">chord  </th><th class="markdownTableHeadNone">name  </th><th class="markdownTableHeadNone">description  </th></tr>
@@ -179,7 +191,7 @@ Directory Mode</h2>
 <td class="markdownTableBodyNone">CTRL-c  </td><td class="markdownTableBodyNone">close buffer  </td><td class="markdownTableBodyNone">Close the listing and keep the window open  </td></tr>
 </table>
 <p><span class="tt">CTRL-w</span> reports that a Directory Mode listing cannot be saved. Editing keys report that the listing is read-only. Directory Mode needs <span class="tt">~/.ze/plugins/directory.scm</span>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
 Moving the cursor</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -189,25 +201,29 @@ Moving the cursor</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">CTRL-n  </td><td class="markdownTableBodyNone">move cursor down  </td><td class="markdownTableBodyNone">Moves the cursor down one line and either in the same column or the right-most column if the previous line does not contain a character in the original column.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">CTRL-f  </td><td class="markdownTableBodyNone">move cursor forward  </td><td class="markdownTableBodyNone">Moves the cursor one column to the left.  </td></tr>
+<td class="markdownTableBodyNone">CTRL-f  </td><td class="markdownTableBodyNone">move cursor forward  </td><td class="markdownTableBodyNone">Moves the cursor one column to the right.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">CTRL-b  </td><td class="markdownTableBodyNone">move cursor backward  </td><td class="markdownTableBodyNone">Moves the cursor one column to the right.  </td></tr>
+<td class="markdownTableBodyNone">CTRL-b  </td><td class="markdownTableBodyNone">move cursor backward  </td><td class="markdownTableBodyNone">Moves the cursor one column to the left.  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">CTRL-v  </td><td class="markdownTableBodyNone">move page down  </td><td class="markdownTableBodyNone">Moves the cursor to the beginning of the next page of content.  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">CTRL-g  </td><td class="markdownTableBodyNone">move page up  </td><td class="markdownTableBodyNone">Moves the cursor to the beginning of the previous page of content.  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
 Advanced Usage</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
 Plugin System</h2>
 <p>ze supports Guile Scheme plugins that are automatically loaded at startup.</p>
 <ul>
 <li><b>Location</b>: Place <span class="tt">.scm</span> files in <span class="tt">~/.ze/plugins</span>. All non-hidden <span class="tt">.scm</span> files in that directory are loaded when ze starts.</li>
 <li><b>Default keymap</b>: <span class="tt">~/.ze/plugins/keymap.scm</span> binds the shipped chords with <span class="tt">bind-key</span>. It loads before <span class="tt">~/.ze/zerc.scm</span> and the other plugins, so either of those can replace a default.</li>
+<li><b>Default status text</b>: <span class="tt">~/.ze/plugins/status.scm</span> sets the status formatter, welcome line, and startup help. It loads before <span class="tt">~/.ze/zerc.scm</span>, so user config can replace any of those strings.</li>
+<li><b>Shared helpers</b>: <span class="tt">~/.ze/plugins/commands.scm</span> loads before <span class="tt">~/.ze/zerc.scm</span> and defines helpers used by the build, formatter, and Git plugins.</li>
+<li><b>Developer plugins</b>: <span class="tt">editing.scm</span>, <span class="tt">build.scm</span>, <span class="tt">formatter.scm</span>, and <span class="tt">git.scm</span> define editing, project, and Git procedures for the Guile REPL.</li>
+<li><b>Theme plugins</b>: Color themes live in <span class="tt">~/.ze/plugins/themes/*.scm</span>. <span class="tt">default.scm</span> loads first so it is the initial theme. Later theme files, <span class="tt">zerc.scm</span>, and the REPL can register more themes or call <span class="tt">set-theme!</span>.</li>
 <li><b>Syntax plugins</b>: Language highlighting lives in <span class="tt">~/.ze/plugins/syntax/*.scm</span>. At startup ze only reads each file's <span class="tt">(syntax-plugin-matches ...)</span> form. Keyword lists and the rest of the plugin load the first time a matching file is opened.</li>
 <li><b>Template plugins</b>: Templates live in <span class="tt">~/.ze/plugins/templates/*.scm</span>. Each file calls <span class="tt">register-template!</span>.</li>
-<li><b>Examples</b>: <span class="tt">make install</span> will create <span class="tt">~/.ze/plugins</span> and copy the example plugins from this repo into it, including <span class="tt">plugins/syntax/</span>, <span class="tt">plugins/templates/</span>, <span class="tt">keymap.scm</span>, and <span class="tt">directory.scm</span>. Existing installs need those files copied in before highlighting, Directory Mode, the default keymap, and templates work.</li>
+<li><b>Examples</b>: <span class="tt">make install</span> creates <span class="tt">~/.ze/plugins</span> and copies missing shipped plugins from this repo, including <span class="tt">plugins/syntax/</span>, <span class="tt">plugins/templates/</span>, <span class="tt">plugins/themes/</span>, <span class="tt">keymap.scm</span>, <span class="tt">status.scm</span>, <span class="tt">commands.scm</span>, <span class="tt">directory.scm</span>, <span class="tt">editing.scm</span>, <span class="tt">build.scm</span>, <span class="tt">formatter.scm</span>, and <span class="tt">git.scm</span>. Demo plugins live in <span class="tt">plugins/examples/</span> and install to <span class="tt">~/.ze/plugins/examples/</span>, which ze does not load.</li>
 <li><b>Key bindings</b>: Use <span class="tt">(bind-key key-spec procedure)</span> to bind keys from Scheme.<ul>
 <li>Key specs can be a single character (e.g., <span class="tt">"y"</span>) or a Control chord like <span class="tt">"C-y"</span>, <span class="tt">"C-]"</span>, <span class="tt">"C-|"</span>, <span class="tt">"C-_"</span>, or <span class="tt">"C-+"</span>.</li>
 <li>Directory Mode bindings run first. Otherwise a <span class="tt">bind-key</span> procedure runs when one is bound. An unbound printable character is inserted.</li>
@@ -223,25 +239,26 @@ Plugin System</h2>
 <div class="line">  (set-editor-status &quot;Hello from ze plugin!&quot;))</div>
 <div class="line"> </div>
 <div class="line">(bind-key &quot;C-z&quot; ze-hello)</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
 Example Plugins</h3>
 <ul>
-<li><b>hello.scm</b> (<span class="tt">C-z</span>): Sets a friendly status message to demonstrate key binding (uses <span class="tt">C-z</span> so the default <span class="tt">C-y</span> previous-window chord remains available).</li>
+<li><b>hello.scm</b> (<span class="tt">C-z</span>): Sets a friendly status message to demonstrate key binding (uses <span class="tt">C-z</span> so the default <span class="tt">C-y</span> previous-window chord remains available). Copy it from <span class="tt">~/.ze/plugins/examples/</span> into <span class="tt">~/.ze/plugins</span> to load it.</li>
 <li><b>format.scm</b> (<span class="tt">C-l</span>): Trims trailing whitespace from all lines in the buffer and reports how many lines changed.</li>
 <li><b>go-to-line.scm</b> (<span class="tt">C-g</span>): Prompts for a line number and moves the cursor there, refreshing the screen.</li>
-<li><b>file-header.scm</b> (<span class="tt">C-,</span>): Inserts a simple 3-line header at the top with file name and detected type; moves cursor below header.</li>
+<li><b>file-header.scm</b>: Inserts a simple 3-line header at the top with file name and detected type; bind <span class="tt">insert-file-header</span> from <span class="tt">zerc.scm</span>.</li>
 <li><b>save-and-format.scm</b> (hook): Implements <span class="tt">postSaveHook</span> to trim trailing whitespace after saving; if changes were made it re-saves and refreshes the screen, returning a summary string.</li>
-<li><b>directory.scm</b>: Makes directory listings interactive Directory Mode buffers. Directory names are blue and file names use the default color. Enter opens a file, expands or collapses a subdirectory, and <span class="tt">/</span> filters the visible names. Existing installs need this file copied into <span class="tt">~/.ze/plugins</span>.</li>
-<li><b>keymap.scm</b>: Binds the shipped default chords. Existing installs need this file copied into <span class="tt">~/.ze/plugins</span> before those chords work.</li>
-<li><b>templates/</b>: Registers the Notes and README templates. Existing installs need this directory copied into <span class="tt">~/.ze/plugins</span>.</li>
+<li><b>directory.scm</b>: Makes directory listings interactive Directory Mode buffers. Directory names use the active theme's <span class="tt">directory</span> color and file names use the <span class="tt">normal</span> color. Enter opens a file, expands or collapses a subdirectory, and <span class="tt">/</span> filters the visible names.</li>
+<li><b>keymap.scm</b>: Binds the shipped default chords.</li>
+<li><b>status.scm</b>: Sets the status formatter, welcome line, and startup help.</li>
+<li><b>templates/</b>: Registers the Notes and README templates.</li>
 </ul>
-<p>You can remove or modify these by editing/deleting the corresponding files under <span class="tt">~/.ze/plugins</span>.</p>
+<p>You can remove or modify these by editing/deleting the corresponding files under <span class="tt">~/.ze/plugins</span>. Demo plugins stay unloaded until you copy them out of <span class="tt">examples/</span>.</p>
 <p>Language highlighting plugins live under <span class="tt">plugins/syntax/</span>:</p>
 <ul>
-<li><b>c.scm</b>, <b>python.scm</b>, <b>ruby.scm</b>, <b>php.scm</b>, <b>rust.scm</b>, <b>apl.scm</b>, <b>swift.scm</b>, <b>typescript.scm</b></li>
+<li><b>c.scm</b>, <b>python.scm</b>, <b>ruby.scm</b>, <b>php.scm</b>, <b>rust.scm</b>, <b>apl.scm</b>, <b>swift.scm</b>, <b>typescript.scm</b>, <b>scheme.scm</b>, <b>javascript.scm</b>, <b>go.scm</b>, <b>java.scm</b>, <b>shell.scm</b>, <b>json.scm</b>, <b>yaml.scm</b>, <b>toml.scm</b>, <b>makefile.scm</b>, and <b>markdown.scm</b></li>
 </ul>
 <p>Each file starts with <span class="tt">(syntax-plugin-matches ...)</span> and then calls <span class="tt">register-syntax!</span>. <span class="tt">keywords</span> are primary keywords and <span class="tt">types</span> are secondary keywords. A match pattern that starts with <span class="tt">.</span> is an extension compare; otherwise it is a substring of the filename. Re-registering the same <span class="tt">name</span> replaces that language.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
 Adding support for a new language</h3>
 <p>No C changes are required. Add one Scheme file under <span class="tt">~/.ze/plugins/syntax/</span> and restart ze.</p>
 <ol type="1">
@@ -278,9 +295,9 @@ Adding support for a new language</h3>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">match</span>  </td><td class="markdownTableBodyNone">Filename patterns used after the plugin loads  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">keywords</span>  </td><td class="markdownTableBodyNone">Primary keywords, drawn in yellow  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">keywords</span>  </td><td class="markdownTableBodyNone">Primary keywords, drawn with the active theme's <span class="tt">keyword</span> color  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">types</span>  </td><td class="markdownTableBodyNone">Secondary keywords, drawn in green  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">types</span>  </td><td class="markdownTableBodyNone">Secondary keywords, drawn with the active theme's <span class="tt">type</span> color  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">line-comment</span>  </td><td class="markdownTableBodyNone">Start marker for a comment that runs to end of line  </td></tr>
 <tr class="markdownTableRowEven">
@@ -300,7 +317,65 @@ Adding support for a new language</h3>
 </ul>
 <p>Keyword matching is whole-token: a keyword is highlighted when it is bounded by whitespace, the end of the line, or punctuation such as <span class="tt">, . ( ) + - / * = ~ % &lt; &gt; [ ] ;</span>.</p>
 <p>To ship a language with ze, add the same file under <span class="tt">plugins/syntax/</span> in the repo and run <span class="tt">make install</span>. To replace an existing language, register the same <span class="tt">name</span> again from a later plugin or from the <span class="tt">Ctrl+x</span> REPL.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+Color themes</h2>
+<p>Highlight colors come from Scheme theme plugins. A theme plugin calls <span class="tt">register-theme!</span> with a name and a mapping from highlight classes to colors, the same way a syntax plugin registers keywords.</p>
+<div class="fragment"><div class="line">(register-theme!</div>
+<div class="line"> &#39;((name . &quot;default&quot;)</div>
+<div class="line">   (colors . ((comment . cyan)</div>
+<div class="line">              (multiline-comment . cyan)</div>
+<div class="line">              (keyword . yellow)</div>
+<div class="line">              (type . green)</div>
+<div class="line">              (string . magenta)</div>
+<div class="line">              (number . red)</div>
+<div class="line">              (match . blue)</div>
+<div class="line">              (directory . blue)))))</div>
+</div><!-- fragment --><p><span class="tt">register-theme!</span> fields:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Meaning  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">name</span>  </td><td class="markdownTableBodyNone">Theme name used by <span class="tt">set-theme!</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">colors</span>  </td><td class="markdownTableBodyNone">Alist of highlight class to color  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">background</span>  </td><td class="markdownTableBodyNone">Optional terminal background color  </td></tr>
+</table>
+<p>Classes: <span class="tt">normal</span>, <span class="tt">comment</span>, <span class="tt">multiline-comment</span>, <span class="tt">keyword</span>, <span class="tt">type</span>, <span class="tt">string</span>, <span class="tt">number</span>, <span class="tt">match</span>, and <span class="tt">directory</span>.</p>
+<p>Colors: <span class="tt">black</span> through <span class="tt">white</span>, their <span class="tt">bright-</span> variants, <span class="tt">default</span>, or an integer palette index from 0 to 255. Palette indexes 0–7 use the standard ANSI colors, 8–15 use the bright colors, and 16–255 use 256-color mode.</p>
+<p>Omitted classes use the default foreground. If <span class="tt">multiline-comment</span> is omitted, it inherits <span class="tt">comment</span>. An omitted <span class="tt">background</span> leaves the terminal's default background. An unknown class or invalid color rejects the whole spec and returns <span class="tt">#f</span>. Re-registering the same <span class="tt">name</span> replaces that theme. The first registered theme becomes active.</p>
+<p>The shipped themes are <span class="tt">~/.ze/plugins/themes/default.scm</span>, <span class="tt">~/.ze/plugins/themes/bright.scm</span>, and <span class="tt">~/.ze/plugins/themes/zenburn.scm</span>. Switch themes from <span class="tt">~/.ze/zerc.scm</span> or the <span class="tt">Ctrl+x</span> REPL:</p>
+<div class="fragment"><div class="line">(set-theme! &quot;zenburn&quot;)</div>
+</div><!-- fragment --><p><span class="tt">list-themes</span> returns the registered names.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+Status line and help text</h2>
+<p>C still draws the inverted status bar, the centered welcome line, and the message bar. A Scheme plugin owns the wording.</p>
+<p><span class="tt">status.scm</span> installs the default formatter, welcome line, and help string. Override any of them from <span class="tt">zerc.scm</span> or a later plugin.</p>
+<div class="fragment"><div class="line">(set-status-formatter!</div>
+<div class="line"> (lambda ()</div>
+<div class="line">   (let ((name (or (get-filename) &quot;[No Name]&quot;))</div>
+<div class="line">         (lines (buffer-line-count))</div>
+<div class="line">         (line (+ 1 (cadr (get-cursor)))))</div>
+<div class="line">     (cons (string-append (substring name 0 (min 20 (string-length name)))</div>
+<div class="line">                          &quot; - &quot; (number-&gt;string lines) &quot; lines &quot;</div>
+<div class="line">                          (if (buffer-dirty?) &quot;(modified)&quot; &quot;&quot;))</div>
+<div class="line">           (string-append (or (get-filetype) &quot;no ft&quot;) &quot; | &quot;</div>
+<div class="line">                          (number-&gt;string line) &quot;/&quot; (number-&gt;string lines))))))</div>
+<div class="line"> </div>
+<div class="line">(set-welcome-message! (string-append &quot;ze -- version &quot; (ze-version)))</div>
+<div class="line">(set-help-message! &quot;HELP: C-o open | C-w save | C-q quit&quot;)</div>
+</div><!-- fragment --><p>The status formatter is a zero-argument procedure. It may return a pair <span class="tt">(left . right)</span> or a single string for the left side. It can read buffer state with <span class="tt">get-filename</span>, <span class="tt">buffer-line-count</span>, <span class="tt">buffer-dirty?</span>, <span class="tt">get-filetype</span>, and <span class="tt">get-cursor</span>. A missing, failing, or malformed formatter leaves the bar empty.</p>
+<p><span class="tt">set-welcome-message!</span> and <span class="tt">set-help-message!</span> accept a string or a zero-argument procedure. A procedure is evaluated once when it is set. Pass <span class="tt">#f</span> to clear the formatter, welcome line, or help text. <span class="tt">ze-version</span> returns the version used by the default welcome line.</p>
+<p>Startup shows the help message after plugins load, unless a plugin has already set a status message.</p>
+<p><span class="tt">status.scm</span> also defines <span class="tt">add-status-segment!</span>. A later plugin can append text to the default status bar, which is how <span class="tt">git.scm</span> shows the current branch. A custom formatter installed from <span class="tt">zerc.scm</span> replaces the default formatter, including those segments.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
+Developer plugins</h2>
+<p>Press <span class="tt">Ctrl+x</span> and evaluate a procedure in the Guile REPL.</p>
+<p><span class="tt">editing.scm</span> rebinds Enter and Tab, and defines <span class="tt">toggle-comment</span>, <span class="tt">duplicate-line</span>, <span class="tt">move-line-up</span>, <span class="tt">move-line-down</span>, <span class="tt">join-lines</span>, <span class="tt">indent-line</span>, and <span class="tt">dedent-line</span>. <span class="tt">insert-timestamp!</span> is available from the REPL.</p>
+<p><span class="tt">build.scm</span> finds a project root from <span class="tt">Makefile</span>, <span class="tt">Cargo.toml</span>, <span class="tt">go.mod</span>, <span class="tt">package.json</span>, or <span class="tt">pyproject.toml</span>. <span class="tt">(build)</span> and <span class="tt">(test)</span> save a named dirty buffer, run the matching command, and show the output in the other pane. <span class="tt">(run-command)</span> prompts for a shell command. <span class="tt">(next-error)</span>, <span class="tt">(previous-error)</span>, and <span class="tt">(jump-to-error)</span> open <span class="tt"><a href="file:line">file:line</a></span> locations from that output. These procedures wait until the external program finishes. <span class="tt">Ctrl+j</span> also calls <span class="tt">next-error</span>.</p>
+<p><span class="tt">formatter.scm</span> defines <span class="tt">format-buffer</span>. The default formatters are <span class="tt">clang-format</span>, <span class="tt">rustfmt</span>, <span class="tt">black</span>, <span class="tt">prettier</span>, <span class="tt">gofmt</span>, and <span class="tt">shfmt</span>. A failed formatter leaves the buffer unchanged. Add or replace a formatter with <span class="tt">(register-formatter! filetype command)</span>, where <span class="tt">command</span> is an argument list and <span class="tt">f</span> is replaced with the filename.</p>
+<p><span class="tt">git.scm</span> shows the branch in the status bar and defines <span class="tt">git-diff</span>, <span class="tt">git-status</span>, <span class="tt">git-blame</span>, and <span class="tt">git-refresh</span>.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
 Guile Hooks</h3>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -318,7 +393,7 @@ Guile Hooks</h3>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">postFileOpenHook  </td><td class="markdownTableBodyNone">string  </td><td class="markdownTableBodyNone">called after opening a file into a buffer.  </td></tr>
 </table>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
 Scheme API (bindings)</h3>
 <p>The following Scheme procedures are available to plugins. Return values are noted where relevant.</p>
 <ul>
@@ -328,6 +403,10 @@ Scheme API (bindings)</h3>
 <li><span class="tt">bind-directory-key!(key-spec, procedure)</span> — bind a key that runs only while a directory listing is focused.</li>
 <li><span class="tt">unbind-key(key-spec)</span> — remove a key binding.</li>
 <li><span class="tt">list-bindings()</span> — returns a list of <span class="tt">(key . procedure)</span> pairs.</li>
+<li><span class="tt">set-status-formatter!(procedure)</span> — set the procedure that returns status-bar text.</li>
+<li><span class="tt">set-welcome-message!(text)</span> — set the empty-buffer welcome line.</li>
+<li><span class="tt">set-help-message!(text)</span> — set the startup help message.</li>
+<li><span class="tt">ze-version()</span> — return the editor version string.</li>
 <li><span class="tt">quit!()</span> — quit, confirming first when a buffer has unsaved changes.</li>
 <li><span class="tt">open-prompt!()</span> — prompt for a path and open it.</li>
 <li><span class="tt">find!()</span> — start interactive forward search.</li>
@@ -347,7 +426,7 @@ Scheme API (bindings)</h3>
 <li><span class="tt">insert-line!(index, string)</span> — insert a new line at <span class="tt">index</span>.</li>
 <li><span class="tt">append-line!(string)</span> — append a new line to the end of the buffer.</li>
 <li><span class="tt">delete-line!(index)</span> — delete the line at <span class="tt">index</span>.</li>
-<li><span class="tt">set-line-kind!(index, kind)</span> — mark a directory-listing row as <span class="tt">"directory"</span> or <span class="tt">"file"</span>. Directory rows render in blue.</li>
+<li><span class="tt">set-line-kind!(index, kind)</span> — mark a directory-listing row as <span class="tt">"directory"</span> or <span class="tt">"file"</span>. Directory rows use the active theme's <span class="tt">directory</span> color.</li>
 <li><span class="tt">insert-text!(string)</span> — insert text at the cursor (handles <span class="tt">\n</span>).</li>
 <li><span class="tt">insert-char!(char|string)</span> — insert a single character at the cursor.</li>
 <li><span class="tt">insert-newline!()</span> — insert a newline at the cursor.</li>
@@ -382,9 +461,16 @@ Scheme API (bindings)</h3>
 <li><b>Syntax highlighting</b><ul>
 <li><span class="tt">select-syntax-for-filename!(path)</span> — set syntax by pretending the buffer is named <span class="tt">path</span>.</li>
 <li><span class="tt">get-filetype()</span> → current filetype string or <span class="tt">#f</span>.</li>
+<li><span class="tt">get-comment-markers()</span> — return the active language's line, block-start, and block-end markers.</li>
 <li><span class="tt">register-syntax!(spec)</span> — register or replace a language from an alist with <span class="tt">name</span>, <span class="tt">match</span>, <span class="tt">keywords</span>, <span class="tt">types</span>, comment markers, and highlight flags.</li>
 <li><span class="tt">syntax-plugin-matches(patterns)</span> — declare filename patterns so a syntax plugin can be discovered without loading its keyword lists.</li>
 <li><span class="tt">list-syntax()</span> → list of registered filetype names.</li>
+</ul>
+</li>
+<li><b>Themes</b><ul>
+<li><span class="tt">register-theme!(spec)</span> — register or replace a color theme from an alist.</li>
+<li><span class="tt">set-theme!(name)</span> — activate a registered theme.</li>
+<li><span class="tt">list-themes()</span> — return registered theme names.</li>
 </ul>
 </li>
 <li><b>Dirty state</b><ul>
@@ -396,6 +482,7 @@ Scheme API (bindings)</h3>
 <li><span class="tt">split-vertical!()</span> / <span class="tt">split-horizontal!()</span> — create a two-pane layout showing the current file.</li>
 <li><span class="tt">next-window!()</span> / <span class="tt">previous-window!()</span> — cycle the active pane.</li>
 <li><span class="tt">close-window!()</span> — close the focused pane when split and keep open files loaded. Returns <span class="tt">#t</span> if a pane closed.</li>
+<li><span class="tt">window-count()</span> — return the number of open panes.</li>
 </ul>
 </li>
 <li><b>Templates</b><ul>
@@ -404,7 +491,7 @@ Scheme API (bindings)</h3>
 </ul>
 </li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
 Templates</h2>
 <p><span class="tt">CTRL-t</span> prompts for a registered template and inserts it at the end of the current buffer. Notes and README are registered by <span class="tt">~/.ze/plugins/templates/notes.scm</span> and <span class="tt">~/.ze/plugins/templates/readme.scm</span>.</p>
 <p>Add a template by creating a new <span class="tt">.scm</span> file in <span class="tt">~/.ze/plugins/templates/</span>:</p>
@@ -413,9 +500,9 @@ Templates</h2>
 <div class="line">   (key . &quot;e&quot;)</div>
 <div class="line">   (path . ,(string-append (getenv &quot;HOME&quot;) &quot;/.ze/templates/email&quot;))))</div>
 </div><!-- fragment --><p>A <span class="tt">generator</span> procedure can return the template text instead of naming a <span class="tt">path</span>. Re-registering the same <span class="tt">name</span> replaces that template.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
 License</h1>
-<p>ze is copyright 2018, 2019, 2020, 2025 zach wick <a href="#" onclick="location.href='mai'+'lto:'+'zac'+'h@'+'zac'+'hw'+'ick'+'.c'+'om'; return false;">zach@<span class="obfuscator">.nosp@m.</span>zach<span class="obfuscator">.nosp@m.</span>wick.<span class="obfuscator">.nosp@m.</span>com</a> and is licensed under the GNU GPLv3 or later. You can find a copy of the GNU GPLv3 included in the project as the file named <a href="https://github.com/zachwick/genie/blob/master/LICENSE">License</a>. </p>
+<p>ze is copyright 2018, 2019, 2020, 2024, 2025, 2026 zach wick <a href="#" onclick="location.href='mai'+'lto:'+'zac'+'h@'+'zac'+'hw'+'ick'+'.c'+'om'; return false;">zach@<span class="obfuscator">.nosp@m.</span>zach<span class="obfuscator">.nosp@m.</span>wick.<span class="obfuscator">.nosp@m.</span>com</a> and is licensed under the GNU GPLv3 or later. You can find a copy of the GNU GPLv3 included in the project as the file named <a href="LICENSE.txt">LICENSE.txt</a>. </p>
 </div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>
 </div><!-- contents -->

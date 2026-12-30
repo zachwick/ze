@@ -1,20 +1,15 @@
 var searchData=
 [
-  ['hl_0',['hl',['../structerow.html#a3620022935ac561cf84dc3c0f9bfc48e',1,'erow']]],
-  ['hl_5fcomment_1',['HL_COMMENT',['../group__core.html#ggab5583f4e615b0b91c806512b59423a7fa129787a5ad1ec97dd8abd025d808d333',1,'ze.h']]],
-  ['hl_5fdirectory_2',['HL_DIRECTORY',['../group__core.html#ggab5583f4e615b0b91c806512b59423a7fa991e62f2e464375102dfeacc601bdd58',1,'ze.h']]],
-  ['hl_5fhighlight_5fnumbers_3',['HL_HIGHLIGHT_NUMBERS',['../group__core.html#ga8f4c528a8ea0afe3198c84d13dfb41ab',1,'ze.h']]],
-  ['hl_5fhighlight_5fstrings_4',['HL_HIGHLIGHT_STRINGS',['../group__core.html#gad153e738bdfb1a7e4406bb630231e894',1,'ze.h']]],
-  ['hl_5fkeyword1_5',['HL_KEYWORD1',['../group__core.html#ggab5583f4e615b0b91c806512b59423a7fa3ed0d876506626b4e68b1596d4eb7e04',1,'ze.h']]],
-  ['hl_5fkeyword2_6',['HL_KEYWORD2',['../group__core.html#ggab5583f4e615b0b91c806512b59423a7fad11fc9103676b7e2776f70b0eaeac30e',1,'ze.h']]],
-  ['hl_5fmatch_7',['HL_MATCH',['../group__core.html#ggab5583f4e615b0b91c806512b59423a7fa3d132a91a68ed18a2e17a901ee969793',1,'ze.h']]],
-  ['hl_5fmlcomment_8',['HL_MLCOMMENT',['../group__core.html#ggab5583f4e615b0b91c806512b59423a7fa75053e8913cc0d955fc7c172af21c965',1,'ze.h']]],
-  ['hl_5fnormal_9',['HL_NORMAL',['../group__core.html#ggab5583f4e615b0b91c806512b59423a7fae160620891107e3e1d3537e48213a04c',1,'ze.h']]],
-  ['hl_5fnumber_10',['HL_NUMBER',['../group__core.html#ggab5583f4e615b0b91c806512b59423a7fa7601c8b381ac249ffa52351976d96554',1,'ze.h']]],
-  ['hl_5fopen_5fcomment_11',['hl_open_comment',['../structerow.html#a7b922b08b9155f6d477d0146fecc48c8',1,'erow']]],
-  ['hl_5fstring_12',['HL_STRING',['../group__core.html#ggab5583f4e615b0b91c806512b59423a7fa5056fda00bfe4af644df9735486ff41b',1,'ze.h']]],
-  ['home_5fkey_13',['HOME_KEY',['../group__core.html#ggafc98e1836253d54640dce00e325aa284adbfee56bbc71c97e2ed80ba44706581b',1,'ze.h']]],
-  ['hooks_14',['Hooks',['../index.html#autotoc_md12',1,'Guile Hooks'],['../group__hooks.html',1,'Hooks']]],
-  ['hooks_2ec_15',['hooks.c',['../hooks_8c.html',1,'']]],
-  ['hooks_2eh_16',['hooks.h',['../hooks_8h.html',1,'']]]
+  ['file_20i_20o_0',['File I/O',['../group__fileio.html',1,'']]],
+  ['fileio_2ec_1',['fileio.c',['../fileio_8c.html',1,'']]],
+  ['fileio_2eh_2',['fileio.h',['../fileio_8h.html',1,'']]],
+  ['filematch_3',['filematch',['../structeditorSyntax.html#a9455fa58e1f665fadb963f2254546eb4',1,'editorSyntax']]],
+  ['filename_4',['filename',['../structeditorBuffer.html#abd4f52034a92bcaf14bd812a87bc12aa',1,'editorBuffer']]],
+  ['filetype_5',['filetype',['../structeditorSyntax.html#aa366ea9245f7e37cd46841675fc07148',1,'editorSyntax']]],
+  ['flags_6',['flags',['../structeditorSyntax.html#a5d142538e281dfad9bb76ca83d60f971',1,'editorSyntax']]],
+  ['focus_7',['focus',['../structeditorConfig.html#a6ab01326c9fb7be284ad01a3a3e486ef',1,'editorConfig']]],
+  ['for_20a_20new_20language_8',['Adding support for a new language',['../index.html#autotoc_md12',1,'']]],
+  ['freekeybindings_9',['freeKeyBindings',['../group__plugins.html#gaf84c4738a759dd611ef07a641b257484',1,'plugins.c']]],
+  ['freetemplates_10',['freeTemplates',['../group__plugins.html#ga9dbc17f984f9f8ef3af07d873d2ecafa',1,'plugins.c']]],
+  ['from_201_200_200_11',['Upgrading from 1.0.0',['../index.html#autotoc_md2',1,'']]]
 ];

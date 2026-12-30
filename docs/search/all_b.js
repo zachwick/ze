@@ -1,15 +1,15 @@
 var searchData=
 [
-  ['language_0',['Adding support for a new language',['../index.html#autotoc_md11',1,'']]],
-  ['layout_1',['State and window layout',['../group__state.html',1,'']]],
-  ['left_2',['left',['../structstatus__format__out.html#aa18baeba04b252f6bcdf4cdf92d6be2b',1,'status_format_out']]],
-  ['len_3',['len',['../structabuf.html#a748e008a610fd3a64b17be2316920836',1,'abuf']]],
-  ['license_4',['License',['../index.html#autotoc_md15',1,'']]],
-  ['loadcommandsplugin_5',['loadCommandsPlugin',['../group__plugins.html#ga4eabbf0191fbcb7964d1fd93ecf18ea7',1,'plugins.c']]],
-  ['loaded_6',['loaded',['../structsyntax__plugin__entry.html#accf13b14c1548b606f5bbaa932a4d651',1,'syntax_plugin_entry']]],
-  ['loadkeymap_7',['loadKeymap',['../group__plugins.html#ga0034a2b3a1bbb58d45d7f5dee3fe3490',1,'plugins.c']]],
-  ['loadplugins_8',['loadPlugins',['../group__plugins.html#ga0c41183a4c941f3e63462920444c932d',1,'plugins.c']]],
-  ['loadstatusplugin_9',['loadStatusPlugin',['../group__plugins.html#ga2e1f7b1783aaad858df475ac619305a7',1,'plugins.c']]],
-  ['loadtemplateplugins_10',['loadTemplatePlugins',['../group__plugins.html#ga80c5e7a9e5537c12fe80775d83f22c47',1,'plugins.c']]],
-  ['loadthemeplugins_11',['loadThemePlugins',['../group__plugins.html#ga23a4cf68d8cd2d19a362da8b8b08d0ca',1,'plugins.c']]]
+  ['i_20o_0',['File I/O',['../group__fileio.html',1,'']]],
+  ['idx_1',['idx',['../structerow.html#a33daa46412c006cdca26507154f82532',1,'erow']]],
+  ['index_2emd_2',['index.md',['../index_8md.html',1,'']]],
+  ['init_2eh_3',['init.h',['../init_8h.html',1,'']]],
+  ['initeditor_4',['initEditor',['../group__init.html#ga979919615ca983efccb1209f1a39cf5a',1,'main.c']]],
+  ['initialization_5',['Initialization',['../group__init.html',1,'']]],
+  ['initkeybindings_6',['initKeyBindings',['../group__plugins.html#gaf2c717f60b190173e56454ae476a4cf5',1,'plugins.c']]],
+  ['input_7',['Input',['../group__input.html',1,'']]],
+  ['input_2ec_8',['input.c',['../input_8c.html',1,'']]],
+  ['input_2eh_9',['input.h',['../input_8h.html',1,'']]],
+  ['installation_10',['Installation',['../index.html#autotoc_md1',1,'']]],
+  ['is_5fseparator_11',['is_separator',['../group__syntax.html#gafd2ade8d4e20fc9e78850fa3ccd61ef3',1,'syntax.c']]]
 ];

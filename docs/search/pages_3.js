@@ -1,6 +1,5 @@
 var searchData=
 [
-  ['default_20keybindings_0',['Default Keybindings',['../index.html#autotoc_md4',1,'']]],
-  ['directory_20mode_1',['Directory Mode',['../index.html#autotoc_md6',1,'']]],
-  ['documentation_2',['Documentation',['../index.html#autotoc_md3',1,'']]]
+  ['bindings_0',['Scheme API (bindings)',['../index.html#autotoc_md17',1,'']]],
+  ['buffers_1',['Closing buffers',['../index.html#autotoc_md6',1,'']]]
 ];

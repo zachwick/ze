@@ -119,9 +119,11 @@ This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
 <div class="center"><img src="hooks_8h__dep__incl.png" border="0" usemap="#ainclude_2hooks_8hdep" loading="lazy" alt=""/></div>
 <map name="ainclude_2hooks_8hdep" id="ainclude_2hooks_8hdep">
-<area shape="rect" title="Scheme hook integration points invoked during I/O events." alt="" coords="5,5,129,33"/>
-<area shape="rect" href="fileio_8c.html" title="Load/save paths into the focused buffer; serialize rows for hooks." alt="" coords="23,81,111,109"/>
-<area shape="poly" title=" " alt="" coords="69,47,70,81,64,80,65,51"/>
+<area shape="rect" title="Scheme hook integration points invoked during I/O events." alt="" coords="43,5,167,33"/>
+<area shape="rect" href="fileio_8c.html" title="Load/save paths into the focused buffer; serialize rows for hooks." alt="" coords="5,81,93,109"/>
+<area shape="poly" title=" " alt="" coords="88,45,61,82,57,79,83,46"/>
+<area shape="rect" href="main_8c.html" title="Program entry point, Guile registration, and initEditor()." alt="" coords="117,81,205,109"/>
+<area shape="poly" title=" " alt="" coords="125,43,154,81,148,80,123,48"/>
 </map>
 </div>
 </div>
@@ -141,6 +143,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:gae2c083bea1ec234fcc6c80db5d73258f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Invoke the Scheme <code>preSaveHook</code> with current buffer contents.  <br /></td></tr>
 <tr class="memitem:ga42957f8b54ff2a1520b0050c2eb524f6" id="r_ga42957f8b54ff2a1520b0050c2eb524f6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__hooks.html#ga42957f8b54ff2a1520b0050c2eb524f6">editorPostSaveHook</a> (void)</td></tr>
 <tr class="memdesc:ga42957f8b54ff2a1520b0050c2eb524f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Invoke the Scheme <code>postSaveHook</code> with current buffer contents.  <br /></td></tr>
+<tr class="memitem:gaeec81f8c7effa5a6ca003d01b6f552e8" id="r_gaeec81f8c7effa5a6ca003d01b6f552e8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__hooks.html#gaeec81f8c7effa5a6ca003d01b6f552e8">hooksRequireConfigured</a> (void)</td></tr>
+<tr class="memdesc:gaeec81f8c7effa5a6ca003d01b6f552e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Abort startup unless every required hook is a bound Scheme procedure.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Scheme hook integration points invoked during I/O events. </p>
