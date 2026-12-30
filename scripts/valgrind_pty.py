@@ -7,6 +7,7 @@ import fcntl
 import os
 import pty
 import select
+import shutil
 import struct
 import sys
 import tempfile
@@ -104,6 +105,11 @@ def main() -> int:
         first = os.path.join(tmp, "first.txt")
         second = os.path.join(tmp, "second.txt")
         log_path = os.path.join(tmp, "valgrind.log")
+        home = os.path.join(tmp, "home")
+        os.makedirs(os.path.join(home, ".ze"), exist_ok=True)
+        shutil.copy(os.path.join(ROOT, "zerc.scm"), os.path.join(home, ".ze", "zerc.scm"))
+        shutil.copytree(os.path.join(ROOT, "plugins"), os.path.join(home, ".ze", "plugins"))
+        shutil.copytree(os.path.join(ROOT, "templates"), os.path.join(home, ".ze", "templates"))
         with open(first, "w", encoding="utf-8") as fh:
             fh.write("alpha line\nbeta line\n")
         with open(second, "w", encoding="utf-8") as fh:
@@ -112,6 +118,7 @@ def main() -> int:
         pid, fd = pty.fork()
         if pid == 0:
             os.chdir(ROOT)
+            os.environ["HOME"] = home
             os.execvp(
                 "valgrind",
                 [

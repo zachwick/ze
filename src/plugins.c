@@ -26,6 +26,7 @@
 #include "state.h"
 #include "search.h"
 #include "init.h"
+#include "terminal.h"
 
 static SCM key_bindings[256];
 static char *key_specs[256];
@@ -158,6 +159,59 @@ static SCM eval_form_body(void *data) {
 static SCM load_plugin_body(void *data) {
   scm_c_primitive_load((const char *)data);
   return SCM_BOOL_T;
+}
+
+/**
+ * @brief Build a path under ~/.ze from $HOME.
+ * @return 0 on success, -1 if HOME is unset or the path does not fit.
+ */
+static int ze_home_path(char *out, size_t out_size, const char *relative) {
+  const char *home_dir = getenv("HOME");
+  int n;
+
+  if (out == NULL || out_size == 0 || relative == NULL) {
+    return -1;
+  }
+  memset(out, 0, out_size);
+  if (home_dir == NULL || home_dir[0] == '\0') {
+    return -1;
+  }
+  n = snprintf(out, out_size, "%s/.ze/%s", home_dir, relative);
+  if (n < 0 || (size_t)n >= out_size) {
+    return -1;
+  }
+  return 0;
+}
+
+/** @return 1 when @p path names a regular file. */
+static int ze_regular_file(const char *path) {
+  struct stat st;
+  return path != NULL && stat(path, &st) == 0 && S_ISREG(st.st_mode);
+}
+
+/**
+ * @brief Load a Scheme file and abort if evaluation fails.
+ */
+static void load_scheme_file_or_fatal(const char *path, const char *what) {
+  SCM result = scm_c_catch(SCM_BOOL_T, load_plugin_body, (void *)path,
+                           catch_to_false, NULL, NULL, NULL);
+  if (!scm_is_true(result)) {
+    editorFatal("failed to load %s from %s", what, path);
+  }
+}
+
+/**
+ * @brief Abort unless @p relative exists under ~/.ze.
+ */
+static void require_ze_file(const char *relative) {
+  char path[PATH_MAX];
+  memset(path, 0, sizeof(path));
+  if (ze_home_path(path, sizeof(path), relative) != 0) {
+    editorFatal("HOME is not set; cannot locate ~/.ze/%s", relative);
+  }
+  if (!ze_regular_file(path)) {
+    editorFatal("missing required file %s; run make install", path);
+  }
 }
 
 void pluginsFreeSyntaxIndex(void) {
@@ -401,17 +455,13 @@ void freeKeyBindings(void) {
  * @ingroup plugins
  */
 void loadKeymap(void) {
-  const char *home_dir = getenv("HOME");
-  if (home_dir == NULL) {
-    return;
-  }
   char keymap_path[PATH_MAX];
   memset(keymap_path, 0, sizeof(keymap_path));
-  snprintf(keymap_path, sizeof(keymap_path), "%s/.ze/plugins/keymap.scm", home_dir);
-  struct stat st;
-  if (stat(keymap_path, &st) == 0 && S_ISREG(st.st_mode)) {
-    scm_c_primitive_load(keymap_path);
+  require_ze_file("plugins/keymap.scm");
+  if (ze_home_path(keymap_path, sizeof(keymap_path), "plugins/keymap.scm") != 0) {
+    editorFatal("HOME is not set; cannot locate ~/.ze/plugins/keymap.scm");
   }
+  load_scheme_file_or_fatal(keymap_path, "the default keymap");
 }
 
 /**
@@ -458,17 +508,13 @@ void loadPlugins(void) {
  * @ingroup plugins
  */
 void loadStatusPlugin(void) {
-  const char *home_dir = getenv("HOME");
-  if (home_dir == NULL) {
-    return;
-  }
   char status_path[PATH_MAX];
   memset(status_path, 0, sizeof(status_path));
-  snprintf(status_path, sizeof(status_path), "%s/.ze/plugins/status.scm", home_dir);
-  struct stat st;
-  if (stat(status_path, &st) == 0 && S_ISREG(st.st_mode)) {
-    scm_c_primitive_load(status_path);
+  require_ze_file("plugins/status.scm");
+  if (ze_home_path(status_path, sizeof(status_path), "plugins/status.scm") != 0) {
+    editorFatal("HOME is not set; cannot locate ~/.ze/plugins/status.scm");
   }
+  load_scheme_file_or_fatal(status_path, "the status plugin");
 }
 
 /**
@@ -476,17 +522,54 @@ void loadStatusPlugin(void) {
  * @ingroup plugins
  */
 void loadCommandsPlugin(void) {
-  const char *home_dir = getenv("HOME");
-  if (home_dir == NULL) {
-    return;
-  }
   char commands_path[PATH_MAX];
   memset(commands_path, 0, sizeof(commands_path));
-  snprintf(commands_path, sizeof(commands_path), "%s/.ze/plugins/commands.scm", home_dir);
-  struct stat st;
-  if (stat(commands_path, &st) == 0 && S_ISREG(st.st_mode)) {
-    scm_c_primitive_load(commands_path);
+  require_ze_file("plugins/commands.scm");
+  if (ze_home_path(commands_path, sizeof(commands_path), "plugins/commands.scm") != 0) {
+    editorFatal("HOME is not set; cannot locate ~/.ze/plugins/commands.scm");
   }
+  load_scheme_file_or_fatal(commands_path, "the shared plugin helpers");
+}
+
+/**
+ * @brief Load ~/.ze/zerc.scm and require the ze_config procedure.
+ * @ingroup plugins
+ */
+void loadUserConfig(void) {
+  char config_path[PATH_MAX];
+  SCM symbol;
+  memset(config_path, 0, sizeof(config_path));
+  SCM var;
+  SCM init_func;
+
+  require_ze_file("zerc.scm");
+  if (ze_home_path(config_path, sizeof(config_path), "zerc.scm") != 0) {
+    editorFatal("HOME is not set; cannot locate ~/.ze/zerc.scm");
+  }
+  load_scheme_file_or_fatal(config_path, "user config");
+
+  symbol = scm_from_utf8_symbol("ze_config");
+  var = scm_module_variable(scm_current_module(), symbol);
+  if (scm_is_false(var) || scm_is_false(scm_variable_bound_p(var))) {
+    editorFatal("missing Scheme procedure ze_config; define it in %s", config_path);
+  }
+  init_func = scm_variable_ref(var);
+  if (scm_is_false(scm_procedure_p(init_func))) {
+    editorFatal("ze_config is not a procedure; fix %s", config_path);
+  }
+}
+
+/**
+ * @brief Abort startup if a required shipped plugin file is missing.
+ * @ingroup plugins
+ *
+ * Called after user config so a missing Directory Mode, editing, or default
+ * theme plugin is reported before the main loop starts.
+ */
+void pluginsRequireRuntime(void) {
+  require_ze_file("plugins/directory.scm");
+  require_ze_file("plugins/editing.scm");
+  require_ze_file("plugins/themes/default.scm");
 }
 
 static int load_theme_plugin(const char *themes_dir, const char *name) {

@@ -11,7 +11,7 @@
           (refresh-screen!)
           (set-editor-status (string-append "Moved to line " (number->string target)))))))
 
-;; Bind to C-g (safe remap from default page-up alias)
+;; Copy this file into ~/.ze/plugins to load it. C-g is page-up by default.
 (bind-key "C-g" goto-line)
 
 

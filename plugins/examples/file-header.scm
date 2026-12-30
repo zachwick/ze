@@ -10,7 +10,8 @@
     (set-cursor! 0 3)
     (set-editor-status "Inserted header")))
 
-;; Bind to C-, (overrides backspace alias in some contexts; demo only)
-(bind-key "C-," insert-file-header)
+;; Demo only. bind-key accepts a single character or a Control chord such as "C-z".
+;; Copy this file into ~/.ze/plugins and bind insert-file-header from zerc.scm, for example:
+;; (bind-key "C-z" insert-file-header)
 
 

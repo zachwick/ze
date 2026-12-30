@@ -16,6 +16,7 @@
 #include "init.h"
 #include "input.h"
 #include "state.h"
+#include "hooks.h"
 
 extern struct editorConfig E;
 
@@ -142,11 +143,12 @@ int main(int argc, char *argv[]) {
   loadStatusPlugin();
   loadCommandsPlugin();
   loadThemePlugins();
-  scm_c_primitive_load("/Users/zach/.ze/zerc.scm");
-  SCM init_func = scm_variable_ref(scm_c_lookup("ze_config"));
-  scm_call_0(init_func);
+  loadUserConfig();
+  hooksRequireConfigured();
+  scm_call_0(scm_variable_ref(scm_c_lookup("ze_config")));
   loadPlugins();
   loadTemplatePlugins();
+  pluginsRequireRuntime();
   editorShowStartupHelp();
   if (argc >= 2) {
     editorOpen(argv[1]);

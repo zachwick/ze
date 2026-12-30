@@ -21,7 +21,7 @@
 #include <termios.h>
 
 /** Editor version string. */
-#define ZE_VERSION "1.0.0"
+#define ZE_VERSION "2.0.0"
 /** Number of spaces used to render a tab character. */
 #define ZE_TAB_STOP 2
 /** Number of confirmations required to quit with unsaved changes. */

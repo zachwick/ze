@@ -18,6 +18,10 @@ void loadCommandsPlugin(void);
 void loadThemePlugins(void);
 void loadPlugins(void);
 void loadTemplatePlugins(void);
+/** Load ~/.ze/zerc.scm from $HOME and require ze_config. */
+void loadUserConfig(void);
+/** Abort startup if a required shipped plugin file is missing. */
+void pluginsRequireRuntime(void);
 void freeTemplates(void);
 void pluginsFreeSyntaxIndex(void);
 void pluginsEnsureSyntaxForFilename(const char *filename);
