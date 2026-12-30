@@ -90,6 +90,8 @@ static void registerSchemeApi(void) {
   scm_c_define_gsubr("search-forward!", 1, 0, 0, (scm_t_subr)&scmSearchForward);
   scm_c_define_gsubr("select-syntax-for-filename!", 1, 0, 0, (scm_t_subr)&scmSelectSyntaxForFilename);
   scm_c_define_gsubr("get-filetype", 0, 0, 0, (scm_t_subr)&scmGetFiletype);
+  scm_c_define_gsubr("get-comment-markers", 0, 0, 0, (scm_t_subr)&scmGetCommentMarkers);
+  scm_c_define_gsubr("window-count", 0, 0, 0, (scm_t_subr)&scmWindowCount);
   scm_c_define_gsubr("register-syntax!", 1, 0, 0, (scm_t_subr)&scmRegisterSyntax);
   scm_c_define_gsubr("syntax-plugin-matches", 1, 0, 0, (scm_t_subr)&scmSyntaxPluginMatches);
   scm_c_define_gsubr("list-syntax", 0, 0, 0, (scm_t_subr)&scmListSyntax);
@@ -138,6 +140,7 @@ int main(int argc, char *argv[]) {
   registerSchemeApi();
   loadKeymap();
   loadStatusPlugin();
+  loadCommandsPlugin();
   loadThemePlugins();
   scm_c_primitive_load("/Users/zach/.ze/zerc.scm");
   SCM init_func = scm_variable_ref(scm_c_lookup("ze_config"));

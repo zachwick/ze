@@ -415,7 +415,7 @@ void loadKeymap(void) {
 }
 
 /**
- * @brief Load top-level Scheme plugins except the keymap and status plugin, then discover syntax plugins.
+ * @brief Load top-level Scheme plugins except the keymap, status, and helper plugins, then discover syntax plugins.
  * @ingroup plugins
  */
 void loadPlugins(void) {
@@ -434,7 +434,8 @@ void loadPlugins(void) {
         if (!entry) continue;
         const char *name = entry->d_name;
         if (name[0] == '.') { free(entry); continue; }
-        if (strcmp(name, "keymap.scm") == 0 || strcmp(name, "status.scm") == 0) {
+        if (strcmp(name, "keymap.scm") == 0 || strcmp(name, "status.scm") == 0 ||
+            strcmp(name, "commands.scm") == 0) {
           free(entry);
           continue;
         }
@@ -467,6 +468,24 @@ void loadStatusPlugin(void) {
   struct stat st;
   if (stat(status_path, &st) == 0 && S_ISREG(st.st_mode)) {
     scm_c_primitive_load(status_path);
+  }
+}
+
+/**
+ * @brief Load shared Scheme helpers before user config and other plugins.
+ * @ingroup plugins
+ */
+void loadCommandsPlugin(void) {
+  const char *home_dir = getenv("HOME");
+  if (home_dir == NULL) {
+    return;
+  }
+  char commands_path[PATH_MAX];
+  memset(commands_path, 0, sizeof(commands_path));
+  snprintf(commands_path, sizeof(commands_path), "%s/.ze/plugins/commands.scm", home_dir);
+  struct stat st;
+  if (stat(commands_path, &st) == 0 && S_ISREG(st.st_mode)) {
+    scm_c_primitive_load(commands_path);
   }
 }
 
@@ -1199,6 +1218,39 @@ SCM scmGetFiletype(void) {
     return SCM_BOOL_F;
   }
   return scm_from_locale_string(b->syntax->filetype);
+}
+
+static SCM comment_marker_or_false(const char *marker) {
+  if (marker == NULL || marker[0] == '\0') {
+    return SCM_BOOL_F;
+  }
+  return scm_from_locale_string(marker);
+}
+
+/**
+ * @brief Return the focused buffer's comment markers.
+ * @ingroup plugins
+ * @note Scheme procedure: get-comment-markers
+ * @return List of line, block-start, and block-end markers, using \c #f for a missing marker, or \c #f when no syntax is active.
+ */
+SCM scmGetCommentMarkers(void) {
+  struct editorBuffer *b = editor_current_buffer();
+  if (b->syntax == NULL) {
+    return SCM_BOOL_F;
+  }
+  return scm_list_3(comment_marker_or_false(b->syntax->singleline_comment_start),
+                    comment_marker_or_false(b->syntax->multiline_comment_start),
+                    comment_marker_or_false(b->syntax->multiline_comment_end));
+}
+
+/**
+ * @brief Return how many editor panes are open.
+ * @ingroup plugins
+ * @note Scheme procedure: window-count
+ * @return Scheme integer, 1 or 2.
+ */
+SCM scmWindowCount(void) {
+  return scm_from_int(E.nwindows);
 }
 
 /**

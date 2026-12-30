@@ -2,7 +2,7 @@
 
 **ze** - zach's extensible text editor
 
-ze is an extensible text editor that uses GNU Guile as its extension language. It supports running guile code as pre- and post- hooks upon opening a file, opening a directory, or saving a file. Syntax highlighting for C, Python, Ruby, PHP, Rust, APL, Swift, and TypeScript is provided by Guile plugins that load when a matching file is opened.
+ze is an extensible text editor that uses GNU Guile as its extension language. It supports running guile code as pre- and post- hooks upon opening a file, opening a directory, or saving a file. Syntax highlighting is provided by Guile plugins that load when a matching file is opened.
 
 See [the docs](https://zachwick.github.io/ze/) for more information.
 
@@ -10,7 +10,9 @@ See [the docs](https://zachwick.github.io/ze/) for more information.
 
 - **Simple and lightweight**: Minimal text editor with essential functionality
 - **Extensible**: Uses GNU Guile for scripting and customization
-- **Syntax highlighting**: C, Python, Ruby, PHP, Rust, APL, Swift, and TypeScript via lazy-loaded Guile plugins
+- **Syntax highlighting**: C, Python, Ruby, PHP, Rust, APL, Swift, TypeScript, Scheme, JavaScript, Go, Java, shell, JSON, YAML, TOML, Makefile, and Markdown via lazy-loaded Guile plugins
+- **Editing helpers**: Auto-indent, comment toggle, and line commands
+- **Build, format, and Git**: Run project commands, format the buffer, and inspect Git status from the Guile REPL
 - **Color themes**: Highlight colors come from Scheme theme plugins; switch or replace them without changing C
 - **Status and help text**: The status bar, welcome line, and startup help are supplied by a Scheme plugin
 - **Hooks system**: Pre- and post- hooks for file operations
@@ -77,6 +79,7 @@ The shipped chords are bound by `~/.ze/plugins/keymap.scm`. Override them from `
 
 | Key      | Action         | Description                                                      |
 | -------- | -------------- | ---------------------------------------------------------------- |
+| `Ctrl+j` | Next error | Jump to the next `file:line` location from the last build or test |
 | `Ctrl+o` | Open path      | Open another file or directory and keep the current buffer loaded |
 | `Ctrl+w` | Write to file  | Write/Save the current buffer to a file. Directory Mode listings stay read-only |
 | `Ctrl+c` | Close buffer   | Close the current saved buffer, keep the window open, and show the previous buffer |
@@ -101,7 +104,8 @@ The shipped chords are bound by `~/.ze/plugins/keymap.scm`. Override them from `
 
 | Key      | Action              | Description                                             |
 | -------- | ------------------- | ------------------------------------------------------- |
-| `Ctrl+i` | Insert timestamp    | Inserts current timestamp at cursor                     |
+| `Tab` | Indent | Inserts one indentation level. Makefile buffers insert a literal tab |
+| `Enter` | New line | Inserts a newline and keeps the current indentation |
 | `Ctrl+d` | Delete line         | Deletes the entire line that the cursor is currently on |
 | `Ctrl+k` | Delete rest of line | Deletes from cursor position to end of line             |
 | `Ctrl+h` | Delete character    | Deletes the character at cursor position                |
@@ -159,10 +163,12 @@ ze supports Guile Scheme plugins that are automatically loaded at startup.
 - **Location**: Plugins are `.scm` files placed in `~/.ze/plugins`. All non-hidden `.scm` files in that directory are loaded at startup.
 - **Default keymap**: `~/.ze/plugins/keymap.scm` binds the shipped chords with `bind-key`. It loads before `~/.ze/zerc.scm` and the other plugins, so either of those can replace or remove a default with `bind-key` or `unbind-key`.
 - **Default status text**: `~/.ze/plugins/status.scm` sets the status formatter, welcome line, and startup help. It loads before `~/.ze/zerc.scm`, so user config can replace any of those strings.
+- **Shared helpers**: `~/.ze/plugins/commands.scm` loads before `~/.ze/zerc.scm` and defines helpers used by the build, formatter, and Git plugins.
+- **Developer plugins**: `editing.scm`, `build.scm`, `formatter.scm`, and `git.scm` define editing, project, and Git procedures for the Guile REPL.
 - **Theme plugins**: Color themes live in `~/.ze/plugins/themes/*.scm`. `default.scm` loads first so it is the initial theme. Later theme files, `zerc.scm`, and the REPL can register more themes or call `set-theme!`.
 - **Syntax plugins**: Language highlighting lives in `~/.ze/plugins/syntax/*.scm`. At startup ze only reads each file's `(syntax-plugin-matches ...)` form. The rest of the plugin, including keyword lists, loads the first time a matching file is opened.
 - **Template plugins**: Templates live in `~/.ze/plugins/templates/*.scm`. Each file calls `register-template!` with a name, a selector key, and either a file path or a Scheme generator.
-- **Examples**: `make install` creates `~/.ze/plugins` and copies the example plugins from the repo, including `plugins/syntax/`, `plugins/templates/`, `plugins/themes/`, `keymap.scm`, `status.scm`, and `directory.scm`. Existing installs need those files copied in before highlighting, Directory Mode, the default keymap, templates, themes, and status text work.
+- **Examples**: `make install` creates `~/.ze/plugins` and copies the example plugins from the repo, including `plugins/syntax/`, `plugins/templates/`, `plugins/themes/`, `keymap.scm`, `status.scm`, `commands.scm`, `directory.scm`, `editing.scm`, `build.scm`, `formatter.scm`, and `git.scm`. Existing installs need those files copied in before highlighting, Directory Mode, the default keymap, templates, themes, status text, and developer commands work.
 - **API exposed to Scheme** (non-exhaustive):
   - `set-editor-status(string)` — set the status line message
   - `bind-key(key-spec, procedure)` — bind a key to a Scheme procedure
@@ -191,9 +197,11 @@ ze supports Guile Scheme plugins that are automatically loaded at startup.
   - `close-window!` — close the focused pane when split and keep open files loaded (`#t` if it closed)
   - `close-buffer!` — close the focused buffer if it is saved, keep the window open, and show the previous buffer (`#t` if it closed). Closing the last buffer leaves one empty unnamed buffer
   - `next-buffer!`, `previous-buffer!` — cycle the file shown in the selected window
+  - `get-comment-markers()` — return the active language's line, block-start, and block-end markers
+  - `window-count()` — return the number of open panes
 - **Key specs**: A single character (e.g., `"y"`), or a Control chord such as `"C-y"`, `"C-]"`, `"C-|"`, `"C-_"`, or `"C-+"`.
 - **Input handling**: Directory Mode bindings run first. Otherwise a `bind-key` procedure runs when one is bound. An unbound printable character is inserted.
-- **REPL**: Press `Ctrl+x` to open a one-line Scheme prompt inside ze to evaluate expressions in the current environment.
+- **REPL**: Press `Ctrl+x` to open a one-line Scheme prompt inside ze to evaluate expressions in the current environment. Plugin procedures such as `(toggle-comment)`, `(build)`, and `(git-status)` are called from this prompt.
 
 #### Minimal examples
 
@@ -367,6 +375,20 @@ The status formatter is a zero-argument procedure. It may return a pair `(left .
 `set-welcome-message!` and `set-help-message!` accept a string or a zero-argument procedure. A procedure is evaluated once when it is set. Pass `#f` to clear the formatter, welcome line, or help text. `ze-version` returns the version used by the default welcome line.
 
 Startup shows the help message after plugins load, unless a plugin has already set a status message.
+
+`status.scm` also defines `add-status-segment!`. A later plugin can append text to the default status bar, which is how `git.scm` shows the current branch. A custom formatter installed from `zerc.scm` replaces the default formatter, including those segments.
+
+### Developer plugins
+
+Press `Ctrl+x` and evaluate a procedure in the Guile REPL.
+
+`editing.scm` rebinds Enter and Tab, and defines `toggle-comment`, `duplicate-line`, `move-line-up`, `move-line-down`, `join-lines`, `indent-line`, and `dedent-line`. `insert-timestamp!` is available from the REPL.
+
+`build.scm` finds a project root from `Makefile`, `Cargo.toml`, `go.mod`, `package.json`, or `pyproject.toml`. `(build)` and `(test)` save a named dirty buffer, run the matching command, and show the output in the other pane. `(run-command)` prompts for a shell command. `(next-error)`, `(previous-error)`, and `(jump-to-error)` open `file:line` locations from that output. These procedures wait until the external program finishes. `Ctrl+j` also calls `next-error`.
+
+`formatter.scm` defines `format-buffer`. The default formatters are `clang-format`, `rustfmt`, `black`, `prettier`, `gofmt`, and `shfmt`. A failed formatter leaves the buffer unchanged. Add or replace a formatter with `(register-formatter! filetype command)`, where `command` is an argument list and `%f` is replaced with the filename.
+
+`git.scm` shows the branch in the status bar and defines `git-diff`, `git-status`, `git-blame`, and `git-refresh`.
 
 ### Guile Hooks
 
