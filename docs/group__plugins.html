@@ -116,10 +116,12 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga0034a2b3a1bbb58d45d7f5dee3fe3490"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load the shipped default keymap before user config and plugins.  <br /></td></tr>
 <tr class="memitem:ga2e1f7b1783aaad858df475ac619305a7" id="r_ga2e1f7b1783aaad858df475ac619305a7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga2e1f7b1783aaad858df475ac619305a7">loadStatusPlugin</a> (void)</td></tr>
 <tr class="memdesc:ga2e1f7b1783aaad858df475ac619305a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load the shipped status formatter before user config and plugins.  <br /></td></tr>
+<tr class="memitem:ga4eabbf0191fbcb7964d1fd93ecf18ea7" id="r_ga4eabbf0191fbcb7964d1fd93ecf18ea7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga4eabbf0191fbcb7964d1fd93ecf18ea7">loadCommandsPlugin</a> (void)</td></tr>
+<tr class="memdesc:ga4eabbf0191fbcb7964d1fd93ecf18ea7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load shared Scheme helpers before user config and other plugins.  <br /></td></tr>
 <tr class="memitem:ga23a4cf68d8cd2d19a362da8b8b08d0ca" id="r_ga23a4cf68d8cd2d19a362da8b8b08d0ca"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga23a4cf68d8cd2d19a362da8b8b08d0ca">loadThemePlugins</a> (void)</td></tr>
 <tr class="memdesc:ga23a4cf68d8cd2d19a362da8b8b08d0ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load theme plugins from ~/.ze/plugins/themes, with default.scm first.  <br /></td></tr>
 <tr class="memitem:ga0c41183a4c941f3e63462920444c932d" id="r_ga0c41183a4c941f3e63462920444c932d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga0c41183a4c941f3e63462920444c932d">loadPlugins</a> (void)</td></tr>
-<tr class="memdesc:ga0c41183a4c941f3e63462920444c932d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load top-level Scheme plugins except the keymap and status plugin, then discover syntax plugins.  <br /></td></tr>
+<tr class="memdesc:ga0c41183a4c941f3e63462920444c932d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load top-level Scheme plugins except the keymap, status, and helper plugins, then discover syntax plugins.  <br /></td></tr>
 <tr class="memitem:ga80c5e7a9e5537c12fe80775d83f22c47" id="r_ga80c5e7a9e5537c12fe80775d83f22c47"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga80c5e7a9e5537c12fe80775d83f22c47">loadTemplatePlugins</a> (void)</td></tr>
 <tr class="memdesc:ga80c5e7a9e5537c12fe80775d83f22c47"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load template plugins from ~/.ze/plugins/templates.  <br /></td></tr>
 <tr class="memitem:ga9dbc17f984f9f8ef3af07d873d2ecafa" id="r_ga9dbc17f984f9f8ef3af07d873d2ecafa"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga9dbc17f984f9f8ef3af07d873d2ecafa">freeTemplates</a> (void)</td></tr>
@@ -196,6 +198,10 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga70626d22f31d26519307f660719bc119"><td class="mdescLeft">&#160;</td><td class="mdescRight">Select syntax based on a filename, without opening the file.  <br /></td></tr>
 <tr class="memitem:gaa8b6e25318fa2cf14ea511928bc100c0" id="r_gaa8b6e25318fa2cf14ea511928bc100c0"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaa8b6e25318fa2cf14ea511928bc100c0">scmGetFiletype</a> (void)</td></tr>
 <tr class="memdesc:gaa8b6e25318fa2cf14ea511928bc100c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the current filetype name from syntax highlighting.  <br /></td></tr>
+<tr class="memitem:gab0d19be12ddd7356ca134747d41c6723" id="r_gab0d19be12ddd7356ca134747d41c6723"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gab0d19be12ddd7356ca134747d41c6723">scmGetCommentMarkers</a> (void)</td></tr>
+<tr class="memdesc:gab0d19be12ddd7356ca134747d41c6723"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the focused buffer's comment markers.  <br /></td></tr>
+<tr class="memitem:gabfd3f6a178d754bb5ef2bbc408b7e74d" id="r_gabfd3f6a178d754bb5ef2bbc408b7e74d"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gabfd3f6a178d754bb5ef2bbc408b7e74d">scmWindowCount</a> (void)</td></tr>
+<tr class="memdesc:gabfd3f6a178d754bb5ef2bbc408b7e74d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return how many editor panes are open.  <br /></td></tr>
 <tr class="memitem:ga1bf0ed4c768e52178a4d2bd3041ae483" id="r_ga1bf0ed4c768e52178a4d2bd3041ae483"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1bf0ed4c768e52178a4d2bd3041ae483">scmRegisterSyntax</a> (SCM spec)</td></tr>
 <tr class="memdesc:ga1bf0ed4c768e52178a4d2bd3041ae483"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register or replace a language highlighting definition.  <br /></td></tr>
 <tr class="memitem:ga8554c7e3414e7539ac292841e8d6b3f5" id="r_ga8554c7e3414e7539ac292841e8d6b3f5"><td class="memItemLeft" align="right" valign="top">SCM&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga8554c7e3414e7539ac292841e8d6b3f5">scmSyntaxPluginMatches</a> (SCM match_list)</td></tr>
@@ -359,6 +365,25 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ga4eabbf0191fbcb7964d1fd93ecf18ea7" name="ga4eabbf0191fbcb7964d1fd93ecf18ea7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4eabbf0191fbcb7964d1fd93ecf18ea7">&#9670;&#160;</a></span>loadCommandsPlugin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void loadCommandsPlugin </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Load shared Scheme helpers before user config and other plugins. </p>
+
+</div>
+</div>
 <a id="ga0034a2b3a1bbb58d45d7f5dee3fe3490" name="ga0034a2b3a1bbb58d45d7f5dee3fe3490"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga0034a2b3a1bbb58d45d7f5dee3fe3490">&#9670;&#160;</a></span>loadKeymap()</h2>
 
@@ -393,7 +418,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Load top-level Scheme plugins except the keymap and status plugin, then discover syntax plugins. </p>
+<p>Load top-level Scheme plugins except the keymap, status, and helper plugins, then discover syntax plugins. </p>
 
 </div>
 </div>
@@ -940,6 +965,27 @@ Functions</h2></td></tr>
 <p>Start interactive forward search. </p>
 <dl class="section note"><dt>Note</dt><dd>Scheme procedure: find! </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd><code>SCM_BOOL_T</code>. </dd></dl>
+
+</div>
+</div>
+<a id="gab0d19be12ddd7356ca134747d41c6723" name="gab0d19be12ddd7356ca134747d41c6723"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab0d19be12ddd7356ca134747d41c6723">&#9670;&#160;</a></span>scmGetCommentMarkers()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SCM scmGetCommentMarkers </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return the focused buffer's comment markers. </p>
+<dl class="section note"><dt>Note</dt><dd>Scheme procedure: get-comment-markers </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>List of line, block-start, and block-end markers, using <code>#f</code> for a missing marker, or <code>#f</code> when no syntax is active. </dd></dl>
 
 </div>
 </div>
@@ -2058,6 +2104,27 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><code>SCM_BOOL_T</code>. </dd></dl>
+
+</div>
+</div>
+<a id="gabfd3f6a178d754bb5ef2bbc408b7e74d" name="gabfd3f6a178d754bb5ef2bbc408b7e74d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabfd3f6a178d754bb5ef2bbc408b7e74d">&#9670;&#160;</a></span>scmWindowCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SCM scmWindowCount </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return how many editor panes are open. </p>
+<dl class="section note"><dt>Note</dt><dd>Scheme procedure: window-count </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Scheme integer, 1 or 2. </dd></dl>
 
 </div>
 </div>

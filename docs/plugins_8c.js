@@ -7,6 +7,7 @@ var plugins_8c =
     [ "freeKeyBindings", "group__plugins.html#gaf84c4738a759dd611ef07a641b257484", null ],
     [ "freeTemplates", "group__plugins.html#ga9dbc17f984f9f8ef3af07d873d2ecafa", null ],
     [ "initKeyBindings", "group__plugins.html#gaf2c717f60b190173e56454ae476a4cf5", null ],
+    [ "loadCommandsPlugin", "group__plugins.html#ga4eabbf0191fbcb7964d1fd93ecf18ea7", null ],
     [ "loadKeymap", "group__plugins.html#ga0034a2b3a1bbb58d45d7f5dee3fe3490", null ],
     [ "loadPlugins", "group__plugins.html#ga0c41183a4c941f3e63462920444c932d", null ],
     [ "loadStatusPlugin", "group__plugins.html#ga2e1f7b1783aaad858df475ac619305a7", null ],
@@ -34,6 +35,7 @@ var plugins_8c =
     [ "scmDeleteLine", "group__plugins.html#ga2c4d4c699c6bde194c2f057be465f8ee", null ],
     [ "scmDeleteToEol", "group__plugins.html#ga03a2246e117f70098d433772ed45ca0e", null ],
     [ "scmFind", "group__plugins.html#ga31b33da1b6d9235c03d272ae6f1ae0c9", null ],
+    [ "scmGetCommentMarkers", "group__plugins.html#gab0d19be12ddd7356ca134747d41c6723", null ],
     [ "scmGetCursor", "group__plugins.html#ga5b19ed9dc86e9349aea7edb142707c85", null ],
     [ "scmGetFilename", "group__plugins.html#ga310f0958617de3a98e9defba9f8ab526", null ],
     [ "scmGetFiletype", "group__plugins.html#gaa8b6e25318fa2cf14ea511928bc100c0", null ],
@@ -80,5 +82,6 @@ var plugins_8c =
     [ "scmSplitVertical", "group__plugins.html#ga07e883a3c1aec675b667ac32eceac7e9", null ],
     [ "scmSyntaxPluginMatches", "group__plugins.html#ga8554c7e3414e7539ac292841e8d6b3f5", null ],
     [ "scmUnbindKey", "group__plugins.html#gaa501599374f6c5187e4770a4b760c4ed", null ],
+    [ "scmWindowCount", "group__plugins.html#gabfd3f6a178d754bb5ef2bbc408b7e74d", null ],
     [ "E", "group__core.html#ga2102c449d589a72385cc03ed8906854f", null ]
 ];
