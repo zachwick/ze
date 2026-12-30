@@ -1669,3 +1669,162 @@
    fun:GC_generic_malloc_many
    fun:allocate_words_with_freelist
 }
+
+# Conservative GC scans uninitialized frames while loading Scheme at startup.
+{
+   runtime_96
+   Memcheck:Value8
+   fun:GC_mark_and_push_stack
+   fun:GC_push_all_eager
+   fun:GC_default_push_other_roots
+   fun:GC_push_roots
+   fun:GC_mark_some
+   fun:GC_stopped_mark
+   fun:GC_try_to_collect_inner
+   fun:GC_collect_or_expand
+   fun:GC_allocobj
+   fun:GC_generic_malloc_inner
+   fun:GC_generic_malloc_many
+   fun:cons_rest
+}
+
+{
+   runtime_97
+   Memcheck:Cond
+   fun:GC_mark_and_push_stack
+   fun:GC_push_all_eager
+   fun:GC_default_push_other_roots
+   fun:GC_push_roots
+   fun:GC_mark_some
+   fun:GC_stopped_mark
+   fun:GC_try_to_collect_inner
+   fun:GC_collect_or_expand
+   fun:GC_allocobj
+   fun:GC_generic_malloc_inner
+   fun:GC_generic_malloc_many
+   fun:cons_rest
+}
+
+{
+   runtime_98
+   Memcheck:Value8
+   fun:GC_add_to_black_list_stack
+   fun:GC_push_all_eager
+   fun:GC_default_push_other_roots
+   fun:GC_push_roots
+   fun:GC_mark_some
+   fun:GC_stopped_mark
+   fun:GC_try_to_collect_inner
+   fun:GC_grow_table
+   fun:GC_register_disappearing_link_inner
+   fun:register_disappearing_links
+   fun:scm_c_weak_table_put_x
+   fun:scm_set_source_properties_x
+}
+
+{
+   runtime_99
+   Memcheck:Cond
+   fun:GC_add_to_black_list_stack
+   fun:GC_push_all_eager
+   fun:GC_default_push_other_roots
+   fun:GC_push_roots
+   fun:GC_mark_some
+   fun:GC_stopped_mark
+   fun:GC_try_to_collect_inner
+   fun:GC_grow_table
+   fun:GC_register_disappearing_link_inner
+   fun:register_disappearing_links
+   fun:scm_c_weak_table_put_x
+   fun:scm_set_source_properties_x
+}
+
+{
+   runtime_100
+   Memcheck:Value8
+   fun:GC_add_to_black_list_normal
+   fun:GC_mark_and_push_stack
+   fun:GC_push_all_eager
+   fun:GC_default_push_other_roots
+   fun:GC_push_roots
+   fun:GC_mark_some
+   fun:GC_stopped_mark
+   fun:GC_try_to_collect_inner
+   fun:GC_grow_table
+   fun:GC_register_disappearing_link_inner
+   fun:register_disappearing_links
+   fun:scm_c_weak_table_put_x
+}
+
+{
+   runtime_101
+   Memcheck:Cond
+   fun:GC_add_to_black_list_normal
+   fun:GC_mark_and_push_stack
+   fun:GC_push_all_eager
+   fun:GC_default_push_other_roots
+   fun:GC_push_roots
+   fun:GC_mark_some
+   fun:GC_stopped_mark
+   fun:GC_try_to_collect_inner
+   fun:GC_grow_table
+   fun:GC_register_disappearing_link_inner
+   fun:register_disappearing_links
+   fun:scm_c_weak_table_put_x
+}
+
+{
+   runtime_102
+   Memcheck:Value8
+   fun:thread_mark
+   fun:GC_mark_from
+   fun:GC_mark_local
+   fun:GC_mark_thread
+   fun:_pthread_start
+   fun:thread_start
+}
+
+{
+   runtime_103
+   Memcheck:Cond
+   fun:thread_mark
+   fun:GC_mark_from
+   fun:GC_mark_local
+   fun:GC_mark_thread
+   fun:_pthread_start
+   fun:thread_start
+}
+
+{
+   runtime_104
+   Memcheck:Value8
+   fun:GC_mark_and_push_stack
+   fun:GC_push_all_eager
+   fun:GC_default_push_other_roots
+   fun:GC_push_roots
+   fun:GC_mark_some
+   fun:GC_stopped_mark
+   fun:GC_try_to_collect_inner
+   fun:GC_collect_or_expand
+   fun:GC_allocobj
+   fun:GC_generic_malloc_inner
+   fun:GC_register_disappearing_link_inner
+   fun:weak_set_add_x
+}
+
+{
+   runtime_105
+   Memcheck:Cond
+   fun:GC_mark_and_push_stack
+   fun:GC_push_all_eager
+   fun:GC_default_push_other_roots
+   fun:GC_push_roots
+   fun:GC_mark_some
+   fun:GC_stopped_mark
+   fun:GC_try_to_collect_inner
+   fun:GC_collect_or_expand
+   fun:GC_allocobj
+   fun:GC_generic_malloc_inner
+   fun:GC_register_disappearing_link_inner
+   fun:weak_set_add_x
+}

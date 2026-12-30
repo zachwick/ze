@@ -25,6 +25,13 @@ void postFileOpenHook(void);
 void editorPreSaveHook(void);
 /** Called after saving the focused buffer to disk. */
 void editorPostSaveHook(void);
+/**
+ * @brief Abort startup unless every required hook is a bound Scheme procedure.
+ *
+ * Required names: @c preSaveHook, @c postSaveHook, @c preDirOpenHook,
+ * @c postDirOpenHook, @c preFileOpenHook, and @c postFileOpenHook.
+ */
+void hooksRequireConfigured(void);
 
 /** @} */
 

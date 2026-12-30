@@ -4,6 +4,7 @@
  * @ingroup terminal
  */
 #include <errno.h>
+#include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -183,6 +184,29 @@ void die(const char *s) {
   write(STDOUT_FILENO, "\x1b[2J", 4);
   write(STDOUT_FILENO, "\x1b[H", 3);
   perror(s);
+  exit(1);
+}
+
+/**
+ * @brief Restore the screen, print a startup error, and exit.
+ * @ingroup terminal
+ *
+ * Unlike die(), this prints @p fmt directly so configuration errors are not
+ * passed through perror().
+ *
+ * @param[in] fmt printf-style format string.
+ * @param[in] ... Format arguments.
+ */
+void editorFatal(const char *fmt, ...) {
+  va_list ap;
+  write(STDOUT_FILENO, "\x1b[0m", 4);
+  write(STDOUT_FILENO, "\x1b[2J", 4);
+  write(STDOUT_FILENO, "\x1b[H", 3);
+  fputs("ze: ", stderr);
+  va_start(ap, fmt);
+  vfprintf(stderr, fmt, ap);
+  va_end(ap);
+  fputc('\n', stderr);
   exit(1);
 }
 

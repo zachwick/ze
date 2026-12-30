@@ -2,11 +2,11 @@
 
 ze - zach's extensible text editor
 
-ze is a simple text editor that uses GNU Guile as its extension language. It supports running guile code as pre- and post- hooks upon opening a file, opening a directory, or saving a file. Syntax highlighting for C, Python, Ruby, PHP, Rust, APL, Swift, and TypeScript is provided by Guile plugins that load when a matching file is opened. 
+ze is an extensible text editor that uses GNU Guile as its extension language. It supports running guile code as pre- and post- hooks upon opening a file, opening a directory, or saving a file. Syntax highlighting is provided by Guile plugins that load when a matching file is opened.
 
 ## Installation
 
-First, you must install GNU Guile (and its related libraries) on your system. You can follow the [official installation instructions](https://www.gnu.org/software/guile/download/) or by simply doing 
+First, you must install GNU Guile (and its related libraries) on your system. You can follow the [official installation instructions](https://www.gnu.org/software/guile/download/) or by simply doing
 
 ```
 brew install guile
@@ -14,26 +14,26 @@ brew install guile
 
 if you are using macOS.
 
-Next, you must clone the repo. This is usually done by something like
+Next, clone the repo:
 
 ```
 git clone git@github.com:zachwick/ze
+cd ze
+make install
 ```
 
-Once you have a local clone of the repo, you must edit the path supplied to `scm_c_primitive_load` in the `main` method to match wherever your local `zerc.scm` configuration file is located. A common practice is to copy the example configuration file from the repo into a `.ze` directory in your home directory. You can do this by the following:
+`make install` builds ze, copies the binary to `~/.local/bin`, and installs missing files under `~/.ze`. ze loads `~/.ze/zerc.scm` from `$HOME`. Required startup files are `~/.ze/zerc.scm`, `~/.ze/plugins/keymap.scm`, `~/.ze/plugins/status.scm`, `~/.ze/plugins/commands.scm`, `~/.ze/plugins/directory.scm`, `~/.ze/plugins/editing.scm`, and `~/.ze/plugins/themes/default.scm`. Startup stops with an error if any of those files, `ze_config`, or a required hook is missing.
 
-```
-mkdir ~/.ze
-cp path/to/local/clone/zerc.scm ~/.ze/
-```
+`make install` copies a shipped file only when that destination path does not already exist, so local edits to `zerc.scm` or a plugin are kept.
 
-You should also copy the example file templates into this newly created `~/.ze` directory. The template plugins under `~/.ze/plugins/templates/` read those files.
+### Upgrading from 1.0.0
 
-```
-cp -R templates ~/.ze/templates
-```
+1. Run `make install` from a 2.0 checkout. That adds the new required plugins and leaves an existing `~/.ze/zerc.scm` in place.
+2. Keep the 1.0 hooks in `zerc.scm`. The old `notes_template` and `readme_template` variables are unused; templates now load from `~/.ze/plugins/templates/`.
+3. If `~/.ze/plugins` still contains the 1.0 demo plugins `hello.scm`, `format.scm`, `go-to-line.scm`, `file-header.scm`, or `save-and-format.scm`, move them to `~/.ze/plugins/examples/` or delete them. Those files load at startup and can replace `C-g` or `postSaveHook`.
+4. Restart ze. `C-o` now keeps the current file open, directories open in Directory Mode, and Tab indents.
 
-Finally, simply invoke `make install` to build ze and put the resulting binary in your PATH.
+To refresh a shipped plugin you have not customized, copy that file from the repo into `~/.ze/plugins`.
 
 ## CLI Usage
 
@@ -56,18 +56,22 @@ The shipped chords are bound by `~/.ze/plugins/keymap.scm` through `bind-key`. `
 | CTRL-q | quit | Quit ze. Warns if any open buffer has unsaved changes. |
 | CTRL-t | clone a template | Prompts the user for a template to clone into the current buffer. |
 | CTRL-s | forward search | Prompt the user for a string to search forward in the document for. While searching, CTRL-n moves to the next match and CTRL-b moves to the previous match. ESC quits searching and returns the cursor to the original position prior to beginning searching. ENTER quits searching and leaves the cursor at the current match. |
-| CTRL-i | insert timestamp | Inserts the current timestamp at the cursor, using the format string "%Y-%m-%d %H:%M:%S" (which yields a timestamp such as "YYYY-MM-DD HH:MM:SS") |
+| CTRL-j | next error | Jump to the next `file:line` location from the last build or test. |
+| Tab | indent | Inserts one indentation level. Makefile buffers insert a literal tab. |
+| Enter | new line | Inserts a newline and keeps the current indentation. |
 | CTRL-d | delete line | Deletes the entire line that the cursor is currently on. |
 | CTRL-k | delete rest of line | Deletes the line from the cursor's current position to the end of the current line. |
 | CTRL-h | delete character | Deletes the character at the cursor's position. |
 | CTRL-x | open REPL | Opens a Guile Scheme REPL |
-| CTRL+\| | split vertical | Two panes side by side; open files with CTRL-o in the focused pane |
-| CTRL+_ | split horizontal | Two panes stacked |
+| CTRL-\| | split vertical | Two panes side by side; open files with CTRL-o in the focused pane |
+| CTRL-_ | split horizontal | Two panes stacked |
 | CTRL-u | next window | Move focus to the next pane |
 | CTRL-y | previous window | Move focus to the previous pane |
 | CTRL-c | close buffer | Close the current saved buffer, keep the window open, and show the previous buffer. A buffer with unsaved changes stays open. Closing the last buffer leaves one empty unnamed buffer |
 | CTRL-+ | close window | When split, close the focused pane and keep every open file loaded |
 | CTRL-] | next buffer | Show the next open file in the selected window |
+
+`insert-timestamp!` remains available from the `CTRL-x` REPL.
 
 ### Closing buffers
 
@@ -79,7 +83,7 @@ A buffer with unsaved changes stays open, and the status line asks you to save i
 
 ### Directory Mode
 
-Open a directory with `ze <directory>` or `CTRL-o`. The listing is a read-only Directory Mode buffer. Directory names are blue and file names use the default color. Expanded directories show `v`; collapsed directories show `>`.
+Open a directory with `ze <directory>` or `CTRL-o`. The listing is a read-only Directory Mode buffer. Directory names use the active theme's `directory` color and file names use the `normal` color. Expanded directories show `v`; collapsed directories show `>`.
 
 | chord | name | description |
 | -- | -- | -- |
@@ -96,8 +100,8 @@ Open a directory with `ze <directory>` or `CTRL-o`. The listing is a read-only D
 | -- | -- | -- |
 | CTRL-p | move cursor up | Moves the cursor up one line and either in the same column or the right-most column if the previous line does not contain a character in the original column. |
 | CTRL-n | move cursor down | Moves the cursor down one line and either in the same column or the right-most column if the previous line does not contain a character in the original column. |
-| CTRL-f | move cursor forward | Moves the cursor one column to the left. |
-| CTRL-b | move cursor backward | Moves the cursor one column to the right. |
+| CTRL-f | move cursor forward | Moves the cursor one column to the right. |
+| CTRL-b | move cursor backward | Moves the cursor one column to the left. |
 | CTRL-v | move page down | Moves the cursor to the beginning of the next page of content. |
 | CTRL-g | move page up | Moves the cursor to the beginning of the previous page of content. |
 
@@ -109,9 +113,13 @@ ze supports Guile Scheme plugins that are automatically loaded at startup.
 
 - **Location**: Place `.scm` files in `~/.ze/plugins`. All non-hidden `.scm` files in that directory are loaded when ze starts.
 - **Default keymap**: `~/.ze/plugins/keymap.scm` binds the shipped chords with `bind-key`. It loads before `~/.ze/zerc.scm` and the other plugins, so either of those can replace a default.
+- **Default status text**: `~/.ze/plugins/status.scm` sets the status formatter, welcome line, and startup help. It loads before `~/.ze/zerc.scm`, so user config can replace any of those strings.
+- **Shared helpers**: `~/.ze/plugins/commands.scm` loads before `~/.ze/zerc.scm` and defines helpers used by the build, formatter, and Git plugins.
+- **Developer plugins**: `editing.scm`, `build.scm`, `formatter.scm`, and `git.scm` define editing, project, and Git procedures for the Guile REPL.
+- **Theme plugins**: Color themes live in `~/.ze/plugins/themes/*.scm`. `default.scm` loads first so it is the initial theme. Later theme files, `zerc.scm`, and the REPL can register more themes or call `set-theme!`.
 - **Syntax plugins**: Language highlighting lives in `~/.ze/plugins/syntax/*.scm`. At startup ze only reads each file's `(syntax-plugin-matches ...)` form. Keyword lists and the rest of the plugin load the first time a matching file is opened.
 - **Template plugins**: Templates live in `~/.ze/plugins/templates/*.scm`. Each file calls `register-template!`.
-- **Examples**: `make install` will create `~/.ze/plugins` and copy the example plugins from this repo into it, including `plugins/syntax/`, `plugins/templates/`, `keymap.scm`, and `directory.scm`. Existing installs need those files copied in before highlighting, Directory Mode, the default keymap, and templates work.
+- **Examples**: `make install` creates `~/.ze/plugins` and copies missing shipped plugins from this repo, including `plugins/syntax/`, `plugins/templates/`, `plugins/themes/`, `keymap.scm`, `status.scm`, `commands.scm`, `directory.scm`, `editing.scm`, `build.scm`, `formatter.scm`, and `git.scm`. Demo plugins live in `plugins/examples/` and install to `~/.ze/plugins/examples/`, which ze does not load.
 - **Key bindings**: Use `(bind-key key-spec procedure)` to bind keys from Scheme.
   - Key specs can be a single character (e.g., `"y"`) or a Control chord like `"C-y"`, `"C-]"`, `"C-|"`, `"C-_"`, or `"C-+"`.
   - Directory Mode bindings run first. Otherwise a `bind-key` procedure runs when one is bound. An unbound printable character is inserted.
@@ -131,20 +139,21 @@ Minimal plugin example (`~/.ze/plugins/hello.scm`):
 
 #### Example Plugins
 
-- **hello.scm** (`C-z`): Sets a friendly status message to demonstrate key binding (uses `C-z` so the default `C-y` previous-window chord remains available).
+- **hello.scm** (`C-z`): Sets a friendly status message to demonstrate key binding (uses `C-z` so the default `C-y` previous-window chord remains available). Copy it from `~/.ze/plugins/examples/` into `~/.ze/plugins` to load it.
 - **format.scm** (`C-l`): Trims trailing whitespace from all lines in the buffer and reports how many lines changed.
 - **go-to-line.scm** (`C-g`): Prompts for a line number and moves the cursor there, refreshing the screen.
-- **file-header.scm** (`C-,`): Inserts a simple 3-line header at the top with file name and detected type; moves cursor below header.
+- **file-header.scm**: Inserts a simple 3-line header at the top with file name and detected type; bind `insert-file-header` from `zerc.scm`.
 - **save-and-format.scm** (hook): Implements `postSaveHook` to trim trailing whitespace after saving; if changes were made it re-saves and refreshes the screen, returning a summary string.
-- **directory.scm**: Makes directory listings interactive Directory Mode buffers. Directory names are blue and file names use the default color. Enter opens a file, expands or collapses a subdirectory, and `/` filters the visible names. Existing installs need this file copied into `~/.ze/plugins`.
-- **keymap.scm**: Binds the shipped default chords. Existing installs need this file copied into `~/.ze/plugins` before those chords work.
-- **templates/**: Registers the Notes and README templates. Existing installs need this directory copied into `~/.ze/plugins`.
+- **directory.scm**: Makes directory listings interactive Directory Mode buffers. Directory names use the active theme's `directory` color and file names use the `normal` color. Enter opens a file, expands or collapses a subdirectory, and `/` filters the visible names.
+- **keymap.scm**: Binds the shipped default chords.
+- **status.scm**: Sets the status formatter, welcome line, and startup help.
+- **templates/**: Registers the Notes and README templates.
 
-You can remove or modify these by editing/deleting the corresponding files under `~/.ze/plugins`.
+You can remove or modify these by editing/deleting the corresponding files under `~/.ze/plugins`. Demo plugins stay unloaded until you copy them out of `examples/`.
 
 Language highlighting plugins live under `plugins/syntax/`:
 
-- **c.scm**, **python.scm**, **ruby.scm**, **php.scm**, **rust.scm**, **apl.scm**, **swift.scm**, **typescript.scm**
+- **c.scm**, **python.scm**, **ruby.scm**, **php.scm**, **rust.scm**, **apl.scm**, **swift.scm**, **typescript.scm**, **scheme.scm**, **javascript.scm**, **go.scm**, **java.scm**, **shell.scm**, **json.scm**, **yaml.scm**, **toml.scm**, **makefile.scm**, and **markdown.scm**
 
 Each file starts with `(syntax-plugin-matches ...)` and then calls `register-syntax!`. `keywords` are primary keywords and `types` are secondary keywords. A match pattern that starts with `.` is an extension compare; otherwise it is a substring of the filename. Re-registering the same `name` replaces that language.
 
@@ -186,8 +195,8 @@ Example: add Go highlighting in `~/.ze/plugins/syntax/go.scm`:
 | -- | -- |
 | `name` | Filetype shown in the status bar |
 | `match` | Filename patterns used after the plugin loads |
-| `keywords` | Primary keywords, drawn in yellow |
-| `types` | Secondary keywords, drawn in green |
+| `keywords` | Primary keywords, drawn with the active theme's `keyword` color |
+| `types` | Secondary keywords, drawn with the active theme's `type` color |
 | `line-comment` | Start marker for a comment that runs to end of line |
 | `block-comment-start` | Start marker for a multi-line comment |
 | `block-comment-end` | End marker for a multi-line comment |
@@ -203,6 +212,87 @@ Match rules:
 Keyword matching is whole-token: a keyword is highlighted when it is bounded by whitespace, the end of the line, or punctuation such as `, . ( ) + - / * = ~ % < > [ ] ;`.
 
 To ship a language with ze, add the same file under `plugins/syntax/` in the repo and run `make install`. To replace an existing language, register the same `name` again from a later plugin or from the `Ctrl+x` REPL.
+
+### Color themes
+
+Highlight colors come from Scheme theme plugins. A theme plugin calls `register-theme!` with a name and a mapping from highlight classes to colors, the same way a syntax plugin registers keywords.
+
+```scheme
+(register-theme!
+ '((name . "default")
+   (colors . ((comment . cyan)
+              (multiline-comment . cyan)
+              (keyword . yellow)
+              (type . green)
+              (string . magenta)
+              (number . red)
+              (match . blue)
+              (directory . blue)))))
+```
+
+`register-theme!` fields:
+
+| Field | Meaning |
+| -- | -- |
+| `name` | Theme name used by `set-theme!` |
+| `colors` | Alist of highlight class to color |
+| `background` | Optional terminal background color |
+
+Classes: `normal`, `comment`, `multiline-comment`, `keyword`, `type`, `string`, `number`, `match`, and `directory`.
+
+Colors: `black` through `white`, their `bright-` variants, `default`, or an integer palette index from 0 to 255. Palette indexes 0–7 use the standard ANSI colors, 8–15 use the bright colors, and 16–255 use 256-color mode.
+
+Omitted classes use the default foreground. If `multiline-comment` is omitted, it inherits `comment`. An omitted `background` leaves the terminal's default background. An unknown class or invalid color rejects the whole spec and returns `#f`. Re-registering the same `name` replaces that theme. The first registered theme becomes active.
+
+The shipped themes are `~/.ze/plugins/themes/default.scm`, `~/.ze/plugins/themes/bright.scm`, and `~/.ze/plugins/themes/zenburn.scm`. Switch themes from `~/.ze/zerc.scm` or the `Ctrl+x` REPL:
+
+```scheme
+(set-theme! "zenburn")
+```
+
+`list-themes` returns the registered names.
+
+### Status line and help text
+
+C still draws the inverted status bar, the centered welcome line, and the message bar. A Scheme plugin owns the wording.
+
+`status.scm` installs the default formatter, welcome line, and help string. Override any of them from `zerc.scm` or a later plugin.
+
+```scheme
+(set-status-formatter!
+ (lambda ()
+   (let ((name (or (get-filename) "[No Name]"))
+         (lines (buffer-line-count))
+         (line (+ 1 (cadr (get-cursor)))))
+     (cons (string-append (substring name 0 (min 20 (string-length name)))
+                          " - " (number->string lines) " lines "
+                          (if (buffer-dirty?) "(modified)" ""))
+           (string-append (or (get-filetype) "no ft") " | "
+                          (number->string line) "/" (number->string lines))))))
+
+(set-welcome-message! (string-append "ze -- version " (ze-version)))
+(set-help-message! "HELP: C-o open | C-w save | C-q quit")
+```
+
+The status formatter is a zero-argument procedure. It may return a pair `(left . right)` or a single string for the left side. It can read buffer state with `get-filename`, `buffer-line-count`, `buffer-dirty?`, `get-filetype`, and `get-cursor`. A missing, failing, or malformed formatter leaves the bar empty.
+
+`set-welcome-message!` and `set-help-message!` accept a string or a zero-argument procedure. A procedure is evaluated once when it is set. Pass `#f` to clear the formatter, welcome line, or help text. `ze-version` returns the version used by the default welcome line.
+
+Startup shows the help message after plugins load, unless a plugin has already set a status message.
+
+`status.scm` also defines `add-status-segment!`. A later plugin can append text to the default status bar, which is how `git.scm` shows the current branch. A custom formatter installed from `zerc.scm` replaces the default formatter, including those segments.
+
+### Developer plugins
+
+Press `Ctrl+x` and evaluate a procedure in the Guile REPL.
+
+`editing.scm` rebinds Enter and Tab, and defines `toggle-comment`, `duplicate-line`, `move-line-up`, `move-line-down`, `join-lines`, `indent-line`, and `dedent-line`. `insert-timestamp!` is available from the REPL.
+
+`build.scm` finds a project root from `Makefile`, `Cargo.toml`, `go.mod`, `package.json`, or `pyproject.toml`. `(build)` and `(test)` save a named dirty buffer, run the matching command, and show the output in the other pane. `(run-command)` prompts for a shell command. `(next-error)`, `(previous-error)`, and `(jump-to-error)` open `file:line` locations from that output. These procedures wait until the external program finishes. `Ctrl+j` also calls `next-error`.
+
+`formatter.scm` defines `format-buffer`. The default formatters are `clang-format`, `rustfmt`, `black`, `prettier`, `gofmt`, and `shfmt`. A failed formatter leaves the buffer unchanged. Add or replace a formatter with `(register-formatter! filetype command)`, where `command` is an argument list and `%f` is replaced with the filename.
+
+`git.scm` shows the branch in the status bar and defines `git-diff`, `git-status`, `git-blame`, and `git-refresh`.
 
 #### Guile Hooks
 
@@ -225,6 +315,10 @@ The following Scheme procedures are available to plugins. Return values are note
   - `bind-directory-key!(key-spec, procedure)` — bind a key that runs only while a directory listing is focused.
   - `unbind-key(key-spec)` — remove a key binding.
   - `list-bindings()` — returns a list of `(key . procedure)` pairs.
+  - `set-status-formatter!(procedure)` — set the procedure that returns status-bar text.
+  - `set-welcome-message!(text)` — set the empty-buffer welcome line.
+  - `set-help-message!(text)` — set the startup help message.
+  - `ze-version()` — return the editor version string.
   - `quit!()` — quit, confirming first when a buffer has unsaved changes.
   - `open-prompt!()` — prompt for a path and open it.
   - `find!()` — start interactive forward search.
@@ -243,7 +337,7 @@ The following Scheme procedures are available to plugins. Return values are note
   - `insert-line!(index, string)` — insert a new line at `index`.
   - `append-line!(string)` — append a new line to the end of the buffer.
   - `delete-line!(index)` — delete the line at `index`.
-  - `set-line-kind!(index, kind)` — mark a directory-listing row as `"directory"` or `"file"`. Directory rows render in blue.
+  - `set-line-kind!(index, kind)` — mark a directory-listing row as `"directory"` or `"file"`. Directory rows use the active theme's `directory` color.
   - `insert-text!(string)` — insert text at the cursor (handles `\n`).
   - `insert-char!(char|string)` — insert a single character at the cursor.
   - `insert-newline!()` — insert a newline at the cursor.
@@ -274,9 +368,15 @@ The following Scheme procedures are available to plugins. Return values are note
 - **Syntax highlighting**
   - `select-syntax-for-filename!(path)` — set syntax by pretending the buffer is named `path`.
   - `get-filetype()` → current filetype string or `#f`.
+  - `get-comment-markers()` — return the active language's line, block-start, and block-end markers.
   - `register-syntax!(spec)` — register or replace a language from an alist with `name`, `match`, `keywords`, `types`, comment markers, and highlight flags.
   - `syntax-plugin-matches(patterns)` — declare filename patterns so a syntax plugin can be discovered without loading its keyword lists.
   - `list-syntax()` → list of registered filetype names.
+
+- **Themes**
+  - `register-theme!(spec)` — register or replace a color theme from an alist.
+  - `set-theme!(name)` — activate a registered theme.
+  - `list-themes()` — return registered theme names.
 
 - **Dirty state**
   - `buffer-dirty?()` → `#t` if the buffer has unsaved changes.
@@ -286,6 +386,7 @@ The following Scheme procedures are available to plugins. Return values are note
   - `split-vertical!()` / `split-horizontal!()` — create a two-pane layout showing the current file.
   - `next-window!()` / `previous-window!()` — cycle the active pane.
   - `close-window!()` — close the focused pane when split and keep open files loaded. Returns `#t` if a pane closed.
+  - `window-count()` — return the number of open panes.
 
 - **Templates**
   - `clone-template!()` — invoke the template cloning prompt.
@@ -308,6 +409,6 @@ A `generator` procedure can return the template text instead of naming a `path`.
 
 ## License
 
-ze is copyright 2018, 2019, 2020, 2025 zach wick <zach@zachwick.com> and is licensed
+ze is copyright 2018, 2019, 2020, 2024, 2025, 2026 zach wick <zach@zachwick.com> and is licensed
 under the GNU GPLv3 or later. You can find a copy of the GNU GPLv3
-included in the project as the file named [License](https://github.com/zachwick/genie/blob/master/LICENSE).
+included in the project as the file named [LICENSE.txt](LICENSE.txt).

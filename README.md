@@ -42,18 +42,23 @@ if you are using macOS.
    git clone git@github.com:zachwick/ze
    cd ze
   ```
-2. **Set up configuration**:
-  ```bash
-   mkdir ~/.ze
-   cp zerc.scm ~/.ze/
-   cp -R templates ~/.ze/templates
-  ```
-3. **Edit the configuration path**:
-  You must edit the path supplied to `scm_c_primitive_load` in the `main` method to match wherever your local `zerc.scm` configuration file is located. A common practice is to copy the example configuration file from the repo into a `.ze` directory in your home directory.
-4. **Build and install**:
+2. **Build and install**:
   ```bash
    make install
   ```
+
+`make install` builds `ze`, copies the binary to `~/.local/bin`, and installs missing files under `~/.ze`. ze loads `~/.ze/zerc.scm` from `$HOME`. Required startup files are `~/.ze/zerc.scm`, `~/.ze/plugins/keymap.scm`, `~/.ze/plugins/status.scm`, `~/.ze/plugins/commands.scm`, `~/.ze/plugins/directory.scm`, `~/.ze/plugins/editing.scm`, and `~/.ze/plugins/themes/default.scm`. Startup stops with an error if any of those files, `ze_config`, or a required hook is missing.
+
+`make install` copies a shipped file only when that destination path does not already exist, so local edits to `zerc.scm` or a plugin are kept.
+
+### Upgrading from 1.0.0
+
+1. Run `make install` from a 2.0 checkout. That adds the new required plugins and leaves an existing `~/.ze/zerc.scm` in place.
+2. Keep the 1.0 hooks in `zerc.scm`. The old `notes_template` and `readme_template` variables are unused; templates now load from `~/.ze/plugins/templates/`.
+3. If `~/.ze/plugins` still contains the 1.0 demo plugins `hello.scm`, `format.scm`, `go-to-line.scm`, `file-header.scm`, or `save-and-format.scm`, move them to `~/.ze/plugins/examples/` or delete them. Those files load at startup and can replace `C-g` or `postSaveHook`.
+4. Restart ze. `C-o` now keeps the current file open, directories open in Directory Mode, and Tab indents.
+
+To refresh a shipped plugin you have not customized, copy that file from the repo into `~/.ze/plugins`.
 
 ## Usage
 
@@ -168,7 +173,7 @@ ze supports Guile Scheme plugins that are automatically loaded at startup.
 - **Theme plugins**: Color themes live in `~/.ze/plugins/themes/*.scm`. `default.scm` loads first so it is the initial theme. Later theme files, `zerc.scm`, and the REPL can register more themes or call `set-theme!`.
 - **Syntax plugins**: Language highlighting lives in `~/.ze/plugins/syntax/*.scm`. At startup ze only reads each file's `(syntax-plugin-matches ...)` form. The rest of the plugin, including keyword lists, loads the first time a matching file is opened.
 - **Template plugins**: Templates live in `~/.ze/plugins/templates/*.scm`. Each file calls `register-template!` with a name, a selector key, and either a file path or a Scheme generator.
-- **Examples**: `make install` creates `~/.ze/plugins` and copies the example plugins from the repo, including `plugins/syntax/`, `plugins/templates/`, `plugins/themes/`, `keymap.scm`, `status.scm`, `commands.scm`, `directory.scm`, `editing.scm`, `build.scm`, `formatter.scm`, and `git.scm`. Existing installs need those files copied in before highlighting, Directory Mode, the default keymap, templates, themes, status text, and developer commands work.
+- **Examples**: `make install` creates `~/.ze/plugins` and copies missing shipped plugins from the repo, including `plugins/syntax/`, `plugins/templates/`, `plugins/themes/`, `keymap.scm`, `status.scm`, `commands.scm`, `directory.scm`, `editing.scm`, `build.scm`, `formatter.scm`, and `git.scm`. Demo plugins live in `plugins/examples/` and install to `~/.ze/plugins/examples/`, which ze does not load. Copy an example into `~/.ze/plugins` to enable it. Existing installs need the required files copied in before highlighting, Directory Mode, the default keymap, templates, themes, status text, and developer commands work.
 - **API exposed to Scheme** (non-exhaustive):
   - `set-editor-status(string)` — set the status line message
   - `bind-key(key-spec, procedure)` — bind a key to a Scheme procedure
