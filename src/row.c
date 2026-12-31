@@ -131,10 +131,11 @@ void editorInsertRow(struct editorBuffer *b, int at, char *s, size_t len) {
   b->row[at].rsize = 0;
   b->row[at].render = NULL;
   b->row[at].hl = NULL;
-  b->row[at].hl_open_comment = 0;
+  /* Compare the new row's outgoing state with what its successor used to see. */
+  b->row[at].hl_open_comment = at > 0 && b->row[at - 1].hl_open_comment;
   b->row[at].kind = ROW_KIND_NORMAL;
-  editorUpdateRow(b, &b->row[at]);
   b->numrows++;
+  editorUpdateRow(b, &b->row[at]);
   b->dirty++;
 }
 
@@ -162,6 +163,9 @@ void editorDelRow(struct editorBuffer *b, int at) {
     b->row[j].idx--;
   }
   b->numrows--;
+  if (at < b->numrows) {
+    editorUpdateSyntax(b, &b->row[at]);
+  }
   b->dirty++;
 }
 
