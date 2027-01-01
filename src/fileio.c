@@ -214,6 +214,40 @@ void editorOpen(char *filename) {
   b->dirty = 0;
 }
 
+void editorOpenRepl(void) {
+  int repl_idx = editor_find_buffer_by_filename(ZE_REPL_BUFFER_NAME);
+  if (repl_idx < 0) {
+    repl_idx = editor_add_buffer();
+    if (repl_idx < 0) {
+      editorSetStatusMessage("Cannot open REPL: buffer pool is full");
+      return;
+    }
+    struct editorBuffer *b = &E.buffers[repl_idx];
+    b->filename = strdup(ZE_REPL_BUFFER_NAME);
+    if (b->filename == NULL) {
+      editor_discard_last_buffer();
+      editorSetStatusMessage("Cannot open REPL: out of memory");
+      return;
+    }
+    b->repl = 1;
+    editorSelectSyntaxHighlight(b);
+    b->dirty = 0;
+  }
+
+  int visible = editor_window_showing_buffer(repl_idx);
+  if (visible >= 0) {
+    E.focus = visible;
+  } else if (E.nwindows <= 1) {
+    editor_split_horizontal();
+    editor_show_buffer(repl_idx);
+  } else {
+    editor_show_buffer(repl_idx);
+  }
+
+  pluginsEnterReplMode();
+  editor_current_buffer()->dirty = 0;
+}
+
 void editorOpenDirectoryHere(char *filename) {
   if (filename == NULL) {
     editorSetStatusMessage("Cannot open directory: missing path");
@@ -243,6 +277,10 @@ void editorOpenDirectoryHere(char *filename) {
 
 void editorSave(void) {
   struct editorBuffer *b = editor_current_buffer();
+  if (b->repl) {
+    editorSetStatusMessage("Cannot save the Guile REPL");
+    return;
+  }
   if (b->directory || b->readonly) {
     editorSetStatusMessage("Cannot save a directory listing");
     return;

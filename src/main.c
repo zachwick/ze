@@ -63,6 +63,7 @@ static void registerSchemeApi(void) {
   scm_c_define_gsubr("set-editor-status", 1, 0, 0, (scm_t_subr)&scmEditorSetStatusMessage);
   scm_c_define_gsubr("bind-key", 2, 0, 0, (scm_t_subr)&scmBindKey);
   scm_c_define_gsubr("bind-directory-key!", 2, 0, 0, (scm_t_subr)&scmBindDirectoryKey);
+  scm_c_define_gsubr("bind-repl-key!", 2, 0, 0, (scm_t_subr)&scmBindReplKey);
   scm_c_define_gsubr("buffer->string", 0, 0, 0, (scm_t_subr)&scmBufferToString);
   scm_c_define_gsubr("buffer-line-count", 0, 0, 0, (scm_t_subr)&scmBufferLineCount);
   scm_c_define_gsubr("get-line", 1, 0, 0, (scm_t_subr)&scmGetLine);
@@ -83,6 +84,12 @@ static void registerSchemeApi(void) {
   scm_c_define_gsubr("open-directory-here!", 1, 0, 0, (scm_t_subr)&scmOpenDirectoryHere);
   scm_c_define_gsubr("path-directory?", 1, 0, 0, (scm_t_subr)&scmPathDirectory);
   scm_c_define_gsubr("buffer-directory?", 0, 0, 0, (scm_t_subr)&scmBufferDirectory);
+  scm_c_define_gsubr("buffer-repl?", 0, 0, 0, (scm_t_subr)&scmBufferRepl);
+  scm_c_define_gsubr("repl-visible?", 0, 0, 0, (scm_t_subr)&scmReplVisible);
+  scm_c_define_gsubr("set-repl-input-start!", 2, 0, 0, (scm_t_subr)&scmSetReplInputStart);
+  scm_c_define_gsubr("repl-input-start", 0, 0, 0, (scm_t_subr)&scmReplInputStart);
+  scm_c_define_gsubr("repl-eval", 1, 0, 0, (scm_t_subr)&scmReplEval);
+  scm_c_define_gsubr("focus-repl!", 0, 0, 0, (scm_t_subr)&scmFocusRepl);
   scm_c_define_gsubr("save-file!", 0, 0, 0, (scm_t_subr)&scmSaveFile);
   scm_c_define_gsubr("get-filename", 0, 0, 0, (scm_t_subr)&scmGetFilename);
   scm_c_define_gsubr("set-filename!", 1, 0, 0, (scm_t_subr)&scmSetFilename);

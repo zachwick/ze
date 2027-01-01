@@ -150,6 +150,11 @@ def main() -> int:
             second.encode() + b"\r",
             b"\x03",  # C-c close buffer
             b"\x1b[61;6u",  # Ctrl-+ close pane
+            b"\x18",  # C-x REPL
+            b"(+ 1 2)\r",
+            b"\x10",  # C-p history
+            b"\r",
+            b"(help)\r",
             b"\x11",  # C-q
         ]
         for step in steps:

@@ -47,7 +47,7 @@ if you are using macOS.
    make install
   ```
 
-`make install` builds `ze`, copies the binary to `~/.local/bin`, and installs missing files under `~/.ze`. ze loads `~/.ze/zerc.scm` from `$HOME`. Required startup files are `~/.ze/zerc.scm`, `~/.ze/plugins/keymap.scm`, `~/.ze/plugins/status.scm`, `~/.ze/plugins/commands.scm`, `~/.ze/plugins/directory.scm`, `~/.ze/plugins/editing.scm`, and `~/.ze/plugins/themes/default.scm`. Startup stops with an error if any of those files, `ze_config`, or a required hook is missing.
+`make install` builds `ze`, copies the binary to `~/.local/bin`, and installs missing files under `~/.ze`. ze loads `~/.ze/zerc.scm` from `$HOME`. Required startup files are `~/.ze/zerc.scm`, `~/.ze/plugins/keymap.scm`, `~/.ze/plugins/status.scm`, `~/.ze/plugins/commands.scm`, `~/.ze/plugins/directory.scm`, `~/.ze/plugins/editing.scm`, `~/.ze/plugins/repl.scm`, and `~/.ze/plugins/themes/default.scm`. Startup stops with an error if any of those files, `ze_config`, or a required hook is missing.
 
 `make install` copies a shipped file only when that destination path does not already exist, so local edits to `zerc.scm` or a plugin are kept.
 
@@ -76,7 +76,10 @@ The shipped chords are bound by `~/.ze/plugins/keymap.scm`. Override them from `
 
 | Key      | Action      | Description               |
 | -------- | ----------- | ------------------------- |
-| `Ctrl+x` | Open a REPL | Opens a Guile Scheme REPL |
+| `Ctrl+x` | Open a REPL | Opens or focuses the Guile Scheme REPL buffer |
+| `Enter` | Evaluate | Evaluate the current REPL input, or continue an incomplete form |
+| `Ctrl+p` / `Ctrl+n` | History | Cycle REPL history while the cursor is in the input region |
+| `(help)` | REPL help | Print usage and example commands into the transcript |
 
 
 #### File Operations
@@ -169,11 +172,11 @@ ze supports Guile Scheme plugins that are automatically loaded at startup.
 - **Default keymap**: `~/.ze/plugins/keymap.scm` binds the shipped chords with `bind-key`. It loads before `~/.ze/zerc.scm` and the other plugins, so either of those can replace or remove a default with `bind-key` or `unbind-key`.
 - **Default status text**: `~/.ze/plugins/status.scm` sets the status formatter, welcome line, and startup help. It loads before `~/.ze/zerc.scm`, so user config can replace any of those strings.
 - **Shared helpers**: `~/.ze/plugins/commands.scm` loads before `~/.ze/zerc.scm` and defines helpers used by the build, formatter, and Git plugins.
-- **Developer plugins**: `editing.scm`, `build.scm`, `formatter.scm`, and `git.scm` define editing, project, and Git procedures for the Guile REPL.
+- **Developer plugins**: `editing.scm`, `build.scm`, `formatter.scm`, `git.scm`, and `repl.scm` define editing, project, Git, and REPL procedures.
 - **Theme plugins**: Color themes live in `~/.ze/plugins/themes/*.scm`. `default.scm` loads first so it is the initial theme. Later theme files, `zerc.scm`, and the REPL can register more themes or call `set-theme!`.
 - **Syntax plugins**: Language highlighting lives in `~/.ze/plugins/syntax/*.scm`. At startup ze only reads each file's `(syntax-plugin-matches ...)` form. The rest of the plugin, including keyword lists, loads the first time a matching file is opened.
 - **Template plugins**: Templates live in `~/.ze/plugins/templates/*.scm`. Each file calls `register-template!` with a name, a selector key, and either a file path or a Scheme generator.
-- **Examples**: `make install` creates `~/.ze/plugins` and copies missing shipped plugins from the repo, including `plugins/syntax/`, `plugins/templates/`, `plugins/themes/`, `keymap.scm`, `status.scm`, `commands.scm`, `directory.scm`, `editing.scm`, `build.scm`, `formatter.scm`, and `git.scm`. Demo plugins live in `plugins/examples/` and install to `~/.ze/plugins/examples/`, which ze does not load. Copy an example into `~/.ze/plugins` to enable it. Existing installs need the required files copied in before highlighting, Directory Mode, the default keymap, templates, themes, status text, and developer commands work.
+- **Examples**: `make install` creates `~/.ze/plugins` and copies missing shipped plugins from the repo, including `plugins/syntax/`, `plugins/templates/`, `plugins/themes/`, `keymap.scm`, `status.scm`, `commands.scm`, `directory.scm`, `editing.scm`, `repl.scm`, `build.scm`, `formatter.scm`, and `git.scm`. Demo plugins live in `plugins/examples/` and install to `~/.ze/plugins/examples/`, which ze does not load. Copy an example into `~/.ze/plugins` to enable it. Existing installs need the required files copied in before highlighting, Directory Mode, the default keymap, templates, themes, status text, and developer commands work.
 - **API exposed to Scheme** (non-exhaustive):
   - `set-editor-status(string)` — set the status line message
   - `bind-key(key-spec, procedure)` — bind a key to a Scheme procedure
@@ -190,7 +193,11 @@ ze supports Guile Scheme plugins that are automatically loaded at startup.
   - `set-help-message!(text)` — set the startup help message
   - `ze-version()` — return the editor version string
   - `register-template!(spec)` — register or replace a template from an alist
-  - `quit!`, `open-prompt!`, `find!`, `open-repl!` — quit, open a path, search, and open the Scheme prompt
+  - `quit!`, `open-prompt!`, `find!`, `open-repl!` — quit, open a path, search, and open the Guile REPL buffer
+  - `buffer-repl?`, `repl-visible?`, `focus-repl!` — inspect or focus the REPL buffer
+  - `bind-repl-key!(key-spec, procedure)` — bind a key that runs only while the REPL is focused
+  - `repl-eval(source)` — evaluate Scheme source and return captured output plus the written value
+  - `repl-input-start`, `set-repl-input-start!(col, row)` — read or set the editable REPL input origin
   - `insert-timestamp!`, `delete-current-line!`, `delete-to-eol!` — timestamp and line editing commands
   - `page-up!`, `page-down!`, `move-home!`, `move-end!` — viewport and line-edge commands
   - `buffer-directory?()` — `#t` when the focused buffer is a directory listing
@@ -205,8 +212,8 @@ ze supports Guile Scheme plugins that are automatically loaded at startup.
   - `get-comment-markers()` — return the active language's line, block-start, and block-end markers
   - `window-count()` — return the number of open panes
 - **Key specs**: A single character (e.g., `"y"`), or a Control chord such as `"C-y"`, `"C-]"`, `"C-|"`, `"C-_"`, or `"C-+"`.
-- **Input handling**: Directory Mode bindings run first. Otherwise a `bind-key` procedure runs when one is bound. An unbound printable character is inserted.
-- **REPL**: Press `Ctrl+x` to open a one-line Scheme prompt inside ze to evaluate expressions in the current environment. Plugin procedures such as `(toggle-comment)`, `(build)`, and `(git-status)` are called from this prompt.
+- **Input handling**: Directory Mode bindings run first, then REPL bindings. Otherwise a `bind-key` procedure runs when one is bound. An unbound printable character is inserted.
+- **REPL**: Press `Ctrl+x` to open or focus the Guile REPL buffer. If the editor has one pane, ze splits horizontally and places the REPL in the lower pane. Type Scheme after `scheme@(guile-user)>`, press Enter to evaluate, and use `C-p` / `C-n` to cycle history while the cursor is in the input region. `(help)` prints usage and examples. Plugin procedures such as `(toggle-comment)`, `(build)`, and `(git-status)` are called from this buffer. The REPL cannot be saved. An existing install needs `~/.ze/plugins/repl.scm` copied in before the REPL works.
 
 #### Minimal examples
 
@@ -236,6 +243,10 @@ See the Hooks section below for the list of available hooks and their return val
 #### Directory Mode
 
 `directory.scm` turns a directory listing into an interactive Directory Mode buffer. After ze loads a directory, it calls `directory-mode-enter!` if that procedure exists. The plugin colors directories and files, expands or collapses subdirectories in place, and binds Enter and `/` with `bind-directory-key!`, so those keys apply only while a listing is focused. An existing install needs `~/.ze/plugins/directory.scm` copied in before Directory Mode works.
+
+#### Guile REPL
+
+`repl.scm` turns `C-x` into a persistent Guile REPL buffer. After ze shows that buffer, it calls `repl-mode-enter!` if that procedure exists. Enter evaluates a complete form, `C-p` / `C-n` cycle history in the input region, and `(help)` prints usage into the transcript. An existing install needs `~/.ze/plugins/repl.scm` copied in before the REPL works.
 
 #### Syntax highlighting plugins
 

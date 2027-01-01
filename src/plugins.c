@@ -31,6 +31,7 @@
 static SCM key_bindings[256];
 static char *key_specs[256];
 static SCM directory_bindings[256];
+static SCM repl_bindings[256];
 
 struct template_entry {
   char *name;
@@ -383,6 +384,19 @@ int pluginsHandleDirectoryKey(unsigned char code) {
   return 0;
 }
 
+int pluginsHandleReplKey(unsigned char code) {
+  struct editorBuffer *b = editor_current_buffer();
+  if (!b->repl) {
+    return 0;
+  }
+  SCM repl_proc = repl_bindings[code];
+  if (scm_is_true(repl_proc) && scm_is_true(scm_procedure_p(repl_proc))) {
+    scm_call_0(repl_proc);
+    return 1;
+  }
+  return 0;
+}
+
 int pluginsHandleGlobalKey(unsigned char code) {
   SCM proc = key_bindings[code];
   if (scm_is_true(proc) && scm_is_true(scm_procedure_p(proc))) {
@@ -394,6 +408,9 @@ int pluginsHandleGlobalKey(unsigned char code) {
 
 int pluginsHandleKey(unsigned char code) {
   if (pluginsHandleDirectoryKey(code)) {
+    return 1;
+  }
+  if (pluginsHandleReplKey(code)) {
     return 1;
   }
   return pluginsHandleGlobalKey(code);
@@ -420,6 +437,26 @@ void pluginsEnterDirectoryMode(void) {
 }
 
 /**
+ * @brief Call the Scheme REPL entry point when a plugin defined it.
+ * @ingroup plugins
+ */
+void pluginsEnterReplMode(void) {
+  SCM sym = scm_from_utf8_symbol("repl-mode-enter!");
+  scm_gc_protect_object(sym);
+  SCM var = scm_module_variable(scm_current_module(), sym);
+  scm_gc_unprotect_object(sym);
+  if (!scm_is_true(var)) {
+    return;
+  }
+  SCM proc = scm_variable_ref(var);
+  if (scm_is_true(proc) && scm_is_true(scm_procedure_p(proc))) {
+    scm_gc_protect_object(proc);
+    scm_call_0(proc);
+    scm_gc_unprotect_object(proc);
+  }
+}
+
+/**
  * @brief Initialize the in-memory key binding table.
  * @ingroup plugins
  */
@@ -428,6 +465,7 @@ void initKeyBindings(void) {
     key_bindings[i] = SCM_BOOL_F;
     key_specs[i] = NULL;
     directory_bindings[i] = SCM_BOOL_F;
+    repl_bindings[i] = SCM_BOOL_F;
   }
 }
 
@@ -444,6 +482,10 @@ void freeKeyBindings(void) {
     if (scm_is_true(directory_bindings[i])) {
       scm_gc_unprotect_object(directory_bindings[i]);
       directory_bindings[i] = SCM_BOOL_F;
+    }
+    if (scm_is_true(repl_bindings[i])) {
+      scm_gc_unprotect_object(repl_bindings[i]);
+      repl_bindings[i] = SCM_BOOL_F;
     }
     free(key_specs[i]);
     key_specs[i] = NULL;
@@ -569,6 +611,7 @@ void loadUserConfig(void) {
 void pluginsRequireRuntime(void) {
   require_ze_file("plugins/directory.scm");
   require_ze_file("plugins/editing.scm");
+  require_ze_file("plugins/repl.scm");
   require_ze_file("plugins/themes/default.scm");
 }
 
@@ -753,53 +796,104 @@ SCM scmBindDirectoryKey(SCM keySpec, SCM proc) {
   return SCM_BOOL_T;
 }
 
-// Utility: convert any Scheme object to a freshly-allocated C string using display semantics
-static char *scm_to_display_c_string(SCM obj) {
-  SCM port = scm_open_output_string();
-  scm_display(obj, port);
-  SCM str = scm_get_output_string(port);
-  char *out = scm_to_locale_string(str);
-  return out; // caller must free
+/**
+ * @brief Bind a key that runs only while the Guile REPL buffer is focused.
+ * @ingroup plugins
+ * @note Scheme procedure: bind-repl-key! key-spec proc
+ * @param keySpec Scheme string like "\r" or "C-p".
+ * @param proc Scheme procedure to call when the key is pressed in the REPL.
+ * @return \c SCM_BOOL_T on success, \c SCM_BOOL_F on failure.
+ */
+SCM scmBindReplKey(SCM keySpec, SCM proc) {
+  char *spec = scm_to_locale_string(keySpec);
+  unsigned char code = 0;
+  if (!parse_keyspec(spec, &code)) {
+    free(spec);
+    return SCM_BOOL_F;
+  }
+  if (!scm_is_true(scm_procedure_p(proc))) {
+    free(spec);
+    return SCM_BOOL_F;
+  }
+  if (scm_is_true(repl_bindings[code])) {
+    scm_gc_unprotect_object(repl_bindings[code]);
+  }
+  repl_bindings[code] = proc;
+  scm_gc_protect_object(proc);
+  free(spec);
+  return SCM_BOOL_T;
 }
 
-// Catch body for evaluating a Scheme string (data is a char* pointing to the code)
-static SCM eval_body(void *data) {
-  const char *code = (const char *)data;
-  return scm_c_eval_string(code);
+struct repl_eval_ctx {
+  const char *code;
+  SCM capture;
+  int failed;
+};
+
+static SCM repl_eval_body(void *data) {
+  struct repl_eval_ctx *ctx = data;
+  return scm_c_eval_string(ctx->code);
 }
 
-// Catch handler to turn exceptions into a human-readable string result
-static SCM eval_handler(void *data, SCM tag, SCM throw_args) {
-  (void)data;
-  (void)tag;
-  SCM port = scm_open_output_string();
-  scm_display(scm_from_locale_string("Error: "), port);
-  scm_display(throw_args, port);
-  return scm_get_output_string(port);
+static SCM repl_eval_handler(void *data, SCM tag, SCM throw_args) {
+  struct repl_eval_ctx *ctx = data;
+  ctx->failed = 1;
+  scm_print_exception(ctx->capture, SCM_BOOL_F, tag, throw_args);
+  return SCM_UNSPECIFIED;
+}
+
+static int repl_value_unspecified(SCM value) {
+  return scm_is_eq(value, SCM_UNSPECIFIED) || SCM_UNBNDP(value);
 }
 
 /**
- * @brief Prompt for and evaluate a single Scheme expression (mini-REPL).
+ * @brief Evaluate Scheme source, capturing output and the written result.
+ * @ingroup plugins
+ * @note Scheme procedure: repl-eval source
+ * @param code_scm Scheme string of source to evaluate.
+ * @return Scheme string containing captured output and the written value or error.
+ */
+SCM scmReplEval(SCM code_scm) {
+  struct repl_eval_ctx ctx;
+  SCM old_out;
+  SCM old_err;
+  SCM result;
+  SCM captured;
+  SCM written;
+  char *code = scm_to_locale_string(code_scm);
+
+  ctx.code = code;
+  ctx.capture = scm_open_output_string();
+  ctx.failed = 0;
+  old_out = scm_current_output_port();
+  old_err = scm_current_error_port();
+  scm_set_current_output_port(ctx.capture);
+  scm_set_current_error_port(ctx.capture);
+  result = scm_c_catch(SCM_BOOL_T, repl_eval_body, &ctx, repl_eval_handler, &ctx, NULL, NULL);
+  scm_set_current_output_port(old_out);
+  scm_set_current_error_port(old_err);
+  free(code);
+
+  captured = scm_get_output_string(ctx.capture);
+  if (!ctx.failed && !repl_value_unspecified(result)) {
+    SCM value_port = scm_open_output_string();
+    scm_write(result, value_port);
+    written = scm_get_output_string(value_port);
+    if (scm_c_string_length(captured) > 0) {
+      captured = scm_string_append(scm_list_3(captured, scm_from_utf8_string("\n"), written));
+    } else {
+      captured = written;
+    }
+  }
+  return captured;
+}
+
+/**
+ * @brief Open or focus the Guile REPL buffer.
  * @ingroup plugins
  */
 void editorExec(void) {
-  char *command;
-  SCM result_scm;
-  char *results;
-  command = editorPrompt("scheme@(guile-user)> %s", NULL);
-  if (command == NULL || command[0] == '\0') {
-    editorSetStatusMessage("Command cancelled");
-    free(command);
-    return;
-  }
-  // Evaluate with error handling
-  result_scm = scm_c_catch(SCM_BOOL_T, eval_body, (void *)command,
-                           eval_handler, NULL, NULL, NULL);
-  // Convert result to display string and show it
-  results = scm_to_display_c_string(result_scm);
-  editorSetStatusMessage(results);
-  free(results);
-  free(command);
+  editorOpenRepl();
 }
 
 // ===== Buffer inspection and mutation =====
@@ -823,7 +917,7 @@ static void replace_row_text(struct editorBuffer *b, erow *row, const char *text
   row->chars[len] = '\0';
   row->size = (int)len;
   editorUpdateRow(b, row);
-  b->dirty++;
+  editor_buffer_mark_dirty(b);
 }
 
 /**
@@ -1145,6 +1239,56 @@ SCM scmPathDirectory(SCM path_scm) {
  */
 SCM scmBufferDirectory(void) {
   return scm_from_bool(editor_current_buffer()->directory != 0);
+}
+
+/**
+ * @brief Test whether the focused buffer is the Guile REPL.
+ * @ingroup plugins
+ * @note Scheme procedure: buffer-repl?
+ * @return Scheme boolean.
+ */
+SCM scmBufferRepl(void) {
+  return scm_from_bool(editor_current_buffer()->repl != 0);
+}
+
+/**
+ * @brief Test whether any pane currently shows the Guile REPL.
+ * @ingroup plugins
+ * @note Scheme procedure: repl-visible?
+ * @return Scheme boolean.
+ */
+SCM scmReplVisible(void) {
+  int idx = editor_find_buffer_by_filename(ZE_REPL_BUFFER_NAME);
+  if (idx < 0) {
+    return SCM_BOOL_F;
+  }
+  return scm_from_bool(editor_window_showing_buffer(idx) >= 0);
+}
+
+/**
+ * @brief Record the start of the editable REPL input region.
+ * @ingroup plugins
+ * @note Scheme procedure: set-repl-input-start! col row
+ * @return \c SCM_BOOL_T.
+ */
+SCM scmSetReplInputStart(SCM col_scm, SCM row_scm) {
+  struct editorBuffer *b = editor_current_buffer();
+  if (b->repl) {
+    b->repl_input_col = scm_to_int(col_scm);
+    b->repl_input_row = scm_to_int(row_scm);
+  }
+  return SCM_BOOL_T;
+}
+
+/**
+ * @brief Return the start of the editable REPL input region.
+ * @ingroup plugins
+ * @note Scheme procedure: repl-input-start
+ * @return Scheme list (col row).
+ */
+SCM scmReplInputStart(void) {
+  struct editorBuffer *b = editor_current_buffer();
+  return scm_list_2(scm_from_int(b->repl_input_col), scm_from_int(b->repl_input_row));
 }
 
 /**
@@ -1708,7 +1852,12 @@ SCM scmBufferDirty(void) {
  * @return \c SCM_BOOL_T.
  */
 SCM scmSetBufferDirty(SCM bool_scm) {
-  editor_current_buffer()->dirty = scm_is_true(bool_scm) ? 1 : 0;
+  struct editorBuffer *b = editor_current_buffer();
+  if (b->repl) {
+    b->dirty = 0;
+  } else {
+    b->dirty = scm_is_true(bool_scm) ? 1 : 0;
+  }
   return SCM_BOOL_T;
 }
 
@@ -2105,13 +2254,33 @@ SCM scmMoveEnd(void) {
 }
 
 /**
- * @brief Open the one-line Scheme prompt.
+ * @brief Open or focus the Guile REPL buffer.
  * @ingroup plugins
  * @note Scheme procedure: open-repl!
  * @return \c SCM_BOOL_T.
  */
 SCM scmOpenRepl(void) {
-  editorExec();
+  editorOpenRepl();
+  return SCM_BOOL_T;
+}
+
+/**
+ * @brief Focus a visible Guile REPL pane without creating a new split.
+ * @ingroup plugins
+ * @note Scheme procedure: focus-repl!
+ * @return \c SCM_BOOL_T if a REPL pane was focused, otherwise \c SCM_BOOL_F.
+ */
+SCM scmFocusRepl(void) {
+  int idx = editor_find_buffer_by_filename(ZE_REPL_BUFFER_NAME);
+  int visible;
+  if (idx < 0) {
+    return SCM_BOOL_F;
+  }
+  visible = editor_window_showing_buffer(idx);
+  if (visible < 0) {
+    return SCM_BOOL_F;
+  }
+  E.focus = visible;
   return SCM_BOOL_T;
 }
 

@@ -33,6 +33,8 @@
 #define ZE_MAX_BUFFERS 16
 /** Maximum tiled windows (one split yields two panes). */
 #define ZE_MAX_WINDOWS 2
+/** Scratch filename used for the Guile REPL buffer. */
+#define ZE_REPL_BUFFER_NAME "*Guile REPL*.scm"
 
 /**
  * Special key codes interpreted by the editor input loop.
@@ -129,6 +131,12 @@ struct editorBuffer {
   int directory;
   /** Non-zero when key-driven edits are ignored. */
   int readonly;
+  /** Non-zero when this buffer is the Guile REPL transcript. */
+  int repl;
+  /** Row of the first editable REPL input cell. */
+  int repl_input_row;
+  /** Column of the first editable REPL input cell. */
+  int repl_input_col;
 };
 
 /**

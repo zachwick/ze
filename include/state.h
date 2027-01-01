@@ -83,6 +83,26 @@ int editor_find_buffer_by_filename(const char *filename);
 int editor_focused_buffer_is_unused(void);
 
 /**
+ * @brief Increment @p b's dirty counter unless it is a REPL buffer.
+ */
+void editor_buffer_mark_dirty(struct editorBuffer *b);
+
+/**
+ * @brief Non-zero when the cursor is inside the REPL input region.
+ */
+int editor_repl_cursor_in_input(struct editorBuffer *b);
+
+/**
+ * @brief Move the cursor to the end of the REPL buffer when it is in the transcript.
+ */
+void editor_repl_ensure_input_cursor(void);
+
+/**
+ * @brief Index of a window currently showing @p buffer_idx, or -1.
+ */
+int editor_window_showing_buffer(int buffer_idx);
+
+/**
  * @brief Append a new empty buffer.
  * @return New buffer index, or -1 if the pool is full.
  */

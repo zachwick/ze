@@ -64,6 +64,9 @@ void editor_buffer_clear(struct editorBuffer *b) {
   b->dirty = 0;
   b->directory = 0;
   b->readonly = 0;
+  b->repl = 0;
+  b->repl_input_row = 0;
+  b->repl_input_col = 0;
 }
 
 void editor_layout_recompute(void) {
@@ -182,6 +185,45 @@ int editor_find_buffer_by_filename(const char *filename) {
 int editor_focused_buffer_is_unused(void) {
   struct editorBuffer *b = editor_current_buffer();
   return b->filename == NULL && b->numrows == 0 && b->dirty == 0;
+}
+
+void editor_buffer_mark_dirty(struct editorBuffer *b) {
+  if (b != NULL && !b->repl) {
+    b->dirty++;
+  }
+}
+
+int editor_repl_cursor_in_input(struct editorBuffer *b) {
+  if (b == NULL || !b->repl) {
+    return 1;
+  }
+  if (b->cy > b->repl_input_row) {
+    return 1;
+  }
+  return b->cy == b->repl_input_row && b->cx >= b->repl_input_col;
+}
+
+void editor_repl_ensure_input_cursor(void) {
+  struct editorBuffer *b = editor_current_buffer();
+  if (!b->repl || editor_repl_cursor_in_input(b)) {
+    return;
+  }
+  if (b->numrows <= 0) {
+    b->cy = 0;
+    b->cx = 0;
+    return;
+  }
+  b->cy = b->numrows - 1;
+  b->cx = b->row[b->cy].size;
+}
+
+int editor_window_showing_buffer(int buffer_idx) {
+  for (int i = 0; i < E.nwindows; i++) {
+    if (E.windows[i].buffer_idx == buffer_idx) {
+      return i;
+    }
+  }
+  return -1;
 }
 
 int editor_add_buffer(void) {

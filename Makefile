@@ -46,6 +46,7 @@ ze-debug: $(DEBUG_OBJ)
 
 test: ze-debug
 	python3 scripts/valgrind_pty.py
+	python3 scripts/repl_pty.py
 
 # Copy shipped files into $(HOME)/.ze without overwriting existing user files.
 install-config:

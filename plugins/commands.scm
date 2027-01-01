@@ -127,25 +127,33 @@
   (set-buffer-dirty! #f))
 
 (define (ze-show-output! title text)
-  (let ((path (ze-output-file))
-        (body (if (string=? text "") "(no output)\n" text))
-        (already-split (> (window-count) 1))
-        (source (get-filename)))
-    (ze-write-file path (string-append title "\n\n" body))
-    (if (and (get-filename) (string=? (get-filename) path))
-        (ze-replace-buffer! (ze-read-file path))
-        (begin
-          (split-vertical!)
-          (when (and already-split
-                     source
-                     (get-filename)
-                     (string=? (get-filename) source))
-            (next-window!))
-          (open-file! path)
-          (if (and (get-filename) (string=? (get-filename) path))
-              (ze-replace-buffer! (ze-read-file path))
-              (set-editor-status "Could not open command output"))))
-    (refresh-screen!)))
+  (if (and (defined? 'repl-append-output!)
+           (or (buffer-repl?) (repl-visible?)))
+      (let ((restore (not (buffer-repl?))))
+        (when restore
+          (focus-repl!))
+        (repl-append-output! title text)
+        (when restore
+          (previous-window!)))
+      (let ((path (ze-output-file))
+            (body (if (string=? text "") "(no output)\n" text))
+            (already-split (> (window-count) 1))
+            (source (get-filename)))
+        (ze-write-file path (string-append title "\n\n" body))
+        (if (and (get-filename) (string=? (get-filename) path))
+            (ze-replace-buffer! (ze-read-file path))
+            (begin
+              (split-vertical!)
+              (when (and already-split
+                         source
+                         (get-filename)
+                         (string=? (get-filename) source))
+                (next-window!))
+              (open-file! path)
+              (if (and (get-filename) (string=? (get-filename) path))
+                  (ze-replace-buffer! (ze-read-file path))
+                  (set-editor-status "Could not open command output"))))
+        (refresh-screen!))))
 
 (define (ze-dirname path)
   (let ((trimmed (if (and (> (string-length path) 1)
