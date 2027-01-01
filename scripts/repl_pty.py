@@ -207,6 +207,34 @@ def run_two_pane_session(binary: str, tmp: str) -> str:
     return visible_text(raw)
 
 
+def run_shifted_index_session(binary: str, tmp: str) -> str:
+    home = os.path.join(tmp, "home-shift")
+    copy_home(home)
+    first = os.path.join(tmp, "a.c")
+    second = os.path.join(tmp, "b.c")
+    with open(first, "w", encoding="utf-8") as fh:
+        fh.write("int a_unique = 1;\n")
+    with open(second, "w", encoding="utf-8") as fh:
+        fh.write("int b_unique = 2;\n")
+
+    pid, fd = spawn(binary, home, tmp, ["a.c"])
+    raw = drain(fd, overall=2.0)
+    os.write(fd, b"\x0f")  # C-o
+    raw += drain(fd, overall=0.8)
+    os.write(fd, b"b.c\r")
+    raw += drain(fd, overall=1.5)
+    os.write(fd, b"\x18")  # C-x
+    raw += drain(fd, overall=1.5)
+    os.write(fd, b'(begin (show-buffer! 1) (close-buffer!) "shifted")\r')
+    raw += drain(fd, overall=1.5)
+    os.write(fd, b"(buffer-repl?)\r")
+    raw += drain(fd, overall=1.5)
+    os.write(fd, b"(+ 1 2)\r")
+    raw += drain(fd, overall=1.5)
+    finish(pid, fd)
+    return visible_text(raw)
+
+
 def run_collision_session(binary: str, tmp: str) -> str:
     home = os.path.join(tmp, "home-collision")
     copy_home(home)
@@ -238,6 +266,7 @@ def main() -> int:
         main_result = run_main_session(binary, tmp)
         two_pane = run_two_pane_session(binary, tmp)
         collision = run_collision_session(binary, tmp)
+        shifted = run_shifted_index_session(binary, tmp)
 
     text = main_result["text"]
     filename_result = after_form(main_result["filename_eval"], "(get-filename)")
@@ -246,6 +275,9 @@ def main() -> int:
     two_pane_name = after_form(two_pane, "(get-filename)")
     two_pane_body = after_form(two_pane, "(buffer->string)")
     collision_body = after_form(collision, "(buffer->string)")
+    shifted_result = after_form(shifted, '"shifted")')
+    shifted_repl = after_form(shifted, "(buffer-repl?)")
+    shifted_sum = after_form(shifted, "(+ 1 2)")
     checks = {
         "prompt": "scheme@(guile-user)>" in text,
         "eval result": "3" in text,
@@ -270,6 +302,10 @@ def main() -> int:
         "filename collision": "scheme@(guile-user)>" in collision
         and "3" in collision
         and "collision-source" in collision_body,
+        "shifted repl restore": '"shifted"' in shifted_result
+        and "scheme@(guile-user)>" in shifted_result
+        and "#t" in shifted_repl.split("scheme@(guile-user)>")[0]
+        and "3" in shifted_sum,
     }
     failed = [name for name, ok in checks.items() if not ok]
     if failed:
@@ -279,6 +315,8 @@ def main() -> int:
         print(two_pane[-1500:], file=sys.stderr)
         print("--- collision ---", file=sys.stderr)
         print(collision[-1500:], file=sys.stderr)
+        print("--- shifted ---", file=sys.stderr)
+        print(shifted[-1500:], file=sys.stderr)
         return 1
     print("REPL PTY checks passed")
     return 0

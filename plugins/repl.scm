@@ -184,17 +184,22 @@
                  (not (= source focused)))
         (show-buffer! source)))))
 
+(define (repl-restore-after-eval!)
+  (let ((idx (and (defined? 'repl-buffer-index) (repl-buffer-index))))
+    (cond ((repl-valid-buffer-index? idx)
+           (show-buffer! idx))
+          ((defined? 'open-repl!)
+           (open-repl!)))))
+
 (define (repl-eval-on-source text)
-  (let ((repl-idx (focused-buffer-index)))
-    (dynamic-wind
-      (lambda ()
-        (set! repl-evaluating? #t)
-        (repl-show-source-for-eval!))
-      (lambda () (repl-eval text))
-      (lambda ()
-        (when (repl-valid-buffer-index? repl-idx)
-          (show-buffer! repl-idx))
-        (set! repl-evaluating? #f)))))
+  (dynamic-wind
+    (lambda ()
+      (set! repl-evaluating? #t)
+      (repl-show-source-for-eval!))
+    (lambda () (repl-eval text))
+    (lambda ()
+      (repl-restore-after-eval!)
+      (set! repl-evaluating? #f))))
 
 (define (repl-enter)
   (let* ((text (repl-collect-input))
