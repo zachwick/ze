@@ -33,6 +33,10 @@
 #define ZE_MAX_BUFFERS 16
 /** Maximum tiled windows (one split yields two panes). */
 #define ZE_MAX_WINDOWS 2
+/** Scratch filename used for the Guile REPL buffer. */
+#define ZE_REPL_BUFFER_NAME "*Guile REPL*.scm"
+/** Width of the REPL continuation prompt `"... "`. */
+#define ZE_REPL_CONT_COL 4
 
 /**
  * Special key codes interpreted by the editor input loop.
@@ -129,6 +133,14 @@ struct editorBuffer {
   int directory;
   /** Non-zero when key-driven edits are ignored. */
   int readonly;
+  /** Non-zero when this buffer is the Guile REPL transcript. */
+  int repl;
+  /** Row of the first editable REPL input cell. */
+  int repl_input_row;
+  /** Column of the first editable REPL input cell. */
+  int repl_input_col;
+  /** Column of the first editable cell on a continuation row. */
+  int repl_cont_col;
 };
 
 /**
@@ -181,6 +193,8 @@ struct editorConfig {
   char statusmsg[150];
   time_t statusmsg_time;
   struct termios orig_termios;
+  /** Buffer index that REPL forms evaluate against, or -1 if none. */
+  int repl_source_idx;
 };
 
 /** Global editor state (defined in state.c). */

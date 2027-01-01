@@ -142,7 +142,15 @@ void editorOpen(char *filename) {
     filename = normalized;
   }
 
-  int existing = editor_find_buffer_by_filename(filename);
+  int existing = -1;
+  for (int i = 0; i < E.buffer_count; i++) {
+    if (!E.buffers[i].repl &&
+        E.buffers[i].filename != NULL &&
+        strcmp(E.buffers[i].filename, filename) == 0) {
+      existing = i;
+      break;
+    }
+  }
   if (existing >= 0) {
     editor_show_buffer(existing);
     editorSetStatusMessage("Switched to already open file");
@@ -214,6 +222,45 @@ void editorOpen(char *filename) {
   b->dirty = 0;
 }
 
+void editorOpenRepl(void) {
+  if (E.nwindows > 0 && !editor_current_buffer()->repl) {
+    E.repl_source_idx = editor_focused_window()->buffer_idx;
+  }
+
+  int repl_idx = editor_find_repl_buffer();
+  if (repl_idx < 0) {
+    repl_idx = editor_add_buffer();
+    if (repl_idx < 0) {
+      editorSetStatusMessage("Cannot open REPL: buffer pool is full");
+      return;
+    }
+    struct editorBuffer *b = &E.buffers[repl_idx];
+    b->filename = strdup(ZE_REPL_BUFFER_NAME);
+    if (b->filename == NULL) {
+      editor_discard_last_buffer();
+      editorSetStatusMessage("Cannot open REPL: out of memory");
+      return;
+    }
+    b->repl = 1;
+    b->repl_cont_col = ZE_REPL_CONT_COL;
+    editorSelectSyntaxHighlight(b);
+    b->dirty = 0;
+  }
+
+  int visible = editor_window_showing_buffer(repl_idx);
+  if (visible >= 0) {
+    E.focus = visible;
+  } else if (E.nwindows <= 1) {
+    editor_split_horizontal();
+    editor_show_buffer(repl_idx);
+  } else {
+    editor_show_buffer(repl_idx);
+  }
+
+  pluginsEnterReplMode();
+  editor_current_buffer()->dirty = 0;
+}
+
 void editorOpenDirectoryHere(char *filename) {
   if (filename == NULL) {
     editorSetStatusMessage("Cannot open directory: missing path");
@@ -243,6 +290,10 @@ void editorOpenDirectoryHere(char *filename) {
 
 void editorSave(void) {
   struct editorBuffer *b = editor_current_buffer();
+  if (b->repl) {
+    editorSetStatusMessage("Cannot save the Guile REPL");
+    return;
+  }
   if (b->directory || b->readonly) {
     editorSetStatusMessage("Cannot save a directory listing");
     return;

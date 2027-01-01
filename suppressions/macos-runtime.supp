@@ -1828,3 +1828,19 @@
    fun:GC_register_disappearing_link_inner
    fun:weak_set_add_x
 }
+
+{
+   runtime_106
+   Memcheck:Value8
+   fun:thread_mark
+   fun:GC_mark_from
+   fun:GC_mark_local
+   fun:GC_mark_some
+   fun:GC_stopped_mark
+   fun:GC_try_to_collect_inner
+   fun:GC_grow_table
+   fun:GC_register_disappearing_link_inner
+   fun:register_disappearing_links
+   fun:scm_c_weak_table_put_x
+   fun:scm_set_source_properties_x
+}

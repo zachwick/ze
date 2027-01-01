@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Editor
+
+- `C-x` opens a Guile REPL buffer in a horizontal split instead of a one-line Scheme prompt.
+- The REPL keeps a transcript, evaluates complete forms, continues incomplete input, and cycles history with `C-p` / `C-n`.
+- `(help)` prints REPL usage and example commands into the transcript.
+- Evaluation captures `display` output. Build and Git command output appends to the REPL when that buffer is visible.
+- Submitted REPL forms run against the file that was focused when the REPL was opened or shown, then the REPL pane is restored before the result is written.
+- The REPL is identified by its buffer flag, so a real file named `*Guile REPL*.scm` can be opened separately.
+- The REPL buffer stays clean and cannot be saved. `~/.ze/plugins/repl.scm` is a required startup file.
+
 ## 2.0.0
 
 ze 2.0.0 is the first release after 1.0.0 (`6e08d91`). Default editor behavior now lives in Guile plugins under `~/.ze`, and several 1.0 contracts no longer hold.

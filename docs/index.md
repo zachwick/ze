@@ -22,7 +22,7 @@ cd ze
 make install
 ```
 
-`make install` builds ze, copies the binary to `~/.local/bin`, and installs missing files under `~/.ze`. ze loads `~/.ze/zerc.scm` from `$HOME`. Required startup files are `~/.ze/zerc.scm`, `~/.ze/plugins/keymap.scm`, `~/.ze/plugins/status.scm`, `~/.ze/plugins/commands.scm`, `~/.ze/plugins/directory.scm`, `~/.ze/plugins/editing.scm`, and `~/.ze/plugins/themes/default.scm`. Startup stops with an error if any of those files, `ze_config`, or a required hook is missing.
+`make install` builds ze, copies the binary to `~/.local/bin`, and installs missing files under `~/.ze`. ze loads `~/.ze/zerc.scm` from `$HOME`. Required startup files are `~/.ze/zerc.scm`, `~/.ze/plugins/keymap.scm`, `~/.ze/plugins/status.scm`, `~/.ze/plugins/commands.scm`, `~/.ze/plugins/directory.scm`, `~/.ze/plugins/editing.scm`, `~/.ze/plugins/repl.scm`, and `~/.ze/plugins/themes/default.scm`. Startup stops with an error if any of those files, `ze_config`, or a required hook is missing.
 
 `make install` copies a shipped file only when that destination path does not already exist, so local edits to `zerc.scm` or a plugin are kept.
 
@@ -62,7 +62,7 @@ The shipped chords are bound by `~/.ze/plugins/keymap.scm` through `bind-key`. `
 | CTRL-d | delete line | Deletes the entire line that the cursor is currently on. |
 | CTRL-k | delete rest of line | Deletes the line from the cursor's current position to the end of the current line. |
 | CTRL-h | delete character | Deletes the character at the cursor's position. |
-| CTRL-x | open REPL | Opens a Guile Scheme REPL |
+| CTRL-x | open REPL | Opens or focuses the Guile Scheme REPL buffer |
 | CTRL-\| | split vertical | Two panes side by side; open files with CTRL-o in the focused pane |
 | CTRL-_ | split horizontal | Two panes stacked |
 | CTRL-u | next window | Move focus to the next pane |
@@ -94,6 +94,20 @@ Open a directory with `ze <directory>` or `CTRL-o`. The listing is a read-only D
 
 `CTRL-w` reports that a Directory Mode listing cannot be saved. Editing keys report that the listing is read-only. Directory Mode needs `~/.ze/plugins/directory.scm`.
 
+### Guile REPL
+
+Press `CTRL-x` to open or focus the Guile REPL buffer. With one pane, ze splits horizontally and places the REPL in the lower pane. The buffer is a Scheme transcript: type after the last `scheme@(guile-user)>` prompt, edit with the normal cursor keys, and press Enter to evaluate a complete form. Incomplete input inserts a continuation line. `CTRL-w` reports that the REPL cannot be saved.
+
+| chord | name | description |
+| -- | -- | -- |
+| Enter | evaluate | Evaluate the current input, or continue an incomplete form |
+| CTRL-p | previous history | Recall the previous REPL input when the cursor is in the input region; otherwise move up |
+| CTRL-n | next history | Recall the next REPL input when the cursor is in the input region; otherwise move down |
+| CTRL-u / CTRL-y | switch pane | Move between the file pane and the REPL pane |
+| CTRL-x | focus REPL | Reopen or focus the existing REPL buffer |
+
+`(help)` prints usage, example forms such as `(toggle-comment)`, `(set-theme! "zenburn")`, `(build)`, and `(git-status)`, and a short key list into the transcript. Submitted forms run against the file that was focused when the REPL was opened or shown. ze identifies the REPL by its buffer flag, so a real file named `*Guile REPL*.scm` stays a normal buffer. The REPL needs `~/.ze/plugins/repl.scm`.
+
 ### Moving the cursor
 
 | chord | name | description |
@@ -115,16 +129,17 @@ ze supports Guile Scheme plugins that are automatically loaded at startup.
 - **Default keymap**: `~/.ze/plugins/keymap.scm` binds the shipped chords with `bind-key`. It loads before `~/.ze/zerc.scm` and the other plugins, so either of those can replace a default.
 - **Default status text**: `~/.ze/plugins/status.scm` sets the status formatter, welcome line, and startup help. It loads before `~/.ze/zerc.scm`, so user config can replace any of those strings.
 - **Shared helpers**: `~/.ze/plugins/commands.scm` loads before `~/.ze/zerc.scm` and defines helpers used by the build, formatter, and Git plugins.
-- **Developer plugins**: `editing.scm`, `build.scm`, `formatter.scm`, and `git.scm` define editing, project, and Git procedures for the Guile REPL.
+- **Developer plugins**: `editing.scm`, `build.scm`, `formatter.scm`, `git.scm`, and `repl.scm` define editing, project, Git, and REPL procedures.
 - **Theme plugins**: Color themes live in `~/.ze/plugins/themes/*.scm`. `default.scm` loads first so it is the initial theme. Later theme files, `zerc.scm`, and the REPL can register more themes or call `set-theme!`.
 - **Syntax plugins**: Language highlighting lives in `~/.ze/plugins/syntax/*.scm`. At startup ze only reads each file's `(syntax-plugin-matches ...)` form. Keyword lists and the rest of the plugin load the first time a matching file is opened.
 - **Template plugins**: Templates live in `~/.ze/plugins/templates/*.scm`. Each file calls `register-template!`.
-- **Examples**: `make install` creates `~/.ze/plugins` and copies missing shipped plugins from this repo, including `plugins/syntax/`, `plugins/templates/`, `plugins/themes/`, `keymap.scm`, `status.scm`, `commands.scm`, `directory.scm`, `editing.scm`, `build.scm`, `formatter.scm`, and `git.scm`. Demo plugins live in `plugins/examples/` and install to `~/.ze/plugins/examples/`, which ze does not load.
+- **Examples**: `make install` creates `~/.ze/plugins` and copies missing shipped plugins from this repo, including `plugins/syntax/`, `plugins/templates/`, `plugins/themes/`, `keymap.scm`, `status.scm`, `commands.scm`, `directory.scm`, `editing.scm`, `repl.scm`, `build.scm`, `formatter.scm`, and `git.scm`. Demo plugins live in `plugins/examples/` and install to `~/.ze/plugins/examples/`, which ze does not load.
 - **Key bindings**: Use `(bind-key key-spec procedure)` to bind keys from Scheme.
   - Key specs can be a single character (e.g., `"y"`) or a Control chord like `"C-y"`, `"C-]"`, `"C-|"`, `"C-_"`, or `"C-+"`.
-  - Directory Mode bindings run first. Otherwise a `bind-key` procedure runs when one is bound. An unbound printable character is inserted.
+  - Directory Mode bindings run first, then REPL bindings. Otherwise a `bind-key` procedure runs when one is bound. An unbound printable character is inserted.
   - `(bind-directory-key! key-spec procedure)` binds a key that runs only while the focused buffer is a directory listing. Directory bindings are checked before global plugin bindings.
-- **Inline Scheme prompt (REPL)**: Press `CTRL-x` to open a one-line Scheme prompt (`scheme@(guile-user)>`) and evaluate expressions in the current editor environment.
+  - `(bind-repl-key! key-spec procedure)` binds a key that runs only while the focused buffer is the Guile REPL.
+- **Guile REPL**: Press `CTRL-x` to open or focus the `*Guile REPL*.scm` buffer. With one pane, ze splits horizontally and shows the REPL below the current file. Submitted forms run against the file that was focused when the REPL was opened or shown. Type `(help)` for usage and examples.
 
 Minimal plugin example (`~/.ze/plugins/hello.scm`):
 
@@ -145,6 +160,7 @@ Minimal plugin example (`~/.ze/plugins/hello.scm`):
 - **file-header.scm**: Inserts a simple 3-line header at the top with file name and detected type; bind `insert-file-header` from `zerc.scm`.
 - **save-and-format.scm** (hook): Implements `postSaveHook` to trim trailing whitespace after saving; if changes were made it re-saves and refreshes the screen, returning a summary string.
 - **directory.scm**: Makes directory listings interactive Directory Mode buffers. Directory names use the active theme's `directory` color and file names use the `normal` color. Enter opens a file, expands or collapses a subdirectory, and `/` filters the visible names.
+- **repl.scm**: Implements the Guile REPL buffer: prompt, transcript, Enter evaluation, incomplete-form continuation, `C-p` / `C-n` history, and `(help)`.
 - **keymap.scm**: Binds the shipped default chords.
 - **status.scm**: Sets the status formatter, welcome line, and startup help.
 - **templates/**: Registers the Notes and README templates.
@@ -313,6 +329,7 @@ The following Scheme procedures are available to plugins. Return values are note
   - `set-editor-status(string)` — set the status line message.
   - `bind-key(key-spec, procedure)` — bind a key to a Scheme procedure (e.g., `"C-y"`, `"g"`).
   - `bind-directory-key!(key-spec, procedure)` — bind a key that runs only while a directory listing is focused.
+  - `bind-repl-key!(key-spec, procedure)` — bind a key that runs only while the Guile REPL is focused.
   - `unbind-key(key-spec)` — remove a key binding.
   - `list-bindings()` — returns a list of `(key . procedure)` pairs.
   - `set-status-formatter!(procedure)` — set the procedure that returns status-bar text.
@@ -322,7 +339,17 @@ The following Scheme procedures are available to plugins. Return values are note
   - `quit!()` — quit, confirming first when a buffer has unsaved changes.
   - `open-prompt!()` — prompt for a path and open it.
   - `find!()` — start interactive forward search.
-  - `open-repl!()` — open the one-line Scheme prompt.
+  - `open-repl!()` — open or focus the Guile REPL buffer.
+  - `buffer-repl?()` — `#t` when the focused buffer is the Guile REPL.
+  - `repl-visible?()` — `#t` when any pane is showing the Guile REPL.
+  - `focus-repl!()` — focus a visible REPL pane without creating a split.
+  - `focused-buffer-index()` — return the focused pane's buffer index.
+  - `show-buffer!(index)` — show a loaded buffer in the focused pane.
+  - `repl-source-index()` — return the buffer index that REPL forms evaluate against, or `-1`.
+  - `repl-buffer-index()` — return the loaded Guile REPL buffer index, or `#f`.
+  - `repl-eval(source)` — evaluate Scheme source and return captured output plus the written value or error text.
+  - `repl-input-start()` — return `(col row)` for the start of the editable REPL input.
+  - `set-repl-input-start!(col, row)` — set the start of the editable REPL input.
   - `insert-timestamp!()` — insert the current timestamp at the cursor.
   - `delete-current-line!()` — delete the line under the cursor.
   - `delete-to-eol!()` — delete from the cursor to the end of the current line.

@@ -179,6 +179,12 @@ void editorProcessKeypress(void) {
     }
     return;
   }
+  if (pluginsHandleReplKey(code)) {
+    if (code != CTRL_KEY('q')) {
+      editorResetQuitConfirm();
+    }
+    return;
+  }
   if (b->readonly && editorReadonlyBlocksKey(c)) {
     editorSetStatusMessage("Directory listing is read-only");
     editorResetQuitConfirm();
@@ -191,6 +197,7 @@ void editorProcessKeypress(void) {
     return;
   }
   if (c == '\t' || (!iscntrl(code) && code < 128)) {
+    editor_repl_ensure_input_cursor();
     editorInsertChar(c);
   }
   if (code != CTRL_KEY('q')) {

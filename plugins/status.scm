@@ -38,4 +38,4 @@
 (set-welcome-message! (string-append "ze -- version " (ze-version)))
 
 (set-help-message!
- "HELP: C-o open | C-w save | C-s search | C-j next error | C-| split V | C-_ split H | C-u/C-y next/prev pane | C-] next buffer | C-c close buffer | C-+ close pane | C-x guile | C-q quit")
+ "HELP: C-o open | C-w save | C-s search | C-j next error | C-| split V | C-_ split H | C-u/C-y next/prev pane | C-] next buffer | C-c close buffer | C-+ close pane | C-x REPL | C-q quit")

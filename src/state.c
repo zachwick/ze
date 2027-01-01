@@ -64,6 +64,10 @@ void editor_buffer_clear(struct editorBuffer *b) {
   b->dirty = 0;
   b->directory = 0;
   b->readonly = 0;
+  b->repl = 0;
+  b->repl_input_row = 0;
+  b->repl_input_col = 0;
+  b->repl_cont_col = ZE_REPL_CONT_COL;
 }
 
 void editor_layout_recompute(void) {
@@ -179,9 +183,78 @@ int editor_find_buffer_by_filename(const char *filename) {
   return -1;
 }
 
+int editor_find_repl_buffer(void) {
+  for (int i = 0; i < E.buffer_count; i++) {
+    if (E.buffers[i].repl) {
+      return i;
+    }
+  }
+  return -1;
+}
+
+/**
+ * @brief Keep the remembered REPL source index valid after a buffer is removed.
+ */
+static void editor_adjust_repl_source_after_close(int closed_idx) {
+  if (E.repl_source_idx == closed_idx) {
+    E.repl_source_idx = -1;
+  } else if (E.repl_source_idx > closed_idx) {
+    E.repl_source_idx--;
+  }
+}
+
 int editor_focused_buffer_is_unused(void) {
   struct editorBuffer *b = editor_current_buffer();
   return b->filename == NULL && b->numrows == 0 && b->dirty == 0;
+}
+
+void editor_buffer_mark_dirty(struct editorBuffer *b) {
+  if (b != NULL && !b->repl) {
+    b->dirty++;
+  }
+}
+
+int editor_repl_cursor_in_input(struct editorBuffer *b) {
+  int cont_col;
+  if (b == NULL || !b->repl) {
+    return 1;
+  }
+  if (b->cy > b->repl_input_row) {
+    cont_col = b->repl_cont_col > 0 ? b->repl_cont_col : ZE_REPL_CONT_COL;
+    return b->cx >= cont_col;
+  }
+  return b->cy == b->repl_input_row && b->cx >= b->repl_input_col;
+}
+
+void editor_repl_ensure_input_cursor(void) {
+  struct editorBuffer *b = editor_current_buffer();
+  int cont_col;
+  int line_size;
+  if (!b->repl || editor_repl_cursor_in_input(b)) {
+    return;
+  }
+  if (b->cy > b->repl_input_row && b->cy < b->numrows) {
+    cont_col = b->repl_cont_col > 0 ? b->repl_cont_col : ZE_REPL_CONT_COL;
+    line_size = b->row[b->cy].size;
+    b->cx = cont_col < line_size ? cont_col : line_size;
+    return;
+  }
+  if (b->numrows <= 0) {
+    b->cy = 0;
+    b->cx = 0;
+    return;
+  }
+  b->cy = b->numrows - 1;
+  b->cx = b->row[b->cy].size;
+}
+
+int editor_window_showing_buffer(int buffer_idx) {
+  for (int i = 0; i < E.nwindows; i++) {
+    if (E.windows[i].buffer_idx == buffer_idx) {
+      return i;
+    }
+  }
+  return -1;
 }
 
 int editor_add_buffer(void) {
@@ -199,6 +272,7 @@ void editor_discard_last_buffer(void) {
     return;
   }
   E.buffer_count--;
+  editor_adjust_repl_source_after_close(E.buffer_count);
   editor_buffer_clear(&E.buffers[E.buffer_count]);
 }
 
@@ -217,6 +291,7 @@ int editor_close_buffer(void) {
   if (E.buffer_count == 1) {
     editor_buffer_clear(&E.buffers[0]);
     focused->buffer_idx = 0;
+    editor_adjust_repl_source_after_close(0);
     return 0;
   }
 
@@ -228,6 +303,7 @@ int editor_close_buffer(void) {
   }
   E.buffer_count--;
   editor_buffer_init(&E.buffers[E.buffer_count]);
+  editor_adjust_repl_source_after_close(idx);
 
   int shown_prev = (idx == 0) ? E.buffer_count - 1 : prev;
   for (int i = 0; i < E.nwindows; i++) {

@@ -29,6 +29,11 @@ void editorOpen(char *filename);
  */
 void editorOpenDirectoryHere(char *filename);
 
+/**
+ * Create or reuse the Guile REPL scratch buffer and show it in a pane.
+ */
+void editorOpenRepl(void);
+
 /** Save the focused buffer to its filename, prompting if necessary. */
 void editorSave(void);
 

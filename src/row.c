@@ -8,6 +8,7 @@
 
 #include "ze.h"
 #include "syntax.h"
+#include "state.h"
 
 /**
  * @brief Convert an index in characters (cx) to a render index (rx).
@@ -135,7 +136,7 @@ void editorInsertRow(struct editorBuffer *b, int at, char *s, size_t len) {
   b->row[at].kind = ROW_KIND_NORMAL;
   editorUpdateRow(b, &b->row[at]);
   b->numrows++;
-  b->dirty++;
+  editor_buffer_mark_dirty(b);
 }
 
 /**
@@ -162,7 +163,7 @@ void editorDelRow(struct editorBuffer *b, int at) {
     b->row[j].idx--;
   }
   b->numrows--;
-  b->dirty++;
+  editor_buffer_mark_dirty(b);
 }
 
 /**
@@ -178,7 +179,7 @@ void editorRowInsertChar(struct editorBuffer *b, erow *row, int at, int c) {
   row->size++;
   row->chars[at] = (char)c;
   editorUpdateRow(b, row);
-  b->dirty++;
+  editor_buffer_mark_dirty(b);
 }
 
 /**
@@ -191,7 +192,7 @@ void editorRowAppendString(struct editorBuffer *b, erow *row, char *s, size_t le
   row->size += (int)len;
   row->chars[row->size] = '\0';
   editorUpdateRow(b, row);
-  b->dirty++;
+  editor_buffer_mark_dirty(b);
 }
 
 /**
@@ -205,7 +206,7 @@ void editorRowDelChar(struct editorBuffer *b, erow *row, int at) {
   memmove(&row->chars[at], &row->chars[at + 1], row->size - at);
   row->size--;
   editorUpdateRow(b, row);
-  b->dirty++;
+  editor_buffer_mark_dirty(b);
 }
 
 /**
@@ -219,6 +220,6 @@ void editorDelRowAtChar(struct editorBuffer *b, erow *row, int at) {
   row->size = at;
   row->chars[row->size] = '\0';
   editorUpdateRow(b, row);
-  b->dirty++;
+  editor_buffer_mark_dirty(b);
 }
 
