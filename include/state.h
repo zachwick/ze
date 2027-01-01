@@ -78,6 +78,11 @@ void editor_prev_buffer(void);
 int editor_find_buffer_by_filename(const char *filename);
 
 /**
+ * @brief Index of the Guile REPL buffer, or -1 if none is loaded.
+ */
+int editor_find_repl_buffer(void);
+
+/**
  * @brief Non-zero if the focused buffer is an empty unnamed scratch buffer.
  */
 int editor_focused_buffer_is_unused(void);

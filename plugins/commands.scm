@@ -126,15 +126,39 @@
   (set-cursor! 0 0)
   (set-buffer-dirty! #f))
 
+(define (ze-repl-evaluating?)
+  (and (defined? 'repl-evaluating?) repl-evaluating?))
+
+(define (ze-show-repl-transcript!)
+  (cond ((buffer-repl?) #t)
+        ((repl-visible?) (focus-repl!))
+        ((and (defined? 'repl-buffer-index)
+              (defined? 'show-buffer!)
+              (integer? (repl-buffer-index)))
+         (show-buffer! (repl-buffer-index))
+         #t)
+        (else #f)))
+
+(define (ze-restore-after-repl-output! restore-source? restore-pane? source)
+  (cond (restore-source?
+         (when (and (defined? 'show-buffer!)
+                    (integer? source)
+                    (>= source 0))
+           (show-buffer! source)))
+        (restore-pane?
+         (previous-window!))))
+
 (define (ze-show-output! title text)
   (if (and (defined? 'repl-append-output!)
-           (or (buffer-repl?) (repl-visible?)))
-      (let ((restore (not (buffer-repl?))))
-        (when restore
-          (focus-repl!))
-        (repl-append-output! title text)
-        (when restore
-          (previous-window!)))
+           (or (buffer-repl?) (repl-visible?) (ze-repl-evaluating?)))
+      (let* ((evaluating? (ze-repl-evaluating?))
+             (restore-source? (and evaluating? (not (buffer-repl?))))
+             (restore-pane? (and (not evaluating?) (not (buffer-repl?))))
+             (source (and (defined? 'repl-source-index) (repl-source-index))))
+        (ze-show-repl-transcript!)
+        (when (buffer-repl?)
+          (repl-append-output! title text))
+        (ze-restore-after-repl-output! restore-source? restore-pane? source))
       (let ((path (ze-output-file))
             (body (if (string=? text "") "(no output)\n" text))
             (already-split (> (window-count) 1))

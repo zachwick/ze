@@ -195,6 +195,7 @@ ze supports Guile Scheme plugins that are automatically loaded at startup.
   - `register-template!(spec)` — register or replace a template from an alist
   - `quit!`, `open-prompt!`, `find!`, `open-repl!` — quit, open a path, search, and open the Guile REPL buffer
   - `buffer-repl?`, `repl-visible?`, `focus-repl!` — inspect or focus the REPL buffer
+  - `focused-buffer-index`, `show-buffer!`, `repl-source-index`, `repl-buffer-index` — inspect panes and retarget the focused pane during REPL evaluation
   - `bind-repl-key!(key-spec, procedure)` — bind a key that runs only while the REPL is focused
   - `repl-eval(source)` — evaluate Scheme source and return captured output plus the written value
   - `repl-input-start`, `set-repl-input-start!(col, row)` — read or set the editable REPL input origin
@@ -213,7 +214,7 @@ ze supports Guile Scheme plugins that are automatically loaded at startup.
   - `window-count()` — return the number of open panes
 - **Key specs**: A single character (e.g., `"y"`), or a Control chord such as `"C-y"`, `"C-]"`, `"C-|"`, `"C-_"`, or `"C-+"`.
 - **Input handling**: Directory Mode bindings run first, then REPL bindings. Otherwise a `bind-key` procedure runs when one is bound. An unbound printable character is inserted.
-- **REPL**: Press `Ctrl+x` to open or focus the Guile REPL buffer. If the editor has one pane, ze splits horizontally and places the REPL in the lower pane. Type Scheme after `scheme@(guile-user)>`, press Enter to evaluate, and use `C-p` / `C-n` to cycle history while the cursor is in the input region. `(help)` prints usage and examples. Plugin procedures such as `(toggle-comment)`, `(build)`, and `(git-status)` are called from this buffer. The REPL cannot be saved. An existing install needs `~/.ze/plugins/repl.scm` copied in before the REPL works.
+- **REPL**: Press `Ctrl+x` to open or focus the Guile REPL buffer. If the editor has one pane, ze splits horizontally and places the REPL in the lower pane. Type Scheme after `scheme@(guile-user)>`, press Enter to evaluate, and use `C-p` / `C-n` to cycle history while the cursor is in the input region. Submitted forms run against the file that was focused when the REPL was opened or shown. `(help)` prints usage and examples. Plugin procedures such as `(toggle-comment)`, `(build)`, and `(git-status)` are called from this buffer. The REPL cannot be saved. An existing install needs `~/.ze/plugins/repl.scm` copied in before the REPL works.
 
 #### Minimal examples
 
@@ -246,7 +247,7 @@ See the Hooks section below for the list of available hooks and their return val
 
 #### Guile REPL
 
-`repl.scm` turns `C-x` into a persistent Guile REPL buffer. After ze shows that buffer, it calls `repl-mode-enter!` if that procedure exists. Enter evaluates a complete form, `C-p` / `C-n` cycle history in the input region, and `(help)` prints usage into the transcript. An existing install needs `~/.ze/plugins/repl.scm` copied in before the REPL works.
+`repl.scm` turns `C-x` into a persistent Guile REPL buffer. After ze shows that buffer, it calls `repl-mode-enter!` if that procedure exists. Enter evaluates a complete form against the remembered source buffer, `C-p` / `C-n` cycle history in the input region, and `(help)` prints usage into the transcript. An existing install needs `~/.ze/plugins/repl.scm` copied in before the REPL works.
 
 #### Syntax highlighting plugins
 

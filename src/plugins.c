@@ -1258,11 +1258,64 @@ SCM scmBufferRepl(void) {
  * @return Scheme boolean.
  */
 SCM scmReplVisible(void) {
-  int idx = editor_find_buffer_by_filename(ZE_REPL_BUFFER_NAME);
+  int idx = editor_find_repl_buffer();
   if (idx < 0) {
     return SCM_BOOL_F;
   }
   return scm_from_bool(editor_window_showing_buffer(idx) >= 0);
+}
+
+/**
+ * @brief Return the focused pane's buffer index.
+ * @ingroup plugins
+ * @note Scheme procedure: focused-buffer-index
+ * @return Scheme integer buffer index.
+ */
+SCM scmFocusedBufferIndex(void) {
+  if (E.nwindows <= 0) {
+    return scm_from_int(-1);
+  }
+  return scm_from_int(editor_focused_window()->buffer_idx);
+}
+
+/**
+ * @brief Show a loaded buffer in the focused pane.
+ * @ingroup plugins
+ * @note Scheme procedure: show-buffer! index
+ * @param idx_scm Scheme integer buffer index.
+ * @return \c SCM_BOOL_T.
+ */
+SCM scmShowBuffer(SCM idx_scm) {
+  editor_show_buffer(scm_to_int(idx_scm));
+  return SCM_BOOL_T;
+}
+
+/**
+ * @brief Return the buffer index REPL forms evaluate against.
+ * @ingroup plugins
+ * @note Scheme procedure: repl-source-index
+ * @return Scheme integer buffer index, or -1 if none is recorded.
+ */
+SCM scmReplSourceIndex(void) {
+  if (E.repl_source_idx < 0 || E.repl_source_idx >= E.buffer_count ||
+      E.buffers[E.repl_source_idx].repl) {
+    return scm_from_int(-1);
+  }
+  return scm_from_int(E.repl_source_idx);
+}
+
+/**
+ * @brief Return the loaded Guile REPL buffer index.
+ * @ingroup plugins
+ * @note Scheme procedure: repl-buffer-index
+ * @return Scheme integer buffer index, or \c SCM_BOOL_F if none is loaded.
+ */
+SCM scmReplBufferIndex(void) {
+  int idx = editor_find_repl_buffer();
+  if (idx < 0) {
+    return SCM_BOOL_F;
+  }
+  return scm_from_int(idx);
 }
 
 /**
@@ -2271,7 +2324,7 @@ SCM scmOpenRepl(void) {
  * @return \c SCM_BOOL_T if a REPL pane was focused, otherwise \c SCM_BOOL_F.
  */
 SCM scmFocusRepl(void) {
-  int idx = editor_find_buffer_by_filename(ZE_REPL_BUFFER_NAME);
+  int idx = editor_find_repl_buffer();
   int visible;
   if (idx < 0) {
     return SCM_BOOL_F;

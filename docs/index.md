@@ -106,7 +106,7 @@ Press `CTRL-x` to open or focus the Guile REPL buffer. With one pane, ze splits 
 | CTRL-u / CTRL-y | switch pane | Move between the file pane and the REPL pane |
 | CTRL-x | focus REPL | Reopen or focus the existing REPL buffer |
 
-`(help)` prints usage, example forms such as `(toggle-comment)`, `(set-theme! "zenburn")`, `(build)`, and `(git-status)`, and a short key list into the transcript. The REPL needs `~/.ze/plugins/repl.scm`.
+`(help)` prints usage, example forms such as `(toggle-comment)`, `(set-theme! "zenburn")`, `(build)`, and `(git-status)`, and a short key list into the transcript. Submitted forms run against the file that was focused when the REPL was opened or shown. ze identifies the REPL by its buffer flag, so a real file named `*Guile REPL*.scm` stays a normal buffer. The REPL needs `~/.ze/plugins/repl.scm`.
 
 ### Moving the cursor
 
@@ -139,7 +139,7 @@ ze supports Guile Scheme plugins that are automatically loaded at startup.
   - Directory Mode bindings run first, then REPL bindings. Otherwise a `bind-key` procedure runs when one is bound. An unbound printable character is inserted.
   - `(bind-directory-key! key-spec procedure)` binds a key that runs only while the focused buffer is a directory listing. Directory bindings are checked before global plugin bindings.
   - `(bind-repl-key! key-spec procedure)` binds a key that runs only while the focused buffer is the Guile REPL.
-- **Guile REPL**: Press `CTRL-x` to open or focus the `*Guile REPL*.scm` buffer. With one pane, ze splits horizontally and shows the REPL below the current file. Type `(help)` for usage and examples.
+- **Guile REPL**: Press `CTRL-x` to open or focus the `*Guile REPL*.scm` buffer. With one pane, ze splits horizontally and shows the REPL below the current file. Submitted forms run against the file that was focused when the REPL was opened or shown. Type `(help)` for usage and examples.
 
 Minimal plugin example (`~/.ze/plugins/hello.scm`):
 
@@ -343,6 +343,10 @@ The following Scheme procedures are available to plugins. Return values are note
   - `buffer-repl?()` — `#t` when the focused buffer is the Guile REPL.
   - `repl-visible?()` — `#t` when any pane is showing the Guile REPL.
   - `focus-repl!()` — focus a visible REPL pane without creating a split.
+  - `focused-buffer-index()` — return the focused pane's buffer index.
+  - `show-buffer!(index)` — show a loaded buffer in the focused pane.
+  - `repl-source-index()` — return the buffer index that REPL forms evaluate against, or `-1`.
+  - `repl-buffer-index()` — return the loaded Guile REPL buffer index, or `#f`.
   - `repl-eval(source)` — evaluate Scheme source and return captured output plus the written value or error text.
   - `repl-input-start()` — return `(col row)` for the start of the editable REPL input.
   - `set-repl-input-start!(col, row)` — set the start of the editable REPL input.

@@ -173,6 +173,29 @@
     (when (not (char=? (string-ref text (- (string-length text) 1)) #\newline))
       (insert-newline!))))
 
+(define (repl-valid-buffer-index? idx)
+  (and (integer? idx) (>= idx 0)))
+
+(define (repl-show-source-for-eval!)
+  (when (defined? 'repl-source-index)
+    (let ((source (repl-source-index))
+          (focused (focused-buffer-index)))
+      (when (and (repl-valid-buffer-index? source)
+                 (not (= source focused)))
+        (show-buffer! source)))))
+
+(define (repl-eval-on-source text)
+  (let ((repl-idx (focused-buffer-index)))
+    (dynamic-wind
+      (lambda ()
+        (set! repl-evaluating? #t)
+        (repl-show-source-for-eval!))
+      (lambda () (repl-eval text))
+      (lambda ()
+        (when (repl-valid-buffer-index? repl-idx)
+          (show-buffer! repl-idx))
+        (set! repl-evaluating? #f)))))
+
 (define (repl-enter)
   (let* ((text (repl-collect-input))
          (status (repl-form-status text)))
@@ -185,11 +208,7 @@
            (repl-insert-prompt!))
           (else
            (repl-history-add! text)
-           (repl-append-result!
-            (dynamic-wind
-              (lambda () (set! repl-evaluating? #t))
-              (lambda () (repl-eval text))
-              (lambda () (set! repl-evaluating? #f))))
+           (repl-append-result! (repl-eval-on-source text))
            (repl-insert-prompt!))))
   (set-buffer-dirty! #f)
   (refresh-screen!))

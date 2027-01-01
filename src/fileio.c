@@ -142,7 +142,15 @@ void editorOpen(char *filename) {
     filename = normalized;
   }
 
-  int existing = editor_find_buffer_by_filename(filename);
+  int existing = -1;
+  for (int i = 0; i < E.buffer_count; i++) {
+    if (!E.buffers[i].repl &&
+        E.buffers[i].filename != NULL &&
+        strcmp(E.buffers[i].filename, filename) == 0) {
+      existing = i;
+      break;
+    }
+  }
   if (existing >= 0) {
     editor_show_buffer(existing);
     editorSetStatusMessage("Switched to already open file");
@@ -215,7 +223,11 @@ void editorOpen(char *filename) {
 }
 
 void editorOpenRepl(void) {
-  int repl_idx = editor_find_buffer_by_filename(ZE_REPL_BUFFER_NAME);
+  if (E.nwindows > 0 && !editor_current_buffer()->repl) {
+    E.repl_source_idx = editor_focused_window()->buffer_idx;
+  }
+
+  int repl_idx = editor_find_repl_buffer();
   if (repl_idx < 0) {
     repl_idx = editor_add_buffer();
     if (repl_idx < 0) {

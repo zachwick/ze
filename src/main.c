@@ -53,6 +53,7 @@ void initEditor(void) {
   E.focus = 0;
   E.split_axis = ZE_SPLIT_NONE;
   E.windows[0].buffer_idx = 0;
+  E.repl_source_idx = -1;
   editor_layout_recompute();
 }
 
@@ -89,6 +90,10 @@ static void registerSchemeApi(void) {
   scm_c_define_gsubr("set-repl-input-start!", 2, 0, 0, (scm_t_subr)&scmSetReplInputStart);
   scm_c_define_gsubr("repl-input-start", 0, 0, 0, (scm_t_subr)&scmReplInputStart);
   scm_c_define_gsubr("repl-eval", 1, 0, 0, (scm_t_subr)&scmReplEval);
+  scm_c_define_gsubr("focused-buffer-index", 0, 0, 0, (scm_t_subr)&scmFocusedBufferIndex);
+  scm_c_define_gsubr("show-buffer!", 1, 0, 0, (scm_t_subr)&scmShowBuffer);
+  scm_c_define_gsubr("repl-source-index", 0, 0, 0, (scm_t_subr)&scmReplSourceIndex);
+  scm_c_define_gsubr("repl-buffer-index", 0, 0, 0, (scm_t_subr)&scmReplBufferIndex);
   scm_c_define_gsubr("focus-repl!", 0, 0, 0, (scm_t_subr)&scmFocusRepl);
   scm_c_define_gsubr("save-file!", 0, 0, 0, (scm_t_subr)&scmSaveFile);
   scm_c_define_gsubr("get-filename", 0, 0, 0, (scm_t_subr)&scmGetFilename);

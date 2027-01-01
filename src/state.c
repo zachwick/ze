@@ -183,6 +183,26 @@ int editor_find_buffer_by_filename(const char *filename) {
   return -1;
 }
 
+int editor_find_repl_buffer(void) {
+  for (int i = 0; i < E.buffer_count; i++) {
+    if (E.buffers[i].repl) {
+      return i;
+    }
+  }
+  return -1;
+}
+
+/**
+ * @brief Keep the remembered REPL source index valid after a buffer is removed.
+ */
+static void editor_adjust_repl_source_after_close(int closed_idx) {
+  if (E.repl_source_idx == closed_idx) {
+    E.repl_source_idx = -1;
+  } else if (E.repl_source_idx > closed_idx) {
+    E.repl_source_idx--;
+  }
+}
+
 int editor_focused_buffer_is_unused(void) {
   struct editorBuffer *b = editor_current_buffer();
   return b->filename == NULL && b->numrows == 0 && b->dirty == 0;
@@ -252,6 +272,7 @@ void editor_discard_last_buffer(void) {
     return;
   }
   E.buffer_count--;
+  editor_adjust_repl_source_after_close(E.buffer_count);
   editor_buffer_clear(&E.buffers[E.buffer_count]);
 }
 
@@ -270,6 +291,7 @@ int editor_close_buffer(void) {
   if (E.buffer_count == 1) {
     editor_buffer_clear(&E.buffers[0]);
     focused->buffer_idx = 0;
+    editor_adjust_repl_source_after_close(0);
     return 0;
   }
 
@@ -281,6 +303,7 @@ int editor_close_buffer(void) {
   }
   E.buffer_count--;
   editor_buffer_init(&E.buffers[E.buffer_count]);
+  editor_adjust_repl_source_after_close(idx);
 
   int shown_prev = (idx == 0) ? E.buffer_count - 1 : prev;
   for (int i = 0; i < E.nwindows; i++) {

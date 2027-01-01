@@ -193,6 +193,8 @@ struct editorConfig {
   char statusmsg[150];
   time_t statusmsg_time;
   struct termios orig_termios;
+  /** Buffer index that REPL forms evaluate against, or -1 if none. */
+  int repl_source_idx;
 };
 
 /** Global editor state (defined in state.c). */
