@@ -67,6 +67,7 @@ void editor_buffer_clear(struct editorBuffer *b) {
   b->repl = 0;
   b->repl_input_row = 0;
   b->repl_input_col = 0;
+  b->repl_cont_col = ZE_REPL_CONT_COL;
 }
 
 void editor_layout_recompute(void) {
@@ -194,18 +195,28 @@ void editor_buffer_mark_dirty(struct editorBuffer *b) {
 }
 
 int editor_repl_cursor_in_input(struct editorBuffer *b) {
+  int cont_col;
   if (b == NULL || !b->repl) {
     return 1;
   }
   if (b->cy > b->repl_input_row) {
-    return 1;
+    cont_col = b->repl_cont_col > 0 ? b->repl_cont_col : ZE_REPL_CONT_COL;
+    return b->cx >= cont_col;
   }
   return b->cy == b->repl_input_row && b->cx >= b->repl_input_col;
 }
 
 void editor_repl_ensure_input_cursor(void) {
   struct editorBuffer *b = editor_current_buffer();
+  int cont_col;
+  int line_size;
   if (!b->repl || editor_repl_cursor_in_input(b)) {
+    return;
+  }
+  if (b->cy > b->repl_input_row && b->cy < b->numrows) {
+    cont_col = b->repl_cont_col > 0 ? b->repl_cont_col : ZE_REPL_CONT_COL;
+    line_size = b->row[b->cy].size;
+    b->cx = cont_col < line_size ? cont_col : line_size;
     return;
   }
   if (b->numrows <= 0) {

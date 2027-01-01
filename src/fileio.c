@@ -230,6 +230,7 @@ void editorOpenRepl(void) {
       return;
     }
     b->repl = 1;
+    b->repl_cont_col = ZE_REPL_CONT_COL;
     editorSelectSyntaxHighlight(b);
     b->dirty = 0;
   }

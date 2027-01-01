@@ -80,6 +80,8 @@ def main() -> int:
         shutil.copy(os.path.join(ROOT, "zerc.scm"), os.path.join(home, ".ze", "zerc.scm"))
         shutil.copytree(os.path.join(ROOT, "plugins"), os.path.join(home, ".ze", "plugins"))
         shutil.copytree(os.path.join(ROOT, "templates"), os.path.join(home, ".ze", "templates"))
+        with open(os.path.join(home, ".ze", "zerc.scm"), "a", encoding="utf-8") as fh:
+            fh.write('\n(bind-key "C-z" (lambda () (ze-show-output! "demo" "alpha-output\\n")))\n')
         source = os.path.join(tmp, "hello.txt")
         with open(source, "w", encoding="utf-8") as fh:
             fh.write("hello file\n")
@@ -111,6 +113,24 @@ def main() -> int:
         raw += drain(fd, overall=1.0)
         os.write(fd, b"4)\r")
         raw += drain(fd, overall=1.0)
+        os.write(fd, b"(+ 1\r")
+        raw += drain(fd, overall=1.0)
+        os.write(fd, b"\x01")  # C-a onto the continuation prefix
+        raw += drain(fd, overall=0.6)
+        os.write(fd, b"2)\r")
+        raw += drain(fd, overall=1.0)
+        continuation_eval = visible_text(raw)
+        os.write(fd, b"(+ 7 8)")
+        raw += drain(fd, overall=0.8)
+        os.write(fd, b"\x15")  # C-u file pane
+        raw += drain(fd, overall=0.6)
+        os.write(fd, b"\x1a")  # C-z show output while REPL is visible
+        raw += drain(fd, overall=1.0)
+        os.write(fd, b"\x18")  # C-x focus REPL
+        raw += drain(fd, overall=0.8)
+        os.write(fd, b"\r")
+        raw += drain(fd, overall=1.0)
+        draft_eval = visible_text(raw)
         os.write(fd, b"\x17")  # C-w
         raw += drain(fd, overall=0.8)
         os.write(fd, b"\x11")  # C-q
@@ -132,6 +152,9 @@ def main() -> int:
         "help": "ze Guile REPL" in text and "(toggle-comment)" in text,
         "captured display": "hi" in text,
         "continuation": "... " in text,
+        "continuation prefix protected": "3" in continuation_eval.split("(+ 1")[-1]
+        and "Error" not in continuation_eval.split("(+ 1")[-1],
+        "draft preserved": "alpha-output" in draft_eval and "15" in draft_eval,
         "save refused": "Cannot save the Guile REPL" in text,
     }
     failed = [name for name, ok in checks.items() if not ok]
